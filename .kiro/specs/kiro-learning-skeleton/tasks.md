@@ -76,7 +76,7 @@ Rules for the builder: write only inside the repository folders named below; nev
     - _Requirements: 13.5_
   - [x] 5.3 Checkpoint: stop and wait for the owner's approval before Phase B. Ensure all tests pass and ask the user if questions arise.
 
-- [ ] 6. Kiro assets in `.kiro/` (Phase B, after approval)
+- [x] 6. Kiro assets in `.kiro/` (Phase B, after approval)
   - [x] 6.1 Add steering files: `tech.md`, `structure.md`, `persistence.md` (always, short), `lesson-authoring.md` (fileMatch on unit folders)
     - _Requirements: 13.1_
   - [x] 6.2 Add `.kiro/hooks/lint-unit.json` (PostFileSave on unit files) and `guard-global-kiro.json`; verify each fires or record that it does not
@@ -86,14 +86,14 @@ Rules for the builder: write only inside the repository folders named below; nev
   - [x] 6.4 Add saved prompts `new-unit.md` and `review-unit.md`
     - _Requirements: 13.1_
 
-- [ ] 7. Engine completion (Phase B, spec `lab-engine`)
-  - [ ] 7.1 Add check types `json-valid`, `json-equals`, `hook-schema`, `tasks-format`
+- [x] 7. Engine completion (Phase B, spec `lab-engine`)
+  - [x] 7.1 Add check types `json-valid`, `json-equals`, `hook-schema`, `tasks-format`
     - _Requirements: 3.6, 9.4_
-  - [ ] 7.2 Implement `lab sandbox` and `--teardown`, with tests for folder creation, marker-guarded teardown, and the printed commands for PowerShell and POSIX
+  - [x] 7.2 Implement `lab sandbox` and `--teardown`, with tests for folder creation, marker-guarded teardown, and the printed commands for PowerShell and POSIX
     - _Requirements: 7.1, 7.2, 7.3, 4.5_
-  - [ ] 7.3 Implement `lab new-pack`, `skeleton/template/pack/`, and `docs/EXTENDING.md`; test that a scaffolded pack passes `lint` and `test-pack`
+  - [x] 7.3 Implement `lab new-pack`, `skeleton/template/pack/`, and `docs/EXTENDING.md`; test that a scaffolded pack passes `lint` and `test-pack`
     - _Requirements: 9.2, 9.3, 9.5_
-  - [ ] 7.4 Finish `lint` (25-word overlap warning, planned-unit rules, `requiresSandbox` rule) and write `docs/PERSISTENCE.md` and `docs/FORMATS.md`
+  - [x] 7.4 Finish `lint` (25-word overlap warning, planned-unit rules, `requiresSandbox` rule) and write `docs/PERSISTENCE.md` and `docs/FORMATS.md`
     - _Requirements: 4.4, 7.4, 8.4_
 
 - [ ] 8. Academy lessons (Phase B, spec `academy-pack`)
