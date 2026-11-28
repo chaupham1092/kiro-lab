@@ -1,0 +1,11 @@
+{
+  "name": "kiro-lab-sample-lesson",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Sample lesson and the small slice of the Lab engine it needs. No dependencies.",
+  "scripts": {
+    "lab": "node bin/lab.mjs",
+    "test": "node --test test/lab.test.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

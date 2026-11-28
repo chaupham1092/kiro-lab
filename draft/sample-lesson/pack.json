@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "name": "academy-sample",
+  "title": "Haunted Academy (sample slice)",
+  "knowledgeBase": "../../.kiro/reference/kiro-knowledge",
+  "unitsDir": "lessons",
+  "navigation": "linear",
+  "unitTypes": {
+    "lesson": ["Why this matters", "The idea", "Worked example", "Your turn",
+               "Check yourself", "Clean up", "Where this touches your Kiro settings", "Sources"]
+  },
+  "voice": {
+    "start": "Pip: Welcome to the crypt. Your lab workspace is ready.",
+    "pass": "Pip: Every required check passed. Well done.",
+    "fail": "Pip: Not yet. Read the hints above, fix one thing, and run lab check again.",
+    "clean": "Pip: Workspace removed. Nothing is left in the crypt."
+  },
+  "units": [
+    { "id": "00-first-run-and-footprint", "status": "planned" },
+    { "id": "01-chat-review-undo", "status": "planned" },
+    { "id": "02-steering-house-rules", "status": "built" },
+    { "id": "03-specs-idea-to-tasks", "status": "planned" },
+    { "id": "04-hooks-react-to-events", "status": "planned" },
+    { "id": "05-leave-no-trace", "status": "planned" }
+  ]
+}
