@@ -1,0 +1,11 @@
+{
+  "name": "kiro-lab",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Kiro Lab: a skeleton for learn-Kiro-by-doing lesson packs, with two apps (Academy and Casebook). No dependencies.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"skeleton/test/*.test.mjs\""
+  },
+  "engines": { "node": ">=18" }
+}

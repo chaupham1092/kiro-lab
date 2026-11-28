@@ -1,0 +1,11 @@
+{
+  "name": "kiro-lab-academy",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Haunted Academy: a linear course that teaches Kiro by doing. Built on the Kiro Lab skeleton.",
+  "type": "module",
+  "scripts": {
+    "lab": "node ../../skeleton/bin/lab.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
