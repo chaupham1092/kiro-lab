@@ -6,7 +6,7 @@ import { runChecks } from '../src/checks.mjs';
 import { startUnit, checkUnit } from '../src/cli.mjs';
 import { copyTree, readJson } from '../src/fsguard.mjs';
 import { hashTree } from '../src/snapshot.mjs';
-import { mk, rnd, scratch, packObj, lessonOf, statusOf, UNIT } from './helpers.mjs';
+import { mk, rnd, scratch, packObj, lessonOf, statusOf, UNIT, REPO } from './helpers.mjs';
 
 test('starter workspace: required checks fail, s10 passes, s11 skips (design table)', () => {
   const s = scratch();
@@ -121,6 +121,112 @@ test('Property 5: check purity and determinism, workspace and fake home stay has
     const h0 = hashTree(ws), k0 = hashTree(s.kh);
     const a = runChecks(lesson, { workspace: ws, kiroHome: s.kh, snapshot: null });
     const b = runChecks(lesson, { workspace: ws, kiroHome: s.kh, snapshot: null });
+    assert.deepEqual(a, b);
+    assert.equal(hashTree(ws), h0); assert.equal(hashTree(s.kh), k0);
+  }
+});
+
+
+// ---- task 7.1: json-valid, json-equals, hook-schema, tasks-format ----
+import { runCheck, TRIGGERS } from '../src/checks.mjs';
+import { validateLesson, CHECK_TYPES } from '../src/schema.mjs';
+
+const HOOK_OK = { version: 'v1', hooks: [{ name: 'h', trigger: 'PostFileSave', action: { type: 'command', command: 'node x.mjs' }, timeout: 5 }] };
+const TASKS_OK = '# Implementation Plan: X\n\n## Tasks\n\n- [ ] 1. A\n  - [x] 1.1 B\n  - [ ]* 1.2 C\n\n## Task Dependency Graph\n\n```json\n{ "waves": [ { "id": 0, "tasks": ["1"] } ] }\n```\n';
+const put = (ws, rel, text) => { fs.mkdirSync(path.dirname(path.join(ws, rel)), { recursive: true }); fs.writeFileSync(path.join(ws, rel), typeof text === 'string' ? text : JSON.stringify(text)); };
+const run = (ws, c) => runCheck(c, { workspace: ws, kiroHome: ws, snapshot: null }).status;
+
+test('closed set now lists the four new check types', () => {
+  for (const t of ['json-valid', 'json-equals', 'hook-schema', 'tasks-format']) assert.ok(CHECK_TYPES.includes(t), t);
+  assert.equal(TRIGGERS.length, 16);
+});
+
+test('json-valid: pass, invalid, missing, BOM tolerated', () => {
+  const ws = mk();
+  put(ws, 'a.json', { a: 1 }); put(ws, 'bad.json', '{ nope'); put(ws, 'bom.json', '\uFEFF{"a":1}');
+  assert.equal(run(ws, { type: 'json-valid', path: 'a.json' }), 'pass');
+  assert.equal(run(ws, { type: 'json-valid', path: 'bad.json' }), 'fail');
+  assert.equal(run(ws, { type: 'json-valid', path: 'none.json' }), 'fail');
+  assert.equal(run(ws, { type: 'json-valid', path: 'bom.json' }), 'pass');
+});
+
+test('json-equals: RFC 6901 pointers, escapes, deep equality, whole document', () => {
+  const ws = mk();
+  put(ws, 'd.json', { a: { b: [1, { c: 'x' }] }, 'k/l': 1, 'm~n': 2, e: '' });
+  const eq = (pointer, value) => run(ws, { type: 'json-equals', path: 'd.json', pointer, value });
+  assert.equal(eq('/a/b/1/c', 'x'), 'pass');
+  assert.equal(eq('/a/b', [1, { c: 'x' }]), 'pass');
+  assert.equal(eq('/k~1l', 1), 'pass');
+  assert.equal(eq('/m~0n', 2), 'pass');
+  assert.equal(eq('/e', ''), 'pass');
+  assert.equal(eq('', { a: { b: [1, { c: 'x' }] }, 'k/l': 1, 'm~n': 2, e: '' }), 'pass');
+  assert.equal(eq('/a/b/1/c', 'y'), 'fail');
+  assert.equal(eq('/a/b', [1]), 'fail');
+  assert.equal(eq('/a/zzz', 1), 'fail');
+  assert.equal(eq('/a/b/9', 1), 'fail');
+  assert.equal(eq('no-slash', 1), 'fail');
+});
+
+test('hook-schema: valid file passes; each rule can fail', () => {
+  const ws = mk();
+  const h = (mut) => { const o = JSON.parse(JSON.stringify(HOOK_OK)); mut(o); put(ws, 'h.json', o); return run(ws, { type: 'hook-schema', path: 'h.json' }); };
+  assert.equal(h(() => {}), 'pass');
+  assert.equal(h((o) => { o.version = 'v2'; }), 'fail');
+  assert.equal(h((o) => { o.hooks = []; }), 'fail');
+  assert.equal(h((o) => { o.hooks[0].name = ''; }), 'fail');
+  assert.equal(h((o) => { o.hooks[0].trigger = 'FileSave'; }), 'fail');
+  assert.equal(h((o) => { o.hooks[0].action.type = 'shell'; }), 'fail');
+  assert.equal(h((o) => { o.hooks[0].timeout = -1; }), 'fail');
+  assert.equal(h((o) => { o.hooks[0].timeout = 1.5; }), 'fail');
+  assert.equal(h((o) => { o.hooks[0].action = { type: 'agent', prompt: 'p' }; delete o.hooks[0].timeout; }), 'pass');
+  for (const t of TRIGGERS) assert.equal(h((o) => { o.hooks[0].trigger = t; }), 'pass', t);
+  put(ws, 'h.json', '[]'); assert.equal(run(ws, { type: 'hook-schema', path: 'h.json' }), 'fail');
+});
+
+test('tasks-format: valid passes; heading, bad checkbox, missing or empty graph fail', () => {
+  const ws = mk();
+  const t = (text) => { put(ws, 't.md', text); return run(ws, { type: 'tasks-format', path: 't.md' }); };
+  assert.equal(t(TASKS_OK), 'pass');
+  assert.equal(t(TASKS_OK.replace('- [ ] 1. A', '## Task 1\n- [ ] 1. A')), 'fail');
+  assert.equal(t(TASKS_OK.replace('[x]', '[X]')), 'fail');
+  assert.equal(t(TASKS_OK.replace(/## Task Dependency Graph[\s\S]*$/, '')), 'fail');
+  assert.equal(t(TASKS_OK.replace('"waves": [ { "id": 0, "tasks": ["1"] } ]', '"waves": []')), 'fail');
+  assert.equal(t(TASKS_OK.replace('```json', '```text')), 'fail');
+  assert.equal(t('# Implementation Plan: X\n\n## Task Dependency Graph\n\n```json\n{"waves":[{"id":0,"tasks":["1"]}]}\n```\n'), 'fail');
+});
+
+test('the repo spec tasks files pass tasks-format (lab-engine spec)', () => {
+  const dir = path.join(REPO, '.kiro', 'specs', 'lab-engine');
+  assert.equal(runCheck({ type: 'tasks-format', path: 'tasks.md' }, { workspace: dir, kiroHome: dir }).status, 'pass');
+});
+
+test('schema: new types need a path, json-equals needs pointer and value', () => {
+  const l = JSON.parse(JSON.stringify(lessonOf(scratch().pack)));
+  const base = { id: 'n1', kind: 'verified', say: 'x' };
+  l.checks = [{ ...base, type: 'json-valid' }];
+  assert.ok(validateLesson(l).some((e) => e.includes('path')));
+  l.checks = [{ ...base, type: 'json-equals', path: 'a.json' }];
+  assert.ok(validateLesson(l).some((e) => e.includes('pointer')));
+  l.checks = [{ ...base, type: 'json-equals', path: 'a.json', pointer: '/a', value: 1 }];
+  assert.deepEqual(validateLesson(l).filter((e) => e.startsWith('checks')), []);
+});
+
+test('Property 1 (lab-engine): purity and determinism for the four new types over 60 seeded workspaces (validates 1.5)', () => {
+  const s = scratch();
+  const r = rnd(11);
+  const texts = ['', '{ bad', '{"a":1}', JSON.stringify(HOOK_OK), TASKS_OK, '- [X] 1. A\n', '## Task 1\n'];
+  const checks = [
+    { id: 'a', kind: 'verified', say: 'x', type: 'json-valid', path: 'f.txt' },
+    { id: 'b', kind: 'verified', say: 'x', type: 'json-equals', path: 'f.txt', pointer: '/a', value: 1 },
+    { id: 'c', kind: 'verified', say: 'x', type: 'hook-schema', path: 'f.txt' },
+    { id: 'd', kind: 'verified', say: 'x', type: 'tasks-format', path: 'f.txt' },
+  ];
+  for (let i = 0; i < 60; i++) {
+    const ws = mk();
+    if (r() < 0.85) put(ws, 'f.txt', texts[Math.floor(r() * texts.length)]);
+    const h0 = hashTree(ws), k0 = hashTree(s.kh);
+    const a = runChecks({ checks }, { workspace: ws, kiroHome: s.kh, snapshot: null });
+    const b = runChecks({ checks }, { workspace: ws, kiroHome: s.kh, snapshot: null });
     assert.deepEqual(a, b);
     assert.equal(hashTree(ws), h0); assert.equal(hashTree(s.kh), k0);
   }

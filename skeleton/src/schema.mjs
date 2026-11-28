@@ -1,5 +1,7 @@
 // Closed set of check types and validators for lesson.json and pack.json. Errors name the field.
-export const CHECK_TYPES = ['file-exists', 'file-absent', 'file-matches', 'front-matter', 'global-absent', 'snapshot-clean'];
+export const CHECK_TYPES = ['file-exists', 'file-absent', 'file-matches', 'front-matter', 'global-absent', 'snapshot-clean',
+  'json-valid', 'json-equals', 'hook-schema', 'tasks-format'];
+const PATH_TYPES = ['file-exists', 'file-absent', 'file-matches', 'front-matter', 'json-valid', 'json-equals', 'hook-schema', 'tasks-format'];
 
 export function validateLesson(l) {
   const errs = [];
@@ -18,6 +20,8 @@ export function validateLesson(l) {
     need(['verified', 'attested'].includes(c.kind), `checks[${i}].kind must be verified or attested`);
     need(CHECK_TYPES.includes(c.type), `checks[${i}].type "${c.type}" is not in the closed set`);
     need(typeof c.say === 'string' && c.say.length > 0, `checks[${i}].say missing`);
+    if (PATH_TYPES.includes(c.type)) need(typeof c.path === 'string' && c.path.length > 0, `checks[${i}].path missing`);
+    if (c.type === 'json-equals') need(typeof c.pointer === 'string' && 'value' in c, `checks[${i}] needs pointer and value`);
     if (c.pattern !== undefined) need(typeof c.pattern === 'string' && c.pattern.length <= 200, `checks[${i}].pattern too long or not text`);
   }
   for (const [i, g] of (l.ledger || []).entries()) {
