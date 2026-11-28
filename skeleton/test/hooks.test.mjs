@@ -5,7 +5,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { parseFrontMatter } from '../src/frontmatter.mjs';
 import { readJson } from '../src/fsguard.mjs';
-import { mk, PACK_SRC, SKELETON_SRC, UNIT } from './helpers.mjs';
+import { mk, scratch, REPO, PACK_SRC, SKELETON_SRC, UNIT } from './helpers.mjs';
 
 const GUARD = path.join(SKELETON_SRC, 'hooks', 'guard-global-kiro.mjs');
 const TEMPLATE = path.join(SKELETON_SRC, 'template', 'workspace-base');
@@ -77,4 +77,64 @@ test('lab start copies the one guard source into the workspace unchanged', async
   startUnit(p, UNIT);
   assert.equal(fs.readFileSync(path.join(p.labDir, 'workspace', '.kiro', 'hooks', 'lab-guard.mjs'), 'utf8'), fs.readFileSync(GUARD, 'utf8'));
   assert.ok(!fs.existsSync(path.join(TEMPLATE, '.kiro', 'hooks', 'lab-guard.mjs')), 'no template duplicate');
+});
+
+// ---- project hooks (.kiro/hooks) ----
+const LINT_HOOK = path.join(SKELETON_SRC, 'hooks', 'lint-unit.mjs');
+const hashTree = (dir) => {
+  const out = [];
+  const walk = (d) => { for (const n of fs.readdirSync(d).sort()) { const f = path.join(d, n); if (fs.statSync(f).isDirectory()) walk(f); else out.push(`${path.relative(dir, f)}:${fs.readFileSync(f).toString('base64')}`); } };
+  walk(dir);
+  return out.join('\n');
+};
+test('lint-unit.mjs: exits 0 on empty, invalid and odd stdin, writes nothing, finishes under 2 s', () => {
+  const s = scratch();
+  const script = path.join(s.skeleton, 'hooks', 'lint-unit.mjs');
+  const before = hashTree(s.root);
+  for (const input of ['', 'not json', '{}', JSON.stringify({ hook_event_name: 'PostFileSave', file_path: 'apps/academy/lessons/x/LESSON.md' }), '[1,2]']) {
+    const t0 = Date.now();
+    const r = spawnSync(process.execPath, [script], { input, encoding: 'utf8', cwd: s.root });
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(Date.now() - t0 < 2000, 'under 2 s');
+    assert.match(r.stdout, /lint: no errors|ERROR|skipped/);
+  }
+  assert.equal(hashTree(s.root), before, 'tree unchanged');
+});
+test('lint-unit.mjs: reports an error but still exits 0 when a unit is broken', () => {
+  const s = scratch();
+  const lesson = path.join(s.pack, 'lessons', UNIT, 'LESSON.md');
+  fs.writeFileSync(lesson, fs.readFileSync(lesson, 'utf8').replace('## Sources', '## Elsewhere'));
+  const r = spawnSync(process.execPath, [path.join(s.skeleton, 'hooks', 'lint-unit.mjs')], { input: '', encoding: 'utf8' });
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /ERROR/);
+});
+test('real repo: lint-unit.mjs leaves the repo tree untouched', () => {
+  const before = hashTree(path.join(REPO, 'apps'));
+  assert.equal(spawnSync(process.execPath, [LINT_HOOK], { input: '', encoding: 'utf8' }).status, 0);
+  assert.equal(hashTree(path.join(REPO, 'apps')), before);
+});
+test('project hook files: v1 schema, command points at an existing script, both enabled', () => {
+  const triggers = 'SessionStart SessionEnd Stop SubagentStop PreToolUse PermissionRequest PostToolUse PreTaskExec PostTaskExec PreCompact PostCompact UserPromptSubmit PostFileCreate PostFileSave PostFileDelete Manual'.split(' ');
+  for (const [file, trigger] of [['lint-unit.json', 'PostFileSave'], ['guard-global-kiro.json', 'PreToolUse']]) {
+    const j = readJson(path.join(REPO, '.kiro', 'hooks', file));
+    assert.equal(j.version, 'v1');
+    assert.equal(j.hooks.length, 1);
+    const h = j.hooks[0];
+    assert.equal(h.trigger, trigger); assert.ok(triggers.includes(h.trigger));
+    assert.equal(h.action.type, 'command'); assert.equal(h.enabled, true);
+    assert.ok(Number.isInteger(h.timeout) && h.timeout > 0);
+    new RegExp(h.matcher);
+    const script = /^node (\S+)$/.exec(h.action.command)?.[1];
+    assert.ok(script && fs.existsSync(path.join(REPO, script)), h.action.command);
+  }
+});
+test('guard hook: blocks only the real Kiro home (JSON-escaped Windows path and repo-relative .kiro pass)', () => {
+  const fakeHome = mk('kiro-lab-guardhome-');
+  const run = (input) => spawnSync(process.execPath, [GUARD], { input, encoding: 'utf8', env: { ...process.env, USERPROFILE: fakeHome, HOME: fakeHome, KIRO_HOME: '' } });
+  const ev = (tool_input) => JSON.stringify({ hook_event_name: 'PreToolUse', tool_name: 'execute_pwsh', tool_input });
+  assert.equal(run(ev({ command: `Set-Content "${fakeHome}\\.kiro\\hooks\\x.json" 1` })).status, 2);
+  assert.equal(run(ev({ command: 'git status' })).status, 0);
+  assert.equal(run(ev({ path: '.kiro/hooks/lint-unit.json' })).status, 0);
+  assert.equal(run('{"tool_input":null}').status, 0);
+  assert.equal(run('[]').status, 0);
 });
