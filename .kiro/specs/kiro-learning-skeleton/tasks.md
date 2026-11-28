@@ -77,13 +77,13 @@ Rules for the builder: write only inside the repository folders named below; nev
   - [x] 5.3 Checkpoint: stop and wait for the owner's approval before Phase B. Ensure all tests pass and ask the user if questions arise.
 
 - [ ] 6. Kiro assets in `.kiro/` (Phase B, after approval)
-  - [ ] 6.1 Add steering files: `tech.md`, `structure.md`, `persistence.md` (always, short), `lesson-authoring.md` (fileMatch on unit folders)
+  - [x] 6.1 Add steering files: `tech.md`, `structure.md`, `persistence.md` (always, short), `lesson-authoring.md` (fileMatch on unit folders)
     - _Requirements: 13.1_
-  - [ ] 6.2 Add `.kiro/hooks/lint-unit.json` (PostFileSave on unit files) and `guard-global-kiro.json`; verify each fires or record that it does not
+  - [x] 6.2 Add `.kiro/hooks/lint-unit.json` (PostFileSave on unit files) and `guard-global-kiro.json`; verify each fires or record that it does not
     - _Requirements: 13.2, 13.3_
-  - [ ] 6.3 Add custom agents `lesson-author` (with `permissions` limiting writes to `apps/` and denying Kiro home) and `lesson-reviewer` (read-only subagent)
+  - [x] 6.3 Add custom agents `lesson-author` (with `permissions` limiting writes to `apps/` and denying Kiro home) and `lesson-reviewer` (read-only subagent)
     - _Requirements: 13.1_
-  - [ ] 6.4 Add saved prompts `new-unit.md` and `review-unit.md`
+  - [x] 6.4 Add saved prompts `new-unit.md` and `review-unit.md`
     - _Requirements: 13.1_
 
 - [ ] 7. Engine completion (Phase B, spec `lab-engine`)
