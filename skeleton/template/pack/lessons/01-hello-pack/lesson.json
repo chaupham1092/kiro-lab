@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "01-hello-pack",
+  "type": "lesson",
+  "title": "Say hello (example unit)",
+  "level": "L1",
+  "scope": "P",
+  "exercises": [
+    { "id": "ex1", "title": "Write one file", "scope": "P" }
+  ],
+  "surfaces": ["ide", "cli"],
+  "minutes": 5,
+  "requiresSandbox": false,
+  "mkdirs": ["notes"],
+  "kb": [
+    { "file": "06-steering.md", "section": "2", "label": "DOCS", "claim": "project steering lives in .kiro/steering inside the project" }
+  ],
+  "uncertainDeps": [],
+  "ledger": [],
+  "checks": [
+    { "id": "s1", "kind": "verified", "type": "file-exists", "required": true, "path": "notes/hello.md",
+      "say": "A file notes/hello.md exists.", "hint": "Create the folder notes if needed, then the file hello.md inside it." },
+    { "id": "s2", "kind": "verified", "type": "file-matches", "required": true, "path": "notes/hello.md", "pattern": "Hello, Pip",
+      "say": "The file contains the words Hello, Pip.", "hint": "Type Hello, Pip on a line of its own." }
+  ]
+}

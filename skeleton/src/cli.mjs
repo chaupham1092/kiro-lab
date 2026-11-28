@@ -10,9 +10,11 @@ import { lintUnit } from './lint.mjs';
 import { openPack, loadUnit, readState, writeJson, latestSnapshot, SKELETON_DIR } from './pack.mjs';
 import { say, paint } from './ui.mjs';
 import { testPack } from './testpack.mjs';
+import { prepareSandbox, teardownSandbox, inSandbox, UNVERIFIED } from './sandbox.mjs';
+import { newPack } from './scaffold.mjs';
 
 const MARKER = '.lab-workspace';
-const FLAGS = { '--reset': false, '--json': false, '--clean': false, '--apply': false, '--only': true, '--snapshot': true, '--pack': true };
+const FLAGS = { '--reset': false, '--json': false, '--clean': false, '--apply': false, '--teardown': false, '--kb': true, '--only': true, '--snapshot': true, '--pack': true };
 
 function parseArgs(argv) {
   const flags = {};
@@ -122,7 +124,7 @@ export function lintAll(p, only) {
 
 // ---------- entry ----------
 const HELP = `lab commands: doctor, list, start <unit> [--reset], check [--clean] [--json], clean, peek <steering|hooks|agents|settings|all>,
-snap, diff [--snapshot <id>], restore [--apply --only <path>], lint [unit], test-pack. Add --pack <folder> to run from elsewhere.`;
+snap, diff [--snapshot <id>], restore [--apply --only <path>], sandbox [--teardown], lint [unit], test-pack, new-pack <folder> [--kb <path>]. Add --pack <folder> to run from elsewhere.`;
 
 export function main(argv, env, cwd, out = (s) => process.stdout.write(s + '\n'), err = (s) => process.stderr.write(s + '\n')) {
   try {
@@ -130,6 +132,13 @@ export function main(argv, env, cwd, out = (s) => process.stdout.write(s + '\n')
     const { flags, pos } = parseArgs(argv);
     const cmd = pos[0];
     if (!cmd || cmd === 'help') { out(HELP); return cmd ? 0 : 2; }
+    if (cmd === 'new-pack') {
+      if (!pos[1]) throw new LabError('new-pack needs a folder', 2, '', 'run: lab new-pack <folder> [--kb <path>]');
+      const r = newPack(path.resolve(cwd, pos[1]), { kb: flags.kb && path.resolve(cwd, flags.kb) });
+      out(`Pack ready: ${r.dir}`);
+      out('Next: cd into it, then run: npm run lab -- lint, then npm run lab -- test-pack');
+      return 0;
+    }
     const p = openPack(flags, cwd);
         switch (cmd) {
       case 'doctor': {
@@ -150,6 +159,9 @@ export function main(argv, env, cwd, out = (s) => process.stdout.write(s + '\n')
         return 0;
       }
       case 'start': {
+        if (loadUnit(p, pos[1]).lesson.requiresSandbox && !inSandbox(p, env)) {
+          throw new LabError('this unit needs the sandbox', 4, 'it changes global Kiro files, and KIRO_HOME is not inside .lab/sandbox/', 'run: lab sandbox, then start Kiro with the printed command');
+        }
         const ws = startUnit(p, pos[1], { reset: !!flags.reset });
         out(say(p.pack, 'start', 'Starting.'));
         out(`Folder: ${ws}`);
@@ -222,6 +234,16 @@ export function main(argv, env, cwd, out = (s) => process.stdout.write(s + '\n')
           if (!r.errors.length) out(`ok    ${r.id}`);
         }
         return bad ? 1 : 0;
+      }
+      case 'sandbox': {
+        if (flags.teardown) { out(teardownSandbox(p) ? 'sandbox removed' : 'no sandbox here'); return 0; }
+        const s = prepareSandbox(p);
+        out(`Sandbox ready: ${s.dir}`);
+        out(UNVERIFIED);
+        out('PowerShell:'); out(`  ${s.commands.powershell}`);
+        out('POSIX shell:'); out(`  ${s.commands.posix}`);
+        out('The Lab did not start Kiro. When you are done: lab sandbox --teardown');
+        return 0;
       }
       case 'test-pack': {
         let bad = false;

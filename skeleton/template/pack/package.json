@@ -1,0 +1,11 @@
+{
+  "name": "kiro-lab-my-pack",
+  "private": true,
+  "version": "0.0.0",
+  "description": "A lesson pack built on the Kiro Lab skeleton.",
+  "type": "module",
+  "scripts": {
+    "lab": "node ../../skeleton/bin/lab.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

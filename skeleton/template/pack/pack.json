@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": "my-pack",
+  "title": "My Pack",
+  "knowledgeBase": "../../.kiro/reference/kiro-knowledge",
+  "unitsDir": "lessons",
+  "navigation": "linear",
+  "unitTypes": {
+    "lesson": ["Why this matters", "The idea", "Worked example", "Your turn",
+               "Check yourself", "Clean up", "Where this touches your Kiro settings", "Sources"]
+  },
+  "voice": {
+    "start": "Pip: Your lab workspace is ready.",
+    "pass": "Pip: Every required check passed.",
+    "fail": "Pip: Not yet. Read the hints above, fix one thing, and run lab check again.",
+    "clean": "Pip: Workspace removed. Nothing is left behind."
+  },
+  "units": [
+    { "id": "01-hello-pack", "status": "built" },
+    { "id": "02-your-next-unit", "status": "planned" }
+  ]
+}
