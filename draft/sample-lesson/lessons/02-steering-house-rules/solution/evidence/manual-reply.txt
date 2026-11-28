@@ -1,3 +1,0 @@
-This folder holds a short guestbook with notes from visitors to the crypt.
-CRYPT-MANUAL
-CRYPT-ALWAYS
