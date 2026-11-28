@@ -32,7 +32,7 @@ Each open point from the brief is decided here with reasons. The owner approves 
 ## Technology Stack (locked on approval)
 
 - Runtime: Node.js 18 or later, ES modules (`.mjs`), **zero runtime dependencies**. Local machine has Node 22.15.0 [VERIFIED-run].
-- Tests: `node --test` (built in) plus `fast-check` as the only devDependency for property-based tests. `npm install` runs inside the repo only; `node_modules/` is gitignored. No global packages.
+- Tests: `node --test` (built in). Property tests are seeded loops (a small LCG, at least 100 cases each, the seed printed on failure) with no dependency. There is no `npm install` step. No global packages.
 - Content: Markdown (`lesson.md`), JSON (`pack.json`, `lesson.json`). No YAML parser is shipped; the one YAML subset the Lab reads is the front matter of learner steering files (see `frontmatter.mjs`).
 - Kiro surfaces: IDE 1.5.x (primary, verified locally at 1.5.49), CLI V3 (documented only, not installed here).
 - Hosting: GitHub repo; optional GitHub Pages for the read-along site.
@@ -95,7 +95,7 @@ Run from a pack folder. Exit codes: 0 success; 1 expected failure (a check or li
 | `lab peek <steering\|hooks\|agents\|settings\|all>` | Names and counts under Kiro home, read only | nothing |
 | `lab snap [--with-backup]` | Hash config and trust classes of Kiro home | `.lab/snapshots/<id>/` |
 | `lab diff [--snapshot <id>]` | Added, removed, changed paths by class | nothing |
-| `lab restore [--apply] [--only <path>] [--yes]` | Dry run by default; undo allowlisted differences | Kiro home, only with `--apply` |
+| `lab restore [--apply] --only <path>` | Dry run by default; with `--apply` undo exactly one allowlisted path | Kiro home, one path, only with `--apply` |
 | `lab sandbox [--teardown]` | Prepare or remove the sandbox folders and print launch commands | `.lab/sandbox/**` |
 | `lab lint [unit]` | Format, section order, scopes, ledger, KB refs, provenance | nothing |
 | `lab test-pack` | Start, solve, check, clean each unit against a fake Kiro home | temp folder, then deleted |
@@ -166,7 +166,7 @@ Validation: `format` is `1`; `name` matches `^[a-z0-9-]+$`; `knowledgeBase` is a
   "kb": [ { "file": "06-steering.md", "section": "4.1", "label": "DOCS", "claim": "always loads in every interaction" } ],
   "uncertainDeps": [ { "id": "X2", "where": "facts-to-recheck.md section 1" } ],
   "ledger": [ { "id": "gw-trust", "kind": "incidental", "what": "workspace trust record",
-                "where": "<kiro home>/workspace-roots/<hash>/", "undo": "lab diff, then lab restore --only <path> --apply",
+                "where": "<kiro home>/workspace-roots/<hash>/", "undo": "lab diff, then lab restore --apply --only <path>",
                 "verifiedBy": "s11" } ],
   "checks": [ { "id": "s1", "kind": "verified", "type": "file-exists", "required": true,
                 "path": ".kiro/steering/crypt-always.md",
@@ -272,11 +272,11 @@ Classes of paths under Kiro home (anything unknown is `state`, never restorable)
 | memory | `memories/` | no (report only) |
 | state | `sessions/`, `logs/`, `cache/`, `cloud-cache/`, `extensions/`, `crew/`, `enterprise-management/`, and every unknown path | no |
 
-`snap` stores `{path: sha256, size, class}` for config and trust only (hash only, so secrets in `mcp.json` are never copied). With `--with-backup` it also copies bytes into `.lab/snapshots/<id>/files/` so changed or removed files can be restored; that folder is gitignored and the Lab warns the learner. `diff` prints added, removed, changed, grouped by class, with sizes only. `restore` is a dry run unless `--apply`. With `--apply` it deletes added config or trust paths, restores changed or removed ones only when a backup exists, asks for confirmation per path, and refuses links, paths outside the allowlist and paths not present in the diff.
+`snap` stores `{path: sha256, size, class}` for config and trust only (hash only, so secrets in `mcp.json` are never copied). With `--with-backup` it also copies bytes into `.lab/snapshots/<id>/files/` so changed or removed files can be restored; that folder is gitignored and the Lab warns the learner. `diff` prints added, removed, changed, grouped by class, with sizes only. `restore` is a dry run unless `--apply`. With `--apply` it deletes added config or trust paths, restores changed or removed ones only when a backup exists, acts on exactly the one path named by `--only <path>` (a dry run lists the candidates and prints the exact `--only` command; `--apply` without `--only` exits 2), and refuses links, paths outside the allowlist and paths not present in the diff.
 
 A prototype of the hash, diff and restore algorithm and of the `KIRO_HOME` acceptance rule ran in `%TEMP%\kiro-lab-design-persistence` against a fake Kiro home and was deleted afterwards [VERIFIED-run]. Results: added, removed and changed files were reported exactly; restore returned the tree to the snapshot; `KIRO_HOME` values were classified as `relative`, `root`, `contains-home` (the home folder itself and its parent) and `ok` (a temp folder, `~/.kiro-sandbox`). The real `~/.kiro` was never read or touched.
 
-Why restore is dangerous and how it is contained: Kiro may be writing to the same folder (sessions, logs). Therefore (1) restore is limited to config and trust classes, (2) it never replaces the whole folder, only named paths, (3) it requires `--apply` and a per-path confirmation, (4) it runs against Kiro home only when the snapshot's recorded `kiroHome` equals the current one.
+Why restore is dangerous and how it is contained: Kiro may be writing to the same folder (sessions, logs). Therefore (1) restore is limited to config and trust classes, (2) it never replaces the whole folder, only named paths, (3) it requires `--apply` and acts on one path per run via `--only`, (4) it runs against Kiro home only when the snapshot's recorded `kiroHome` equals the current one.
 
 ### The sandbox profile: evaluation
 
@@ -309,7 +309,7 @@ Fallback order if the sandbox does not behave: (1) snapshot, diff, restore on th
 
 Every unit's `ledger` lists each global write the unit can cause. `render.mjs` puts the list in the first block of `LESSON.md`:
 
-> **Scope: P (project only).** This lesson writes files only inside this folder. Kiro itself may also write: (1) a trust record under `<kiro home>/workspace-roots/` (undo: `lab diff`, then `lab restore --apply`), (2) chat history (cannot be removed by the Lab; see the Reset lesson). Run `lab snap` first if you want to see exactly what changed.
+> **Scope: P (project only).** This lesson writes files only inside this folder. Kiro itself may also write: (1) a trust record under `<kiro home>/workspace-roots/` (undo: `lab diff`, then `lab restore --apply --only <path>`; this works only when you ran `lab snap` first, otherwise you undo it by hand and `lab check --clean` says so), (2) chat history (cannot be removed by the Lab; see the Reset lesson). Run `lab snap` first if you want to see exactly what changed.
 
 `lab check --clean` runs each ledger entry's `verifiedBy` check and prints residue.
 
@@ -415,9 +415,9 @@ Not built in this step: other units, Casebook, sandbox, scaffold, build-site, sp
 | s8 | attested | file-matches | `evidence/manual-reply.txt` | contains `CRYPT-MANUAL` | fail | pass |
 | s9 | attested, `required: false` | file-matches `negate` | `evidence/always-reply.txt` | does NOT contain `CRYPT-MANUAL` | fail (file missing) | pass |
 | s10 | verified | global-absent | Kiro home `steering/` | no file name or content matches `CRYPT-` (content is matched in memory, never printed) | pass | pass |
-| s11 | verified, `required: false` | snapshot-clean | classes `config`, `trust` | no change since the learner's snapshot | skip | skip (the test uses a fake snapshot case separately) |
+| s11 | verified, `required: false` | snapshot-clean | classes `config`, `trust` | no change since the learner's snapshot | skip when no snapshot exists; pass when a snapshot exists and nothing changed | skip when no snapshot exists; pass when a snapshot exists and nothing changed |
 
-Expected starter result: required checks s1 to s8 fail, s9 fails (advice), s10 passes, s11 skips. Solution result: s1 to s10 pass, s11 skips.
+Expected starter result: required checks s1 to s8 fail, s9 fails (advice), s10 passes, s11 skips when no snapshot exists (passes when a snapshot exists and nothing changed). Solution result: s1 to s10 pass, s11 skips when no snapshot exists (passes when a snapshot exists and nothing changed).
 
 ### Exact content of the exercise (so the builder makes no decisions)
 
@@ -437,7 +437,7 @@ Expected starter result: required checks s1 to s8 fail, s9 fails (advice), s10 p
 7. **Where this touches your Kiro settings.** The scope banner expanded: P; incidental G: trust record and chat history; read-only look: `peek`.
 8. **Sources.** KB files (06, 11, 21) with section numbers and the docs URLs they cite: `https://kiro.dev/docs/steering.md`, `https://kiro.dev/docs/permissions.md`, `https://kiro.dev/docs/configuration.md`.
 
-Ledger entries: `gw-trust` (incidental, trust record, verifiedBy `s11`), `gw-chat` (incidental, chat history, verifiedBy `s10` is not a fit, so `verifiedBy: "manual"` with the `undo` text "delete the chat from Kiro's history UI; the Lab cannot do it"). To keep Requirement 4.6 consistent, `verifiedBy` accepts a check id or the literal `"manual"`, and `lab lint` prints a notice for `manual`.
+Ledger entries: `gw-trust` (incidental, trust record, verifiedBy `s11`, which needs a snapshot: only when the learner ran `lab snap` first; otherwise the entry is undone by hand and `check --clean` says so), `gw-chat` (incidental, chat history, verifiedBy `s10` is not a fit, so `verifiedBy: "manual"` with the `undo` text "delete the chat from Kiro's history UI; the Lab cannot do it"). To keep Requirement 4.6 consistent, `verifiedBy` accepts a check id or the literal `"manual"`, and `lab lint` prints a notice for `manual`.
 
 ### Engine slice and its tests (sample step)
 
@@ -454,7 +454,7 @@ Implements the commands `doctor`, `list`, `start`, `check`, `clean`, `peek`, `sn
 | Saved prompts | `.kiro/prompts/new-unit.md`, `review-unit.md` (IDE support per bundle; IDE docs page unconfirmed, U11) | Day 2 |
 | MCP | Not shipped. Backlog stretch. The Context7 and Exa powers installed in this environment were used during research and are noted in the build log, not shipped | n/a |
 | Powers | As above; learners are never asked to install one (G) | n/a |
-| Property-based testing | `fast-check` tests for the engine's invariants, required tasks | Day 1 to 2 |
+| Property-based testing | Seeded-loop property tests (small LCG, at least 100 cases each, no dependency) for the engine's invariants, required tasks | Day 1 to 2 |
 | Surfaces | IDE for the build and the learner path; CLI documented and, if the owner installs it, tested on Day 5 | Day 5 |
 | Persistence Model | `PERSISTENCE.md`, `lab peek/snap/diff/restore/sandbox`, tests | Day 1 to 4 |
 
@@ -487,7 +487,7 @@ All errors print: what happened, why, and the next command (Requirement 14.1). O
 | `lab diff` | no snapshot | yes | exit 2, "run lab snap first" | error |
 | `lab diff` | snapshot's `kiroHome` differs from current | yes | exit 2, explains and offers `--snapshot` | error |
 | `lab restore` | path outside allowlist, link, class not restorable | no (per path) | exit 4 for that path, others continue | error |
-| `lab restore --apply` | learner declines a path | yes | path skipped, exit 0 | info |
+| `lab restore --apply` | `--only` missing | yes | exit 2, "restore acts on one path per run"; the dry run prints the exact `--only` command | error |
 | `lab restore --apply` | backup absent for changed or removed path | yes | path skipped with "needs --with-backup snapshot" | warn |
 | `lab sandbox` | planned `KIRO_HOME` rejected by the Kiro rule | yes | exit 2 with the rule name | error |
 | `lab lint` | any rule fails | yes | exit 1, list of findings with unit and field | error |
@@ -564,8 +564,8 @@ For every unit in a pack, start, then solution overlay, then `lab clean` leaves 
 
 ## Testing Strategy
 
-- **Unit tests** (`node --test`): schema validators, front-matter parser edge cases (BOM, CRLF, empty block, quoted values), each check type, render output (banner first, checklist only after practice), classification of Kiro-home paths, the guard script's stdin contract.
-- **Property tests** (`fast-check`, at least 100 runs each): Properties 1 to 10, each tagged with its id and the requirement it validates. Required tasks, not optional (the winning 2025 repo left optional PBT tasks unrun [KB 20]).
+- **Unit tests** (`node --test "skeleton/test/*.test.mjs"`; a bare directory argument such as `node --test skeleton/test` fails on Node 22, so the script uses a glob): schema validators, front-matter parser edge cases (BOM, CRLF, empty block, quoted values), each check type, render output (banner first, checklist only after practice), classification of Kiro-home paths, the guard script's stdin contract.
+- **Property tests** (seeded loops with a small LCG, at least 100 cases each, seed printed on failure, no dependency): Properties 1 to 10, each tagged with its id and the requirement it validates. Required tasks, not optional (the winning 2025 repo left optional PBT tasks unrun [KB 20]).
 - **Integration tests**: `lab test-pack` on every pack, run against a fake Kiro home under the OS temp folder; a script runs the CLI end to end for the sample lesson: start, apply solution, check (exit 0), clean, check --clean.
 - **What cannot be unit tested**: the Kiro UI, trust prompts, permission modes, model replies, hook firing, the sandbox profile, CLI behavior. These get manual smoke tests, recorded in `build-log.md` with the Kiro version, and are labelled in the text until confirmed.
 - **Windows specifics** from the KB: PowerShell 5.1 `Set-Content -Encoding utf8` writes a BOM that breaks `JSON.parse`; scripts committed from Windows lose the executable bit and may gain CRLF. Mitigations: the Lab never needs the executable bit (always `node file.mjs`), `.gitattributes` forces LF [VERIFIED-run in interactivity 1.1], and `frontmatter` and JSON readers strip a BOM and report it.
@@ -579,7 +579,7 @@ For every unit in a pack, start, then solution overlay, then `lab clean` leaves 
 | R3 | Parent `.kiro` inheritance when the lab workspace sits inside the repo (undocumented) | Repo steering could leak into exercises | Lab workspace holds unique markers; `lab doctor` explains; if a leak is observed, move `.lab` workspace outside the repo to `%TEMP%` with a pointer file (decision deferred to the owner) |
 | R4 | CLI not installed locally | CLI steps untested | Labelled "from the docs, not yet run"; the owner decides on Day 5 whether to install the CLI (global install, so the owner's call) |
 | R5 | Sandbox profile unverified (PM1 to PM6) | Learner may be unable to isolate global writes | Opt-in; fallback order; unit text states what is unverified |
-| R6 | `restore --apply` touches the real Kiro home | Possible data loss | Dry-run default, per-path confirmation, allowlist, config and trust only, tested against fake homes (Property 4, 9) |
+| R6 | `restore --apply` touches the real Kiro home | Possible data loss | Dry-run default, one path per run (`--only`), allowlist, config and trust only, tested against fake homes (Property 4, 9) |
 | R7 | Model output is probabilistic | Attested checks may fail even when the learner did it right | "Re-ask once" hints; s9 is advice-level; checks never claim proof |
 | R8 | Credits: Free plan is 50 credits per month [DOCS]; per-lesson spend is unmeasured | A learner could run out | Units keep to a handful of short prompts; measure on Day 5 and add numbers only then |
 | R9 | Node.js not installed | No checker | `lab doctor`; hand checklist fallback; README step with the official installer |

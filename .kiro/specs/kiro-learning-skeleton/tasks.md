@@ -4,13 +4,13 @@
 
 Phase A (tasks 1 to 5) is the next workflow step: build the minimum engine slice and exactly one sample lesson, `02-steering-house-rules`, then write `REVIEW.md` for the owner's approval. Phase B (tasks 6 to 11) starts only after approval and covers the rest of the 6-day plan. Each Phase B group should get its own spec under `.kiro/specs/` (`lab-engine`, `academy-pack`, `casebook-pack`, `persistence-tools`) so spec-driven usage is real and visible.
 
-Rules for the builder: write only inside the repository folders named below; never write under `~/.kiro`; use throwaway folders under `%TEMP%\kiro-lab-<topic>` for experiments and delete them; tests use a fake Kiro home under the OS temp folder. Do not create a git repository and do not deploy.
+Rules for the builder: write only inside the repository folders named below; never write under `~/.kiro`; use throwaway folders under `%TEMP%\kiro-lab-<topic>` for experiments and delete them; tests use a fake Kiro home under the OS temp folder. The repository exists on branch `build/engine`; do not push or make it public, and do not deploy.
 
 ## Tasks
 
 - [ ] 1. Repository scaffolding
-  - [ ] 1.1 Create root `package.json` (`"type": "module"`, script `test` = `node --test skeleton/test`, devDependency `fast-check`), `.gitignore` (ignore `.lab/`, `node_modules/`, `.env`; never list `.kiro`), `.gitattributes` (`* text=auto eol=lf`, `*.mjs text eol=lf`), and an MIT `LICENSE`
-    - Run `npm install` inside the repo only. No global installs.
+  - [ ] 1.1 Create root `package.json` (`"type": "module"`, script `test` = `node --test "skeleton/test/*.test.mjs"`, no dependencies), `.gitignore` (ignore `.lab/`, `node_modules/`, `.env`; never list `.kiro`), `.gitattributes` (`* text=auto eol=lf`, `*.mjs text eol=lf`), and an MIT `LICENSE`
+    - There is no `npm install` step and no dependency. No global installs.
     - _Requirements: 5.7, 9.1, 15.1_
   - [ ] 1.2 Create `skeleton/` and `apps/academy/` with `package.json` (script `lab` = `node ../../skeleton/bin/lab.mjs`), `pack.json` (units 00 to 05, only `02-steering-house-rules` has status `built`), and a short `README.md`
     - _Requirements: 10.1, 10.2, 10.4, 10.5_
@@ -32,7 +32,7 @@ Rules for the builder: write only inside the repository folders named below; nev
   - [ ] 2.6 Write the property test for Property 5 (check purity and determinism)
     - **Property 5: Check purity and determinism**
     - **Validates: Requirements 3.1, 3.5**
-  - [ ] 2.7 Implement `snapshot.mjs` (`take`, `diff`, `restore` with dry run, per-path confirmation, allowlist, link refusal) and the `peek` command
+  - [ ] 2.7 Implement `snapshot.mjs` (`take`, `diff`, `restore` with dry run, one path per run via `--only`, allowlist, link refusal) and the `peek` command
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7_
   - [ ] 2.8 Write property tests for Property 4 (diff and restore) and Property 9 (read-only commands leave Kiro home unchanged) against a fake Kiro home
     - **Property 4: Diff and restore on a fake Kiro home**

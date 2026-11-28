@@ -111,7 +111,7 @@ Assumptions (marked for the design review):
 2. WHEN the learner runs `lab snap`, THE Lab SHALL store SHA-256 hashes of files in the config and trust classes of Kiro home under `<app>/.lab/snapshots/<id>/`, and SHALL copy file bytes only when `--with-backup` is given.
 3. WHEN the learner runs `lab diff`, THE Lab SHALL list added, removed and changed paths grouped by class (config, trust, memory, state) and SHALL print sizes but never contents.
 4. THE `lab restore` command SHALL be a dry run unless `--apply` is given.
-5. WHEN `lab restore --apply` runs, THE Lab SHALL act only on paths present in the diff and in the restorable classes (config, trust), SHALL delete paths that were added, SHALL restore changed or removed files only if a backup exists, and SHALL ask the learner to confirm each path unless `--yes` is given.
+5. WHEN `lab restore --apply` runs, THE Lab SHALL act only on paths present in the diff and in the restorable classes (config, trust), SHALL delete paths that were added, SHALL restore changed or removed files only if a backup exists, and SHALL act on exactly the one path given by `--only <path>` and refuse to act without it.
 6. IF the snapshot is missing, a path is outside the allowlist or a path is a symbolic link, THEN THE Lab SHALL refuse that path, name the reason and exit with code 4.
 7. THE Lab SHALL report memory and state classes (sessions, logs, caches) in `lab diff` and SHALL NOT restore them.
 8. THE Lab SHALL resolve Kiro home with the same rule Kiro documents: use `KIRO_HOME` only if it is absolute, is not a filesystem root and is not the user's home or an ancestor of it; otherwise use `~/.kiro`.
