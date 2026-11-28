@@ -8,73 +8,73 @@ Rules for the builder: write only inside the repository folders named below; nev
 
 ## Tasks
 
-- [ ] 1. Repository scaffolding
-  - [ ] 1.1 Create root `package.json` (`"type": "module"`, script `test` = `node --test "skeleton/test/*.test.mjs"`, no dependencies), `.gitignore` (ignore `.lab/`, `node_modules/`, `.env`; never list `.kiro`), `.gitattributes` (`* text=auto eol=lf`, `*.mjs text eol=lf`), and an MIT `LICENSE`
+- [x] 1. Repository scaffolding
+  - [x] 1.1 Create root `package.json` (`"type": "module"`, script `test` = `node --test "skeleton/test/*.test.mjs"`, no dependencies), `.gitignore` (ignore `.lab/`, `node_modules/`, `.env`; never list `.kiro`), `.gitattributes` (`* text=auto eol=lf`, `*.mjs text eol=lf`), and an MIT `LICENSE`
     - There is no `npm install` step and no dependency. No global installs.
     - _Requirements: 5.7, 9.1, 15.1_
-  - [ ] 1.2 Create `skeleton/` and `apps/academy/` with `package.json` (script `lab` = `node ../../skeleton/bin/lab.mjs`), `pack.json` (units 00 to 05, only `02-steering-house-rules` has status `built`), and a short `README.md`
+  - [x] 1.2 Create `skeleton/` and `apps/academy/` with `package.json` (script `lab` = `node ../../skeleton/bin/lab.mjs`), `pack.json` (units 00 to 05, only `02-steering-house-rules` has status `built`), and a short `README.md`
     - _Requirements: 10.1, 10.2, 10.4, 10.5_
 
-- [ ] 2. Engine slice
-  - [ ] 2.1 Implement `fsguard.mjs` (`resolveInside`, `safeRemove`, marker handling) and `kirohome.mjs` (`resolveKiroHome`, read-only listing and classification)
+- [x] 2. Engine slice
+  - [x] 2.1 Implement `fsguard.mjs` (`resolveInside`, `safeRemove`, marker handling) and `kirohome.mjs` (`resolveKiroHome`, read-only listing and classification)
     - _Requirements: 5.1, 5.3, 6.1, 6.8, 6.9_
-  - [ ] 2.2 Write property tests for Property 1 (path containment) and Property 7 (Kiro home rule), tagged with property id and requirement
+  - [x] 2.2 Write property tests for Property 1 (path containment) and Property 7 (Kiro home rule), tagged with property id and requirement
     - **Property 1: Path containment**
     - **Property 7: Kiro home acceptance rule**
     - **Validates: Requirements 5.1, 5.3, 6.8, 7.1**
-  - [ ] 2.3 Implement `frontmatter.mjs` and `schema.mjs` (validators for `pack.json`, `lesson.json`, check objects, with field-path error messages)
+  - [x] 2.3 Implement `frontmatter.mjs` and `schema.mjs` (validators for `pack.json`, `lesson.json`, check objects, with field-path error messages)
     - _Requirements: 3.6, 4.1, 9.4_
-  - [ ] 2.4 Write the property test for Property 3 (front matter round trip and byte-zero rule)
+  - [x] 2.4 Write the property test for Property 3 (front matter round trip and byte-zero rule)
     - **Property 3: Front matter round trip and byte-zero rule**
     - **Validates: Requirements 3.1, 11.2**
-  - [ ] 2.5 Implement `checks.mjs` with the sample-slice types `file-exists`, `file-absent`, `file-matches` (with `negate`), `front-matter`, `global-absent`, `snapshot-clean`, and the report format with verified and attested counts
+  - [x] 2.5 Implement `checks.mjs` with the sample-slice types `file-exists`, `file-absent`, `file-matches` (with `negate`), `front-matter`, `global-absent`, `snapshot-clean`, and the report format with verified and attested counts
     - _Requirements: 3.1, 3.2, 3.3, 3.5, 3.7_
-  - [ ] 2.6 Write the property test for Property 5 (check purity and determinism)
+  - [x] 2.6 Write the property test for Property 5 (check purity and determinism)
     - **Property 5: Check purity and determinism**
     - **Validates: Requirements 3.1, 3.5**
-  - [ ] 2.7 Implement `snapshot.mjs` (`take`, `diff`, `restore` with dry run, one path per run via `--only`, allowlist, link refusal) and the `peek` command
+  - [x] 2.7 Implement `snapshot.mjs` (`take`, `diff`, `restore` with dry run, one path per run via `--only`, allowlist, link refusal) and the `peek` command
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7_
-  - [ ] 2.8 Write property tests for Property 4 (diff and restore) and Property 9 (read-only commands leave Kiro home unchanged) against a fake Kiro home
+  - [x] 2.8 Write property tests for Property 4 (diff and restore) and Property 9 (read-only commands leave Kiro home unchanged) against a fake Kiro home
     - **Property 4: Diff and restore on a fake Kiro home**
     - **Property 9: Read-only commands leave Kiro home unchanged**
     - **Validates: Requirements 6.1, 6.3, 6.5, 6.7, 6.9, 3.5**
-  - [ ] 2.9 Implement `render.mjs`, `ui.mjs` (Pip lines, `NO_COLOR`), `pack.mjs`, and the commands `doctor`, `list`, `start`, `check` (with `--clean` and `--json`), `clean`, with exit codes 0 to 4 as in the design
+  - [x] 2.9 Implement `render.mjs`, `ui.mjs` (Pip lines, `NO_COLOR`), `pack.mjs`, and the commands `doctor`, `list`, `start`, `check` (with `--clean` and `--json`), `clean`, with exit codes 0 to 4 as in the design
     - _Requirements: 2.1, 2.5, 3.4, 4.2, 5.2, 5.6, 14.1, 14.2_
-  - [ ] 2.10 Write the property test for Property 2 (clean removes only the workspace, idempotent)
+  - [x] 2.10 Write the property test for Property 2 (clean removes only the workspace, idempotent)
     - **Property 2: Clean removes only the workspace and is idempotent**
     - **Validates: Requirements 5.2, 5.4**
-  - [ ] 2.11 Implement the minimal `lint.mjs` (section order per unit type, scope tags, ledger fields, KB refs exist, label rules, UNCERTAIN consistency, provenance patterns) and write property tests for Property 6 (section order) and Property 8 (provenance)
+  - [x] 2.11 Implement the minimal `lint.mjs` (section order per unit type, scope tags, ledger fields, KB refs exist, label rules, UNCERTAIN consistency, provenance patterns) and write property tests for Property 6 (section order) and Property 8 (provenance)
     - **Property 6: Section order validator**
     - **Property 8: Provenance lint**
     - **Validates: Requirements 1.1, 1.2, 1.3, 4.1, 4.4, 4.6, 8.1, 8.2, 8.3**
-  - [ ] 2.12 Implement `testpack.mjs` (`lab test-pack`: start, solution overlay, check, starter-fails-expected, clean, fake-home hash equality) and write the test for Property 10
+  - [x] 2.12 Implement `testpack.mjs` (`lab test-pack`: start, solution overlay, check, starter-fails-expected, clean, fake-home hash equality) and write the test for Property 10
     - **Property 10: Undo is complete for every unit**
     - **Validates: Requirements 5.5, 5.6, 11.2**
 
-- [ ] 3. Templates shipped into every lab workspace
-  - [ ] 3.1 Write `skeleton/template/workspace-base/.kiro/agents/tutor.md` (read-only tools, hints before answers, reads `LESSON.md`, no provenance text) and make `lab start` copy it
+- [x] 3. Templates shipped into every lab workspace
+  - [x] 3.1 Write `skeleton/template/workspace-base/.kiro/agents/tutor.md` (read-only tools, hints before answers, reads `LESSON.md`, no provenance text) and make `lab start` copy it
     - _Requirements: 12.1, 12.2, 12.3, 12.4_
-  - [ ] 3.2 Write `skeleton/hooks/guard-global-kiro.mjs`, the template `lab-guard.json` (v1 format, `PreToolUse`, matcher regex from the design), and a script-contract test (stdin JSON in, exit code 2 or 0 out) covering real-home paths, `~/.kiro`, `%USERPROFILE%`, project paths, and a sandbox `KIRO_HOME`
+  - [x] 3.2 Write `skeleton/hooks/guard-global-kiro.mjs`, the template `lab-guard.json` (v1 format, `PreToolUse`, matcher regex from the design), and a script-contract test (stdin JSON in, exit code 2 or 0 out) covering real-home paths, `~/.kiro`, `%USERPROFILE%`, project paths, and a sandbox `KIRO_HOME`
     - _Requirements: 13.2, 4.3_
-  - [ ] 3.3 Run the hook smoke test in a Kiro IDE window if one is available to the builder: a log-writing hook must fire after an agent file save; record result, Kiro version and shell in `.kiro/reference/build-log.md`. If no IDE window is available, record "not run" in `REVIEW.md` and leave the hook labelled unconfirmed
+  - [x] 3.3 Run the hook smoke test in a Kiro IDE window if one is available to the builder: a log-writing hook must fire after an agent file save; record result, Kiro version and shell in `.kiro/reference/build-log.md`. If no IDE window is available, record "not run" in `REVIEW.md` and leave the hook labelled unconfirmed
     - _Requirements: 13.3_
 
-- [ ] 4. Sample lesson `02-steering-house-rules`
-  - [ ] 4.1 Write `lesson.json` exactly as specified in the design (scope P, exercises with G-read tag for `peek`, checks s1 to s11, ledger `gw-trust` and `gw-chat`, KB refs with labels, `uncertainDeps` X2, X13 and agents-perms 9, `mkdirs`)
+- [x] 4. Sample lesson `02-steering-house-rules`
+  - [x] 4.1 Write `lesson.json` exactly as specified in the design (scope P, exercises with G-read tag for `peek`, checks s1 to s11, ledger `gw-trust` and `gw-chat`, KB refs with labels, `uncertainDeps` X2, X13 and agents-perms 9, `mkdirs`)
     - _Requirements: 3.2, 4.1, 4.4, 4.6, 8.1, 8.2, 11.1, 11.4_
-  - [ ] 4.2 Write `lesson.md` with the eight sections in order, plain-language textbook text derived only from the named KB sections, a full worked example, steps 0 to 8, three reflection questions with hidden answers, scope banner source text, and Sources with KB files and docs URLs; no provenance text; no UNCERTAIN fact stated as fact
+  - [x] 4.2 Write `lesson.md` with the eight sections in order, plain-language textbook text derived only from the named KB sections, a full worked example, steps 0 to 8, three reflection questions with hidden answers, scope banner source text, and Sources with KB files and docs URLs; no provenance text; no UNCERTAIN fact stated as fact
     - _Requirements: 1.1, 1.4, 1.5, 1.6, 1.7, 2.3, 2.4, 4.8, 8.1, 8.2, 8.5, 11.3_
-  - [ ] 4.3 Create `starter/guestbook.md`, `starter/evidence/README.txt`, and `solution/` files with the exact contents specified in the design
+  - [x] 4.3 Create `starter/guestbook.md`, `starter/evidence/README.txt`, and `solution/` files with the exact contents specified in the design
     - _Requirements: 11.2_
-  - [ ] 4.4 Run `lab lint`, `lab test-pack` and an end-to-end script (start, solution, check exits 0, clean, `check --clean`) against the sample; fix findings
+  - [x] 4.4 Run `lab lint`, `lab test-pack` and an end-to-end script (start, solution, check exits 0, clean, `check --clean`) against the sample; fix findings
     - _Requirements: 5.5, 11.1, 11.2_
 
-- [ ] 5. Review package for the owner
-  - [ ] 5.1 Write `.kiro/specs/kiro-learning-skeleton/REVIEW.md`: what was built, how to run it in two commands, the verified-versus-assumed table for the sample, test results, hook smoke-test result, open decisions for the owner (R3 workspace location, repo name, live URL choice, sandbox verdict), and the list of UNCERTAIN items relied upon
+- [x] 5. Review package for the owner
+  - [x] 5.1 Write `.kiro/specs/kiro-learning-skeleton/REVIEW.md`: what was built, how to run it in two commands, the verified-versus-assumed table for the sample, test results, hook smoke-test result, open decisions for the owner (R3 workspace location, repo name, live URL choice, sandbox verdict), and the list of UNCERTAIN items relied upon
     - _Requirements: 11.5_
-  - [ ] 5.2 Append a build-log entry for the spec, the sample lesson and any surprises
+  - [x] 5.2 Append a build-log entry for the spec, the sample lesson and any surprises
     - _Requirements: 13.5_
-  - [ ] 5.3 Checkpoint: stop and wait for the owner's approval before Phase B. Ensure all tests pass and ask the user if questions arise.
+  - [x] 5.3 Checkpoint: stop and wait for the owner's approval before Phase B. Ensure all tests pass and ask the user if questions arise.
 
 - [ ] 6. Kiro assets in `.kiro/` (Phase B, after approval)
   - [ ] 6.1 Add steering files: `tech.md`, `structure.md`, `persistence.md` (always, short), `lesson-authoring.md` (fileMatch on unit folders)
@@ -141,6 +141,7 @@ Rules for the builder: write only inside the repository folders named below; nev
 - Property tests (2.2, 2.4, 2.6, 2.8, 2.10, 2.11, 2.12) are required tasks, not optional, so the property-based testing claim is backed by executed tests.
 - Tasks marked with `*` are optional and can be skipped without breaking the submission.
 - Task 3.3 and any other step that needs a running Kiro window may be impossible for an automated builder; record the gap instead of guessing.
+- Task 5.3 checkpoint: the owner's approval (2026-11-27) and the build brief satisfy it; tasks 1 to 5 were built on branch `build/engine`. Task 3.3 ran in Kiro IDE 1.5.49: the `PostFileSave` marker hook fired (see `build-log.md`).
 - `.config.kiro` is not hand-written; Kiro creates it when the spec is opened in the IDE.
 
 ## Task Dependency Graph
