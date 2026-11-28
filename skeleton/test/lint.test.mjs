@@ -101,3 +101,34 @@ test('Property 6: lint accepts a unit if and only if the sections are exactly th
     assert.equal(!res.errors.some((e) => /sections must be exactly/.test(e)), exact, titles.join(' | '));
   });
 });
+
+
+// ---- task 7.4: finished lint rules ----
+import { lintAll } from '../src/cli.mjs';
+import { packObj } from './helpers.mjs';
+
+test('lint: G-sandbox exercise requires requiresSandbox; with it the unit is accepted', () => {
+  const bad = lintWith(null, (j) => { j.exercises.push({ id: 'ex9', title: 'x', scope: 'G-sandbox' }); });
+  assert.ok(bad.errors.some((e) => /G-sandbox but the unit does not set requiresSandbox/.test(e)), JSON.stringify(bad.errors));
+  const ok = lintWith(null, (j) => { j.exercises.push({ id: 'ex9', title: 'x', scope: 'G-sandbox' }); j.requiresSandbox = true; });
+  assert.deepEqual(ok.errors, []);
+});
+
+test('lint: a manual ledger entry gives a notice; a verifiedBy that is neither a check nor manual is an error', () => {
+  const r = lintWith();
+  assert.ok(r.notices.some((n) => /gw-chat.*manual/.test(n)));
+  const bad = lintWith(null, (j) => { j.ledger[0].verifiedBy = 'nope'; });
+  assert.ok(bad.errors.some((e) => /verifiedBy must be a check id or "manual"/.test(e)));
+});
+
+test('lint: a built unit with missing parts reports each missing part; planned units need no folder', () => {
+  const s = scratch();
+  const p = packObj(s.pack);
+  assert.deepEqual(lintAll(p).map((x) => x.id), [UNIT]); // five planned units have no folder and are skipped
+  fs.rmSync(path.join(s.pack, 'lessons', UNIT, 'solution'), { recursive: true });
+  fs.rmSync(path.join(s.pack, 'lessons', UNIT, 'starter'), { recursive: true });
+  const [r] = lintAll(p);
+  assert.deepEqual(r.errors, ['missing starter', 'missing solution']);
+  fs.rmSync(path.join(s.pack, 'lessons', UNIT), { recursive: true });
+  assert.deepEqual(lintAll(p)[0].errors.sort(), ['missing lesson.json', 'missing lesson.md', 'missing solution', 'missing starter']);
+});

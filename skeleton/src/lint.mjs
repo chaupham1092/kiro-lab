@@ -40,10 +40,12 @@ export function lintUnit({ unitDir, pack, packDir }) {
   const errors = [];
   const warnings = [];
   const notices = [];
+  // A built unit needs all four parts; without them nothing else can be read.
+  for (const part of ['lesson.md', 'lesson.json', 'starter', 'solution']) if (!fs.existsSync(path.join(unitDir, part))) errors.push(`missing ${part}`);
+  if (errors.length) return { errors, warnings, notices };
   const lessonJson = readJson(path.join(unitDir, 'lesson.json'));
   const md = fs.readFileSync(path.join(unitDir, 'lesson.md'), 'utf8');
   for (const e of validateLesson(lessonJson)) errors.push(`lesson.json: ${e}`);
-  for (const part of ['lesson.md', 'lesson.json', 'starter', 'solution']) if (!fs.existsSync(path.join(unitDir, part))) errors.push(`missing ${part}`);
 
   const required = pack.unitTypes.lesson;
   const secs = sections(md);
@@ -62,6 +64,7 @@ export function lintUnit({ unitDir, pack, packDir }) {
   // scope rules
   const sandbox = lessonJson.requiresSandbox === true;
   const incidental = (lessonJson.ledger || []).some((g) => g.kind === 'incidental' && g.undo);
+  for (const e of lessonJson.exercises || []) if (e.scope === 'G-sandbox' && !sandbox) errors.push(`exercise ${e.id} is scope G-sandbox but the unit does not set requiresSandbox`);
   for (const e of lessonJson.exercises || []) if (e.scope === 'G' && !sandbox && !incidental) errors.push(`exercise ${e.id} is scope G without sandbox or incidental ledger entry`);
   for (const g of lessonJson.ledger || []) if (g.verifiedBy === 'manual') notices.push(`ledger "${g.id}" is manual: the unit must say only the learner can undo it`);
 
