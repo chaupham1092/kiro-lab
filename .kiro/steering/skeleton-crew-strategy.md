@@ -14,7 +14,7 @@ skeleton/              the reusable template: lean core, docs, generator or conf
 apps/academy/          application 1 "Haunted Academy", own README, runs on its own, built from the skeleton
 apps/casebook/         application 2 "The Exorcist's Casebook", own README, runs on its own, built from the skeleton
 ```
-Decided 2026-11-27 (user said not to ask the organizers): keep the two apps under `apps/`. Two separate folders satisfies the rule as written, and the 2025 grand prize winner (InteractionKit) kept its two apps under one `my_apps/` folder. The README and Devpost description must name both app folders in their first lines. Each app should be separately runnable and have its own live URL, and the submission lists both.
+Open question to settle early (Kiro Discord #kiroween-hackathon or the hackathon manager, sara@devpost.com): whether judges want the two apps at the top level of the repo rather than under `apps/`. If unsure, keep `apps/` and state the paths clearly in the README and Devpost description. Each app should be separately runnable and have its own live URL, and the submission lists both.
 
 ## What the 2025 Skeleton Crew entries and grand prize show
 - **Confirmed 2025 "Best Skeleton Crew" winner: Impulse Kit** (https://devpost.com/software/impulse-kit, also won "Bonus: Most Creative"): one skeleton spec for a Go/No-Go training loop (timing, scoring, state machine, reaction logic) and three games as small override layers (new images, rules, classification). Plain HTML/CSS/JS. Lesson: a tiny, clearly specified core plus very thin per-app overrides.
