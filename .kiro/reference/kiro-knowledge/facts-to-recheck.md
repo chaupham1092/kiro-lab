@@ -533,3 +533,6 @@ Kiro IDE 1.5.49, 2026-11-27.
 - SC-2 (`15-cli.md`): built-in agent identifiers `kiro_default`, `kiro_help`, `kiro_planner` and "cannot be edited". Live built-in agents page lists Default, Spec, Quick Spec, Bug Fix, Plan, Guide, Help (Guide and Help CLI only) with no identifiers.
 - SC-3 (`15-cli.md`): `kiro-cli integrations install kiro-command-router` and `kiro set-default cli|ide`. Not found on the CLI setup or install pages. Run `kiro-cli integrations --help` after installing the CLI.
 - SC-4 (`07-hooks.md`): JSON event strings `PostFileCreate`, `PostFileSave`, `PostFileDelete`, `PreTaskExec`, `PostTaskExec`, `UserPromptSubmit`. The live `.md` twins and SPA HTML do not expose them. Originally taken from the installed IDE bundle; confirm in a real hook file.
+
+### Hook smoke test result (2026-11-27, IDE 1.5.49, workspace run)
+- [VERIFIED-run] A workspace hook file `.kiro/hooks/<name>.json` in format v1 with trigger `PostFileSave` and a `matcher` regex ran its `command` action after the agent's file-write tool created a matching new file (marker line observed within about 6 seconds). This narrows SC-4 for `PostFileSave` on this version and surface only. Still open: saves typed by a person in the editor, edits of existing files, the other trigger names, which shell runs the command on Windows, and `PreToolUse` exit 2 blocking.
