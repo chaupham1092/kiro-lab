@@ -538,5 +538,4 @@ Kiro IDE 1.5.49, 2026-11-27.
 - [VERIFIED-run] A workspace hook file `.kiro/hooks/<name>.json` in format v1 with trigger `PostFileSave` and a `matcher` regex ran its `command` action after the agent's file-write tool created a matching new file (marker line observed within about 6 seconds). This narrows SC-4 for `PostFileSave` on this version and surface only. Still open: saves typed by a person in the editor, edits of existing files, the other trigger names, which shell runs the command on Windows, and `PreToolUse` exit 2 blocking.
 
 ### Day 2 assets, not yet observed in the IDE (2026-11-27)
-- [UNCERTAIN] Project hooks lint-unit (PostFileSave) and guard-global-kiro (PreToolUse, exit 2) are contract-tested as scripts only. Firing and blocking inside Kiro are not observed. Agents lesson-author and lesson-reviewer (permissions and resources fields) and prompts 
-ew-unit and eview-unit ($ARGUMENTS) are written from the docs and not loaded in the IDE.
+- [UNCERTAIN] Project hooks lint-unit (PostFileSave) and guard-global-kiro (PreToolUse, exit 2) are contract-tested as scripts only. Firing and blocking inside Kiro are not observed. Agents lesson-author and lesson-reviewer (permissions and resources fields) and prompts new-unit and review-unit ($ARGUMENTS) are written from the docs and not loaded in the IDE.
