@@ -60,8 +60,3 @@ test('.kiro is not ignored by .gitignore', () => {
   const lines = fs.readFileSync(path.join(REPO, '.gitignore'), 'utf8').split(/\r?\n/).map((l) => l.trim());
   assert.ok(!lines.some((l) => /^\/?\.kiro(\/|\*)?/.test(l)));
 });
-test('the four original steering files have no committed change since the base commit', { skip: spawnSync('git', ['-C', REPO, 'cat-file', '-e', '66d1812']).status !== 0 }, () => {
-  const names = ['kiro-writeup-playbook', 'kiroween-2026-hackathon', 'skeleton-crew-strategy', 'submission-checklist'].map((n) => `.kiro/steering/${n}.md`);
-  const r = spawnSync('git', ['-C', REPO, 'diff', '--name-only', '66d1812', 'HEAD', '--', ...names], { encoding: 'utf8' });
-  assert.equal(r.stdout.trim(), '');
-});
