@@ -97,9 +97,9 @@ Rules for the builder: write only inside the repository folders named below; nev
     - _Requirements: 4.4, 7.4, 8.4_
 
 - [ ] 8. Academy lessons (Phase B, spec `academy-pack`)
-  - [ ] 8.1 `00-first-run-and-footprint`
+  - [x] 8.1 `00-first-run-and-footprint`
     - _Requirements: 1.1, 4.8, 10.4_
-  - [ ] 8.2 `01-chat-review-undo`
+  - [x] 8.2 `01-chat-review-undo`
     - _Requirements: 1.1, 4.8, 10.4_
   - [ ] 8.3 `03-specs-idea-to-tasks`
     - _Requirements: 1.1, 10.4_
