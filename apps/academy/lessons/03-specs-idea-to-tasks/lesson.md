@@ -140,11 +140,11 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 1.** Run `lab start 03-specs-idea-to-tasks`. The Lab builds a throwaway workspace folder and prints its location.
 
-**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. It is a throwaway folder.
+**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9). It is a throwaway folder.
 
 **Step 3.** Open `LESSON.md` in that folder. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
-**Step 4.** Open `idea.md` in the same folder and read it. Press `Ctrl+L` to open the chat. Note what the permission mode menu in the chat box says.
+**Step 4.** Open `idea.md` in the same folder and read it. Press `Ctrl+L` to open the chat. Note what the permission mode menu in the chat box says (X13).
 
 **Step 5.** Start a Quick Spec. On the "Let's build" screen choose Quick Spec. Or click the agent name in the chat input bar and pick Quick Spec. Then type: `Create a Quick Spec named guestbook-greeter for the idea in idea.md. Do not implement any task.`
 

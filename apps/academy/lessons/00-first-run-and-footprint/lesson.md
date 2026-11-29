@@ -38,8 +38,8 @@ Your Kiro home folder is not one settings file. It is a whole tree. On a real in
 **How the Lab treats each place.** For P, you build things and then delete the folder. For G, you only look: `lab peek` lists file names and counts in your Kiro home and never prints contents. `lab snap` and `lab diff` show what changed there between two moments. Nothing in this course writes to your real Kiro home.
 
 > **Things the documentation has not settled.** The lesson works around both, so neither can trip you up.
-> - Which permission mode a fresh Kiro IDE starts in is not settled. You will read the mode off your own chat box instead of assuming it.
-> - The exact wording of the IDE's trust prompt is not documented. This course describes the prompt by what it does, not by its words, in every lesson.
+> - Which permission mode a fresh Kiro IDE starts in is not settled. You will read the mode off your own chat box instead of assuming it. (X13)
+> - The exact wording of the IDE's trust prompt is not documented. This course describes the prompt by what it does, not by its words, in every lesson. (agents-perms-9)
 
 ## Worked example
 

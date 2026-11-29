@@ -49,7 +49,7 @@ The Lab sorts paths into classes. `config` covers `settings`, `steering`, `hooks
 Because `KIRO_HOME` moves everything the Lab reads, `lab snap`, `lab diff`, `lab restore` and `lab check` in a terminal that has the variable set all work on the sandbox's Kiro home. That is why this lesson can practise on a safe folder without starting Kiro at all.
 
 > **Things the documentation has not settled.** The lesson works around each of these, so none of them can trip you up.
-> - Which permission mode a fresh Kiro IDE starts in is not settled. Part C asks you to read the mode off your own chat box.
+> - Which permission mode a fresh Kiro IDE starts in is not settled. Part C asks you to read the mode off your own chat box. (X13)
 > - Nobody has confirmed that the IDE keeps **all** its global files inside the sandbox. Open questions: where the sign-in is stored (expect to sign in again), whether trust records and memories move, whether the IDE still writes something into your real Kiro home, whether the `kiro` command passes the folder options along, whether a second Kiro can run beside your main one, and whether a new sandbox starts as a fully fresh IDE. Steps 5 to 12 never start Kiro, so they do not depend on any of this. Part C is an experiment with a safety net.
 
 ## Worked example
@@ -215,7 +215,7 @@ All three counts should now be 0.
 
 **Step 14.** In the first terminal, run `lab sandbox` again. It prints two commands, one for PowerShell and one for POSIX shells. Each sets `KIRO_HOME` and starts Kiro with the two IDE folder options and the lab workspace folder. Run the one for your shell. If Kiro opens your normal window and profile instead, close it and stop here. It means the options were not passed along.
 
-**Step 15.** In the sandboxed Kiro, expect to sign in again. Trust the lab folder if asked. Press `Ctrl+L`, and write down the permission mode you see. Then ask Kiro: `Run node --version and show me the output.` When the prompt appears, read its choices, then click **Allow**. Ask the same thing again. Does it prompt you again? Write it down.
+**Step 15.** In the sandboxed Kiro, expect to sign in again. Trust the lab folder if asked (the prompt's exact wording is not documented, so see the note above) (agents-perms-9). Press `Ctrl+L`, and write down the permission mode you see. Then ask Kiro: `Run node --version and show me the output.` When the prompt appears, read its choices, then click **Allow**. Ask the same thing again. Does it prompt you again? Write it down.
 
 **Step 16.** Ask it a third time. This time choose **Always allow**, then "this session". Ask a fourth time. Does it prompt you? Write it down. Neither choice is saved to disk.
 

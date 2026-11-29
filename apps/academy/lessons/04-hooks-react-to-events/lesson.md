@@ -60,8 +60,8 @@ Exit code 1 does not block. Only 2 does. Whether exit code 2 stops a prompt on `
 **Trust.** A hook command runs with your own permissions, and Kiro treats what a hook prints as something you set up yourself. Only run hooks you have read.
 
 > **Things the documentation has not settled.** The lesson works around each of these, so none of them can trip you up.
-> - Whether `UserPromptSubmit` blocks on exit code 2 differs between pages and versions. Not used here.
-> - Timeout names differ between pages. The lesson uses `timeout` in seconds.
+> - Whether `UserPromptSubmit` blocks on exit code 2 differs between pages and versions. Not used here. (X3)
+> - Timeout names differ between pages. The lesson uses `timeout` in seconds. (X5)
 > - Which shell the IDE uses to run a hook command on Windows is not documented. The command here, `node .kiro/hooks/save-log.mjs`, is written to work the same in any shell, as long as `node` is on the path of the shell Kiro uses.
 > - Whether an edit to an **existing** file fires `PostFileSave` has not been confirmed. In one trial on IDE 1.5.49, a hook fired about six seconds after Kiro created a new file. You will test the edit case yourself.
 
@@ -122,7 +122,7 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 1.** Run `lab start 04-hooks-react-to-events`. The Lab builds a throwaway workspace folder and prints its location.
 
-**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. It is a throwaway folder.
+**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9). It is a throwaway folder.
 
 **Step 3.** Open `LESSON.md` in that folder. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 

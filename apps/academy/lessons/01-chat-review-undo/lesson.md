@@ -42,7 +42,7 @@ This is the one place in everyday chat where a click leaves something behind. "A
 **Credits, as a read-only box.** Every message uses credits from your plan. The free plan gives 50 a month. The documentation says a context usage meter exists, but it does not say where it sits. If you spot one, note it. Nothing in this lesson depends on it.
 
 > **Things the documentation has not settled.** The lesson works around each of these, so none of them can trip you up.
-> - Which permission mode a fresh Kiro IDE starts in is not settled. You will read the mode off your own chat box, and you will pick the mode you need yourself.
+> - Which permission mode a fresh Kiro IDE starts in is not settled. You will read the mode off your own chat box, and you will pick the mode you need yourself. (X13)
 > - Whether your chat shows all three permission modes, or only a Supervised/Autopilot toggle, is not settled. Steps 4 and 7 tell you what to do in either case.
 > - The place in the chat history where checkpoint markers appear is not settled. You will report what you find, including "not found".
 
@@ -87,7 +87,7 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 1.** Run `lab start 01-chat-review-undo`. The Lab builds a throwaway workspace folder and prints its location.
 
-**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it.
+**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9).
 
 **Step 3.** Open `LESSON.md` in that folder. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
