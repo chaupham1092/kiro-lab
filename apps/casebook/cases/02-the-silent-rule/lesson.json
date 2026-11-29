@@ -28,7 +28,7 @@
   "ledger": [
     { "id": "gw-trust", "kind": "incidental", "what": "Workspace trust record", "where": "<kiro home>/workspace-roots/<hash>/",
       "undo": "run lab diff, then lab restore --apply --only <path> for the path it lists", "verifiedBy": "c8" },
-    { "id": "gw-chat", "kind": "incidental", "what": "Chat history (only if you run the optional experiment)", "where": "Kiro's own history storage",
+    { "id": "gw-chat", "kind": "incidental", "what": "Chat history (only if you use chat: the optional steps or the tutor agent)", "where": "Kiro's own history storage",
       "undo": "remove the conversation from Kiro's chat history yourself", "verifiedBy": "manual" }
   ],
   "checks": [

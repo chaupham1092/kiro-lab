@@ -21,6 +21,9 @@
     { "file": "07-hooks.md", "section": "12", "label": "DOCS", "claim": "trigger names are case-sensitive PascalCase in standalone hook files" },
     { "file": "07-hooks.md", "section": "13", "label": "VERIFIED-bundle", "claim": "the trigger is UserPromptSubmit, not PromptSubmit" },
     { "file": "07-hooks.md", "section": "2", "label": "DOCS", "claim": "hooks activate when a session starts" },
+    { "file": "07-hooks.md", "section": "5", "label": "DOCS", "claim": "a command action is free, local and fast with no credits; an agent action consumes credits" },
+    { "file": "07-hooks.md", "section": "3", "label": "VERIFIED-bundle", "claim": "the hook editor dropdown labels are Prompt Submit, File Saved and Pre Task Execution, and the documentation uses the same friendly names, while the JSON values are UserPromptSubmit, PostFileSave and PreTaskExec" },
+    { "file": "07-hooks.md", "section": "3", "label": "DOCS", "claim": "Stop fires when the agent finishes its turn" },
     { "file": "11-permissions-sandbox-kiroignore.md", "section": "4", "label": "DOCS", "claim": "an untrusted workspace does not load its project configuration; trust is stored outside the repo" }
   ],
   "uncertainDeps": [
@@ -29,7 +32,7 @@
   "ledger": [
     { "id": "gw-trust", "kind": "incidental", "what": "Workspace trust record", "where": "<kiro home>/workspace-roots/<hash>/",
       "undo": "run lab diff, then lab restore --apply --only <path> for the path it lists", "verifiedBy": "c7" },
-    { "id": "gw-chat", "kind": "incidental", "what": "Chat history (only if you run the optional experiment)", "where": "Kiro's own history storage",
+    { "id": "gw-chat", "kind": "incidental", "what": "Chat history (only if you use chat: the experiment or the tutor agent)", "where": "Kiro's own history storage",
       "undo": "remove the conversation from Kiro's chat history yourself", "verifiedBy": "manual" }
   ],
   "checks": [

@@ -125,7 +125,7 @@ You know the trigger name is not on the list that ships with the IDE. You only s
 1. Run `lab clean`. It deletes the lab workspace folder, including `crypt-heard.log` and `crypt-bell.log` if they appeared. Your progress mark stays.
 2. Run `lab check --clean`. It confirms the workspace is gone and looks for leftovers.
 3. If you took a snapshot in Step 0, run `lab diff`. A new path under `workspace-roots/` is Kiro's record that you trusted the lab folder. To remove it, run `lab restore` (a dry run that only lists), then `lab restore --apply --only <path>` for that one path.
-4. If you ran the optional experiment, Kiro keeps the chat in its own history. The Lab cannot remove it. Delete the conversation from Kiro's chat history yourself if you want it gone.
+4. If you used chat (the experiment or the tutor agent), Kiro keeps the chat in its own history. The Lab cannot remove it. Delete the conversation from Kiro's chat history yourself if you want it gone.
 
 ## Where this touches your Kiro settings
 
@@ -134,7 +134,7 @@ This case is scope **P**: it writes only inside the lab folder. Hooks in a proje
 | What | Where | Undo |
 |---|---|---|
 | A trust record for the lab folder | `workspace-roots/<hash>/` inside your Kiro home folder | `lab diff`, then `lab restore --apply --only <path>` |
-| Chat history, if you ran the experiment | Kiro's own storage | Delete the conversation yourself |
+| Chat history, if you used chat (experiment or tutor agent) | Kiro's own storage | Delete the conversation yourself |
 
 A hook runs commands with your own rights, so only trust folders whose hooks you have read. This case did not touch global hooks, the ones kept in the `hooks` folder of your Kiro home folder, which run in every project. Your Kiro home folder is the `.kiro` folder inside your user folder, unless you set the environment variable `KIRO_HOME` to another absolute folder.
 
@@ -143,7 +143,7 @@ Choosing **Always allow** in a permission prompt writes a rule outside any proje
 ## Sources
 
 Knowledge-base files used (each cites the documentation pages listed):
-- `07-hooks.md`, sections 2, 3, 5, 6, 12, 13: https://kiro.dev/docs/hooks.md and https://kiro.dev/docs/hooks/types.md. The trigger list and the format check were read from the code shipped with Kiro IDE 1.5.49 [VERIFIED-bundle]; the file location, shell and output-panel facts come from the documentation [DOCS].
+- `07-hooks.md`, sections 2, 3, 5, 6, 12, 13: https://kiro.dev/docs/hooks.md, https://kiro.dev/docs/hooks/types.md and https://kiro.dev/docs/hooks/actions.md. The trigger list, the editor's friendly labels and the format check were read from the code shipped with Kiro IDE 1.5.49 [VERIFIED-bundle]. The file location, the output panel, the cost of command and agent actions (a command is free, an agent action uses credits), and that `Stop` fires when Kiro finishes its turn come from the documentation [DOCS].
 - `11-permissions-sandbox-kiroignore.md`, section 4: https://kiro.dev/docs/permissions.md
 
 This case matches Kiro IDE 1.5.49. What Kiro does at run time with an unknown trigger name was not tested.

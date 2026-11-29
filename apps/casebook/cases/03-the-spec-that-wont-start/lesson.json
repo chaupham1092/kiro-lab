@@ -18,13 +18,16 @@
     { "file": "05-specs.md", "section": "10.3", "label": "VERIFIED-run", "claim": "Task N headings are flagged because tasks must use checkbox format" },
     { "file": "05-specs.md", "section": "10.3", "label": "VERIFIED-run", "claim": "a missing Task Dependency Graph section is flagged as an error in IDE 1.5.49" },
     { "file": "05-specs.md", "section": "10.3", "label": "VERIFIED-bundle", "claim": "checkbox markers are [ ], [x] lowercase, [-] and [~]; the graph is a json block with a non-empty waves list" },
+    { "file": "05-specs.md", "section": "10.3", "label": "VERIFIED-bundle", "claim": "the task list title must start with # Implementation Plan (reported as an error)" },
     { "file": "05-specs.md", "section": "11", "label": "DOCS", "claim": "Run all Tasks groups independent tasks into waves: waves run in order, tasks inside a wave run together" },
     { "file": "11-permissions-sandbox-kiroignore.md", "section": "4", "label": "DOCS", "claim": "trust is stored outside the repo, so a downloaded project cannot trust itself" }
   ],
   "uncertainDeps": [],
   "ledger": [
     { "id": "gw-trust", "kind": "incidental", "what": "Workspace trust record", "where": "<kiro home>/workspace-roots/<hash>/",
-      "undo": "run lab diff, then lab restore --apply --only <path> for the path it lists", "verifiedBy": "c9" }
+      "undo": "run lab diff, then lab restore --apply --only <path> for the path it lists", "verifiedBy": "c9" },
+    { "id": "gw-chat", "kind": "incidental", "what": "Chat history (only if you use chat: asking Kiro for help or the tutor agent)", "where": "Kiro's own history storage",
+      "undo": "remove the conversation from Kiro's chat history yourself", "verifiedBy": "manual" }
   ],
   "checks": [
     { "id": "c1", "kind": "verified", "type": "file-exists", "required": true, "path": ".kiro/specs/crypt-door/tasks.md",

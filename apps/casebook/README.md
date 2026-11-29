@@ -17,6 +17,8 @@ You can do them in any order.
 
 Every case opens with Field notes, so you learn the idea before the broken project appears. The check section comes only after you have investigated and fixed.
 
+Clone the whole repository, then `cd apps/casebook`. This folder needs `../../skeleton`.
+
 ## What you need
 
 - Node.js 18 or newer (`node --version`). No `npm install`: there are no dependencies.
@@ -54,7 +56,7 @@ The first `check` fails and names the hook and the trigger it does not recognise
 
 ## Do the real case in Kiro (about 20 minutes)
 
-1. `npm run lab -- start 01-the-deaf-hook` (leave `KIRO_HOME` unset so the checks look at your real Kiro home folder: names and counts only, read only).
+1. `npm run lab -- start 01-the-deaf-hook` (leave `KIRO_HOME` unset so the checks look at your real Kiro home folder. The checks only read it: some read file text to match a pattern, and they print only names and counts).
 2. Optional: `npm run lab -- snap` first, so `lab diff` can show what changed in your Kiro configuration folder afterwards.
 3. In Kiro IDE: File, Open Folder, and open the folder the command printed (`.lab/workspace`). Do not open the repository root.
 4. Open `LESSON.md` there. For the formatted view, click Open Preview at the top right of the editor, or press `Ctrl+Shift+V`. Follow the text. Run `npm run lab -- check` when it tells you to.

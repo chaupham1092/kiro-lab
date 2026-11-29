@@ -14,7 +14,7 @@ Kiro reads `tasks.md` as a structured document, and it is strict. A list that lo
 
 **The task list has a strict shape.** Three rules matter for this case:
 
-1. The title line starts with `# Implementation Plan`.
+1. The title line starts with `# Implementation Plan`. Kiro's checker reports it as an error otherwise. The Lab's check does not test this one, and the starter file already has the right title.
 2. Every task is a **checkbox line** in a list: a dash, a box, the number, a title. A sub-task is indented under its parent and numbered `2.1`. A heading such as `## Task 1` is rejected.
 3. After the tasks comes a section named `## Task Dependency Graph` holding a `json` block with a non-empty list called `waves`. Each wave lists the task numbers, as text, that can run together.
 
@@ -129,6 +129,7 @@ You confirmed that the checker's rules, as the Lab applies them, are satisfied b
 1. Run `lab clean`. It deletes the lab workspace folder and nothing else. Your progress mark stays.
 2. Run `lab check --clean`. It confirms the workspace is gone and looks for leftovers.
 3. If you took a snapshot in Step 0, run `lab diff`. A new path under `workspace-roots/` is Kiro's record that you trusted the lab folder. To remove it, run `lab restore` (a dry run that only lists), then `lab restore --apply --only <path>` for that one path.
+4. If you chatted with Kiro, delete the conversation from Kiro's chat history yourself.
 
 ## Where this touches your Kiro settings
 
@@ -137,6 +138,7 @@ This case is scope **P**: it writes only inside the lab folder. The spec lives i
 | What | Where | Undo |
 |---|---|---|
 | A trust record for the lab folder | `workspace-roots/<hash>/` inside your Kiro home folder | `lab diff`, then `lab restore --apply --only <path>` |
+| Chat history, if you chatted with Kiro (help request or tutor agent) | Kiro's own storage | Delete the conversation yourself |
 
 If you ask Kiro in chat to help with the spec, it keeps the chat in its own history, which the Lab cannot remove. This case works fine without any chat. Your Kiro home folder is the `.kiro` folder inside your user folder, unless you set the environment variable `KIRO_HOME` to another absolute folder.
 
@@ -145,7 +147,7 @@ Choosing **Always allow** in a permission prompt writes a rule outside any proje
 ## Sources
 
 Knowledge-base files used (each cites the documentation pages listed):
-- `05-specs.md`, sections 2, 10.3, 11: https://kiro.dev/docs/specs.md. The path rule, the box markers and the graph format were read from the code shipped with Kiro IDE 1.5.49 [VERIFIED-bundle]. The heading error and the missing-graph error were reproduced by running that IDE's own checker over small samples [VERIFIED-run]. The wave description for Run all Tasks comes from the documentation [DOCS].
+- `05-specs.md`, sections 2, 10.3, 11: https://kiro.dev/docs/specs.md. The path rule, the title rule (`# Implementation Plan`), the box markers and the graph format were read from the code shipped with Kiro IDE 1.5.49 [VERIFIED-bundle]. The heading error and the missing-graph error were reproduced by running that IDE's own checker over small samples [VERIFIED-run]. The wave description for Run all Tasks comes from the documentation [DOCS].
 - `11-permissions-sandbox-kiroignore.md`, section 4: https://kiro.dev/docs/permissions.md
 
 This case matches Kiro IDE 1.5.49. Whether the Specs panel lists a hand-made spec folder was not tested.

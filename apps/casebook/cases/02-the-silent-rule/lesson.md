@@ -125,7 +125,7 @@ A repair should change the broken part and nothing else. Checking the healthy ne
 1. Run `lab clean`. It deletes the lab workspace folder and nothing else. Your progress mark stays.
 2. Run `lab check --clean`. It confirms the workspace is gone and looks for leftovers.
 3. If you took a snapshot in Step 0, run `lab diff`. A new path under `workspace-roots/` is Kiro's record that you trusted the lab folder. To remove it, run `lab restore` (a dry run that only lists), then `lab restore --apply --only <path>` for that one path.
-4. If you ran the optional chat steps, Kiro keeps the conversation in its own history. The Lab cannot remove it. Delete it from Kiro's chat history yourself if you want it gone.
+4. If you used chat (the optional chat steps or the tutor agent), Kiro keeps the conversation in its own history. The Lab cannot remove it. Delete it from Kiro's chat history yourself if you want it gone.
 
 ## Where this touches your Kiro settings
 
@@ -134,7 +134,7 @@ This case is scope **P**: it writes only inside the lab folder. Both steering fi
 | What | Where | Undo |
 |---|---|---|
 | A trust record for the lab folder | `workspace-roots/<hash>/` inside your Kiro home folder | `lab diff`, then `lab restore --apply --only <path>` |
-| Chat history, if you ran the optional chat steps | Kiro's own storage | Delete the conversation yourself |
+| Chat history, if you used chat (optional steps or tutor agent) | Kiro's own storage | Delete the conversation yourself |
 
 Steering files in the `steering` folder of your Kiro home folder apply to every project, and nothing in this case touches them. Your Kiro home folder is the `.kiro` folder inside your user folder, unless you set the environment variable `KIRO_HOME` to another absolute folder.
 
