@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "05-leave-no-trace",
+  "type": "lesson",
+  "title": "Leave no trace: undo, diff and the sandbox",
+  "level": "L10",
+  "scope": "G",
+  "exercises": [
+    { "id": "ex1", "title": "Snapshot a sandbox Kiro home, change it, read the diff, restore one added file and undo one changed file by hand", "scope": "G-sandbox" },
+    { "id": "ex2", "title": "Optional: start Kiro inside the sandbox and compare Allow once, Always allow for this session, and Always allow for this workspace", "scope": "G-sandbox" }
+  ],
+  "surfaces": ["ide", "cli"],
+  "minutes": 40,
+  "requiresSandbox": true,
+  "mkdirs": ["evidence"],
+  "kb": [
+    { "file": "21-config-scopes-and-precedence.md", "section": "2", "label": "DOCS", "claim": "global scope is the Kiro home folder, movable with KIRO_HOME; a relative path, a filesystem root, the home folder or an ancestor is ignored; V3 keeps global config, sign-ins and sessions there; trust and per-user permissions live under workspace-roots" },
+    { "file": "21-config-scopes-and-precedence.md", "section": "2", "label": "VERIFIED-bundle", "claim": "the installed IDE extension reads KIRO_HOME and ignores values that fail the rule" },
+    { "file": "21-config-scopes-and-precedence.md", "section": "3", "label": "DOCS", "claim": "the master table gives the global and project path of steering, hooks, permissions and workspace trust, and that hooks and steering from all scopes are combined" },
+    { "file": "11-permissions-sandbox-kiroignore.md", "section": "3.2", "label": "DOCS", "claim": "user permission rules live under the Kiro home settings folder; workspace rules live under workspace-roots, outside the repo" },
+    { "file": "11-permissions-sandbox-kiroignore.md", "section": "3.5", "label": "DOCS", "claim": "Always allow offers all workspaces, this workspace, or this session" },
+    { "file": "11-permissions-sandbox-kiroignore.md", "section": "4", "label": "DOCS", "claim": "an untrusted workspace does not load its project configuration; trust is stored outside the repo" },
+    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "4.2", "label": "DOCS", "claim": "approval prompt buttons Allow, Always allow (all workspaces, this workspace, this session), Deny, Always deny" }
+  ],
+  "uncertainDeps": [
+    { "id": "X13", "where": "facts-to-recheck.md section 1" },
+    { "id": "agents-perms-9", "where": "_recheck-agents-perms.md item 9" }
+  ],
+  "ledger": [
+    { "id": "gl-hand", "kind": "incidental", "what": "Files you create by hand in the sandbox Kiro home (steering/crypt-decoy.md, settings/crypt-setting.txt)", "where": "<pack>/.lab/sandbox/kiro-home/",
+      "undo": "lab restore --apply --only steering/crypt-decoy.md, rewrite the settings file with its first content, or lab sandbox --teardown", "verifiedBy": "g1" },
+    { "id": "gl-kiro", "kind": "incidental", "what": "Anything the sandboxed Kiro writes in Part C (sign-in, trust record, permission rules)", "where": "<pack>/.lab/sandbox/, if Kiro honours the folder options",
+      "undo": "run lab sandbox --teardown yourself; if a real-folder diff shows a change, lab restore --apply --only <path> for an added path", "verifiedBy": "manual" },
+    { "id": "gw-chat", "kind": "incidental", "what": "Chat history", "where": "Kiro's own history storage",
+      "undo": "remove the conversation from Kiro's chat history yourself", "verifiedBy": "manual" }
+  ],
+  "checks": [
+    { "id": "a1", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/home.txt", "pattern": "\\.lab[\\\\/]sandbox[\\\\/]kiro-home \\(KIRO_HOME\\)",
+      "say": "evidence/home.txt shows lab doctor resolving the Kiro home to the sandbox through KIRO_HOME (evidence you pasted)",
+      "hint": "Set KIRO_HOME to the sandbox kiro-home folder in this terminal, run lab doctor again, and save its output to evidence/home.txt as Step 4 shows." },
+    { "id": "a2", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/diff-before.txt", "pattern": "^added: 1\\s+steering/crypt-decoy\\.md", "flags": "m",
+      "say": "evidence/diff-before.txt shows the diff listing steering/crypt-decoy.md as added (evidence you pasted)",
+      "hint": "Do Steps 6 and 7 in order: snapshot first, then create the decoy file, then save the diff." },
+    { "id": "a3", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/diff-before.txt", "pattern": "^changed: 1\\s+settings/crypt-setting\\.txt", "flags": "m",
+      "say": "evidence/diff-before.txt shows the diff listing settings/crypt-setting.txt as changed (evidence you pasted)",
+      "hint": "Create crypt-setting.txt before the snapshot in Step 6, and change it after the snapshot in Step 7." },
+    { "id": "a4", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/diff-after.txt", "pattern": "^added: 0\\s+changed: 0\\s+removed: 0", "flags": "m",
+      "say": "evidence/diff-after.txt shows a diff with nothing added, changed or removed (evidence you pasted)",
+      "hint": "Restore the added file, then rewrite crypt-setting.txt with the same command that made it in Step 6, then save the diff again." },
+    { "id": "a5", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/what-i-saw.md", "pattern": "^In the dry run, crypt-setting\\.txt was marked[^:\\n]*: *(blocked|would delete)\\b[\\s\\S]*^One thing the Lab cannot remove[^:\\n]*: *\\S{3,}", "flags": "im",
+      "say": "evidence/what-i-saw.md says how the dry run marked the changed file and names one thing the Lab cannot remove (evidence you wrote)",
+      "hint": "Run lab restore with no flags and read the line for settings/crypt-setting.txt. For the second line, see the idea section on what only you or Kiro can remove." },
+    { "id": "a6", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/what-i-saw.md", "pattern": "TODO", "negate": true,
+      "say": "evidence/what-i-saw.md has no TODO left (evidence you wrote)",
+      "hint": "Every line still showing TODO needs your answer." },
+    { "id": "g1", "kind": "verified", "type": "global-absent", "required": true, "dir": "steering", "pattern": "CRYPT-DECOY",
+      "say": "The Kiro home that KIRO_HOME names has no steering file about CRYPT-DECOY (the added file was restored)",
+      "hint": "Run lab restore, then lab restore --apply --only steering/crypt-decoy.md in the terminal where KIRO_HOME is set." },
+    { "id": "g2", "kind": "verified", "type": "global-absent", "required": true, "dir": "settings", "pattern": "^changed\\s*$",
+      "say": "No settings file in that Kiro home still holds only the word changed (the changed file was undone by hand)",
+      "hint": "Rewrite settings/crypt-setting.txt with the same command that made it in Step 6, so it holds keep again." },
+    { "id": "b1", "kind": "attested", "type": "file-matches", "required": false, "path": "evidence/sandbox-observed.md", "pattern": "^Part C done[^:\\n]*: *(yes|no)\\b", "flags": "im",
+      "say": "evidence/sandbox-observed.md says whether you did Part C (advice only; evidence you wrote)",
+      "hint": "Write yes or no after the colon. Part C is optional." },
+    { "id": "b2", "kind": "attested", "type": "file-matches", "required": false, "path": "evidence/sandbox-observed.md", "pattern": "TODO", "negate": true,
+      "say": "evidence/sandbox-observed.md has no TODO left (advice only; evidence you wrote)",
+      "hint": "If you skipped Part C, write n/a on each line and ignore this one." }
+  ]
+}

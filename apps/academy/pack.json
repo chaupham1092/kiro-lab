@@ -19,8 +19,8 @@
     { "id": "00-first-run-and-footprint", "status": "built" },
     { "id": "01-chat-review-undo", "status": "built" },
     { "id": "02-steering-house-rules", "status": "built" },
-    { "id": "03-specs-idea-to-tasks", "status": "planned" },
-    { "id": "04-hooks-react-to-events", "status": "planned" },
-    { "id": "05-leave-no-trace", "status": "planned" }
+    { "id": "03-specs-idea-to-tasks", "status": "built" },
+    { "id": "04-hooks-react-to-events", "status": "built" },
+    { "id": "05-leave-no-trace", "status": "built" }
   ]
 }

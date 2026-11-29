@@ -1,0 +1,5 @@
+added: 1
+  steering/crypt-decoy.md
+changed: 1
+  settings/crypt-setting.txt
+removed: 0

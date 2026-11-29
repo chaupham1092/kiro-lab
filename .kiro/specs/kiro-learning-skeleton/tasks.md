@@ -96,16 +96,16 @@ Rules for the builder: write only inside the repository folders named below; nev
   - [x] 7.4 Finish `lint` (25-word overlap warning, planned-unit rules, `requiresSandbox` rule) and write `docs/PERSISTENCE.md` and `docs/FORMATS.md`
     - _Requirements: 4.4, 7.4, 8.4_
 
-- [ ] 8. Academy lessons (Phase B, spec `academy-pack`)
+- [x] 8. Academy lessons (Phase B, spec `academy-pack`)
   - [x] 8.1 `00-first-run-and-footprint`
     - _Requirements: 1.1, 4.8, 10.4_
   - [x] 8.2 `01-chat-review-undo`
     - _Requirements: 1.1, 4.8, 10.4_
-  - [ ] 8.3 `03-specs-idea-to-tasks`
+  - [x] 8.3 `03-specs-idea-to-tasks`
     - _Requirements: 1.1, 10.4_
-  - [ ] 8.4 `04-hooks-react-to-events` (content depends on the smoke-test result in 3.3 or 6.2)
+  - [x] 8.4 `04-hooks-react-to-events` (content depends on the smoke-test result in 3.3 or 6.2)
     - _Requirements: 1.1, 10.4, 13.3_
-  - [ ] 8.5 `05-leave-no-trace` with the sandbox exercise
+  - [x] 8.5 `05-leave-no-trace` with the sandbox exercise
     - _Requirements: 4.3, 4.8, 7.4, 10.4_
 
 - [ ] 9. Casebook (Phase B, spec `casebook-pack`)

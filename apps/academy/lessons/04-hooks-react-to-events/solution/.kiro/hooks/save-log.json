@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "save-log",
+      "description": "Writes one line to evidence/hook-log.txt when Kiro saves ghost-note.md.",
+      "trigger": "PostFileSave",
+      "matcher": "ghost-note\\.md$",
+      "action": { "type": "command", "command": "node .kiro/hooks/save-log.mjs" },
+      "timeout": 10
+    }
+  ]
+}

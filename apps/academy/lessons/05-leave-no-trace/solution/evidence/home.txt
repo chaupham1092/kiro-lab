@@ -1,0 +1,9 @@
+> academy@1.0.0 lab
+> node ../../skeleton/bin/lab.mjs doctor
+
+Node 22.11.0: ok
+pack: Haunted Academy (academy)
+.lab folder writable: C:\kiro-lab\apps\academy\.lab
+Kiro home resolves to: C:\kiro-lab\apps\academy\.lab\sandbox\kiro-home (KIRO_HOME); only names and counts are ever read from it
+snapshot taken: no (optional: run lab snap)
+Reminder: open ONLY the generated lab workspace folder in Kiro, never the repository root.
