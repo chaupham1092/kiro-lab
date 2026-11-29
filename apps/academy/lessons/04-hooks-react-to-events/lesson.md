@@ -25,7 +25,7 @@ Hooks are how you add checks and automatic notes without retyping instructions. 
 | `timeout` | no | Seconds, a whole number. The default is 60 |
 | `enabled` | no | `false` skips the hook without deleting it |
 
-Some documentation pages still show `timeout_ms` and `cache_ttl_seconds`. Those belong to an older profile form, and the field for a standalone hook file is `timeout` in seconds (X5).
+Some documentation pages still show `timeout_ms` and `cache_ttl_seconds`. Those belong to an older profile form, and the field for a standalone hook file is `timeout` in seconds.
 
 **Triggers.** The name goes in the file exactly as written, with capital letters.
 
@@ -51,18 +51,17 @@ There are sixteen triggers in the IDE's code. Names you may see in older tutoria
 | 2 | Block. For `PreToolUse`, the tool does not run and the error text goes back to Kiro |
 | anything else | A warning appears and Kiro carries on |
 
-Exit code 1 does not block. Only 2 does. Whether exit code 2 stops a prompt on `UserPromptSubmit` in the IDE is not settled (X3), so this lesson uses it only on `PreToolUse`, where the lab folder already ships a real example.
+Exit code 1 does not block. Only 2 does. Whether exit code 2 stops a prompt on `UserPromptSubmit` in the IDE is not settled, so this lesson uses it only on `PreToolUse`, where the lab folder already ships a real example.
 
-**What a file hook ignores.** The three file triggers fire only for changes **Kiro** makes. If you save a file yourself in the editor, they do not run. They also work in the IDE and the V3 CLI, not in Kiro Web, where only five triggers run (`UserPromptSubmit`, `Stop`, `SessionStart`, `PreToolUse` and `PostToolUse`).
+**What a file hook ignores.** The three file triggers fire only for changes **Kiro** makes. If you save a file yourself in the editor, they do not run. Hooks on Kiro Web and Kiro Mobile are not settled, so this lesson uses the IDE only.
 
 **Matchers.** A matcher keeps a hook narrow. For a file trigger it is a regular expression matched against the full file path, and it matches anywhere in the path unless you anchor it. In JSON a backslash must be doubled, so a dot is written `\\.`. Narrow matchers are good practice: a hook that fires on every save is slow and noisy.
 
 **Trust.** A hook command runs with your own permissions, and Kiro treats what a hook prints as something you set up yourself. Only run hooks you have read.
 
 > **Things the documentation has not settled.** The lesson works around each of these, so none of them can trip you up.
-> - **(X3)** Whether `UserPromptSubmit` blocks on exit code 2 differs between pages and versions. Not used here.
-> - **(X5)** Timeout names differ between pages. The lesson uses `timeout` in seconds.
-> - **(agents-perms-9)** The exact wording of the IDE's trust prompt is not documented. This text describes the prompt by what it does, not by its words.
+> - Whether `UserPromptSubmit` blocks on exit code 2 differs between pages and versions. Not used here.
+> - Timeout names differ between pages. The lesson uses `timeout` in seconds.
 > - Which shell the IDE uses to run a hook command on Windows is not documented. The command here, `node .kiro/hooks/save-log.mjs`, is written to work the same in any shell, as long as `node` is on the path of the shell Kiro uses.
 > - Whether an edit to an **existing** file fires `PostFileSave` has not been confirmed. In one trial on IDE 1.5.49, a hook fired about six seconds after Kiro created a new file. You will test the edit case yourself.
 
@@ -149,7 +148,7 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 13.** Run `lab peek hooks`. It lists file names and counts in your global hooks folder and never prints contents. Any file listed there runs in every project you open. Nothing in this lesson adds to it.
 
-> **Stuck?** In the chat, switch to the `tutor` agent by clicking the agent name in the chat box. It gives hints, not answers. If the log never appears, check these in order: the hook is listed and enabled in Agent Hooks (the eye icon turns it on and off), you started a new chat after saving the hook file, the file name ends in `ghost-note.md`, and running `node --version` in a terminal works. Hook messages and errors appear in Kiro's output panel.
+> **Stuck?** In the chat, switch to the `tutor` agent by clicking the agent name in the chat box. It gives hints, not answers. If the log never appears, check these in order: the hook is listed and enabled in Agent Hooks (look for an enable toggle), you started a new chat after saving the hook file, the file name ends in `ghost-note.md`, and running `node --version` in a terminal works. Where Kiro shows hook errors has not been checked, so look for a message in the chat or in the editor's output views.
 
 ## Check yourself
 
@@ -210,10 +209,12 @@ The Lab never clicks these for you and this lesson does not need them. Lesson 05
 ## Sources
 
 Knowledge-base files used (each cites the documentation pages listed):
-- `07-hooks.md`, sections 1, 2, 3, 4, 5, 6, 9, 11, 12, 13: https://kiro.dev/docs/hooks.md, https://kiro.dev/docs/hooks/types.md, https://kiro.dev/docs/hooks/actions.md, https://kiro.dev/docs/hooks/best-practices.md, https://kiro.dev/docs/hooks/troubleshooting.md, https://kiro.dev/docs/ide/whats-new-v1/hooks.md
-- `11-permissions-sandbox-kiroignore.md`, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md
-- `21-config-scopes-and-precedence.md`, section 2 and the hooks row of section 3: https://kiro.dev/docs/configuration.md
+- [DOCS] `07-hooks.md`, sections 1, 2, 3, 4, 5, 6, 9, 11, 12, 13: https://kiro.dev/docs/hooks.md, https://kiro.dev/docs/hooks/types.md, https://kiro.dev/docs/hooks/actions.md, https://kiro.dev/docs/hooks/best-practices.md, https://kiro.dev/docs/hooks/troubleshooting.md, https://kiro.dev/docs/ide/whats-new-v1/hooks.md
+- [DOCS] `11-permissions-sandbox-kiroignore.md`, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md
+- [DOCS] `21-config-scopes-and-precedence.md`, section 2 and the hooks row of section 3: https://kiro.dev/docs/configuration.md
+- [VERIFIED-bundle] The trigger names, the file fields and the exit-code set, read from the shipped code of IDE 1.5.49.
+- [VERIFIED-run] A hook fired about six seconds after Kiro created a file, in one trial on IDE 1.5.49 with a hook that matched a single file name. It does not cover edits of existing files, editor saves or other triggers.
 
-Written against Kiro IDE 1.5.49. The trigger names, the file fields and the exit-code set were read from that version's shipped code. The statement that a hook fired about six seconds after Kiro created a file comes from one trial run on that version, with a hook that matched a single file name. It does not cover edits of existing files, editor saves or other triggers. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
+Written against Kiro IDE 1.5.49. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
 
 Not in the knowledge base: the Open Preview button and `Ctrl+Shift+V`. They come from Kiro IDE's VS Code editor base. Confirm them in your own Kiro window.

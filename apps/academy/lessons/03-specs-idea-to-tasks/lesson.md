@@ -21,13 +21,13 @@ A spec takes several turns of conversation, so it uses more of your monthly cred
 | Feature spec, Requirements-First | requirements, then design, then tasks. You approve each one. | You know what the feature should do and the technology is open. |
 | Feature spec, Design-First | design, then requirements, then tasks | The technology or a hard limit (speed, size, rules) is already fixed. |
 | Bugfix spec | `bugfix.md` instead of requirements, then design, then tasks | A bug is serious or keeps coming back. The document has a section called Unchanged Behavior that lists what must keep working. |
-| Quick Spec | all three files in one pass, with no approval stops | The feature is small and well understood. Kiro asks a few questions first. |
+| Quick Spec | all three files in one pass, with no approval stops | The feature is small and well understood. Kiro usually asks questions first. |
 
 Plan mode looks similar but is not a spec. It is read-only, lives only in the chat, and leaves no files behind.
 
 You start a spec from the "Let's build" screen of a new chat, from the agent name in the chat input bar, or from the plus button next to Specs in the Kiro panel. There is no vibe-to-spec switch in IDE 1.x. Today you will use Quick Spec, because it is the cheapest way to get all three documents.
 
-**Requirements, written in EARS.** EARS is a way of writing a requirement as one plain sentence with a fixed shape, so it can be tested. The IDE's own instructions list six shapes:
+**Requirements, written in EARS.** EARS means writing each requirement as a single sentence in a set pattern, which makes it easy to test. The instructions that ship with the IDE name six patterns:
 
 | Shape | Template |
 |---|---|
@@ -44,12 +44,12 @@ The public documentation shows only the event-driven shape. The six come from th
 
 **Tasks.** `tasks.md` is where the format is strict, because Kiro reads it to show the task list and to run tasks.
 
-- A task is a Markdown checkbox line: `- [ ] 2. Title`. Sub-tasks are indented and numbered `2.1`, `2.2`.
-- The box holds one character: a space for not started, a **lowercase** `x` for done, a dash for in progress, a tilde for queued. A capital `X` is flagged as malformed.
-- An asterisk straight after the box, as in `- [ ]* 2.2`, marks an optional task. Optional tasks are skipped by Run all.
-- A line `_Requirements: 1.2, 1.3_` under a task says which requirements it serves.
-- Headings such as `## Task 1` in place of checkboxes break the task list. Kiro's format check reports them as an error.
-- A section headed `## Task Dependency Graph` at the bottom holds a small JSON block that sorts tasks into waves. IDE 1.5.49 reports a missing graph as an error. Older versions may not.
+- Each task is a Markdown checkbox line such as `- [ ] 2. Title`. Indent sub-tasks and number them `2.1`, `2.2`.
+- The character inside the brackets is the state: space means not started, a **lowercase** `x` means done, a dash means in progress, a tilde means queued. An uppercase `X` is reported as malformed.
+- Put an asterisk right after the brackets, as in `- [ ]* 2.2`, to make a task optional. Run all skips optional tasks.
+- Under a task, a line like `_Requirements: 1.2, 1.3_` names the requirements the task serves.
+- If you write headings like `## Task 1` instead of checkboxes, the task list stops working, and Kiro's format check reports an error.
+- At the bottom, a section headed `## Task Dependency Graph` holds a small JSON block that groups tasks into waves. IDE 1.5.49 treats a missing graph as an error. Older versions may not.
 
 **Running tasks, not today.** In the IDE you click Start task above a task, or Run all tasks. Run all groups tasks into waves. Tasks in one wave run together, and the waves run one after another. A task marked done still needs your review.
 
@@ -58,9 +58,7 @@ The public documentation shows only the event-driven shape. The six come from th
 **Other surfaces.** Specs also work in the CLI (`/spec new <name>`) and in Kiro Web. Those steps come from the documentation and have not been run for this course.
 
 > **Things the documentation has not settled.** The lesson works around each of these, so none of them can trip you up.
-> - **(X13)** Which permission mode a fresh Kiro IDE starts in is not settled. Kiro will write several files in this lesson. Look at the mode menu in your chat box and note what it says. In every mode you can see what Kiro wrote before you move on.
-> - **(agents-perms-9)** The exact wording of the IDE's trust prompt is not documented. This text describes the prompt by what it does, not by its words.
-> - The questions Quick Spec asks, and the exact files it writes, differ from run to run. The checks below look for structure, not for particular words.
+> - Whether Quick Spec asks questions before it writes is not settled. The questions Quick Spec asks, and the exact files it writes, differ from run to run. The checks below look for structure, not for particular words.
 
 ## Worked example
 
@@ -73,7 +71,7 @@ It prints: Welcome to the crypt, <name>
 If no name is given it prints a usage line and exits with code 1.
 ```
 
-You ask for a Quick Spec named `guestbook-greeter`. Kiro asks a few short questions, then writes three files:
+You ask for a Quick Spec named `guestbook-greeter`. Kiro may ask a few short questions, then writes three files:
 
 ```text
 .kiro/specs/guestbook-greeter/
@@ -146,11 +144,11 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 3.** Open `LESSON.md` in that folder. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
-**Step 4.** Open `idea.md` in the same folder and read it. Press `Ctrl+L` to open the chat. Note what the permission mode menu in the chat box says (X13).
+**Step 4.** Open `idea.md` in the same folder and read it. Press `Ctrl+L` to open the chat. Note what the permission mode menu in the chat box says.
 
 **Step 5.** Start a Quick Spec. On the "Let's build" screen choose Quick Spec. Or click the agent name in the chat input bar and pick Quick Spec. Then type: `Create a Quick Spec named guestbook-greeter for the idea in idea.md. Do not implement any task.`
 
-**Step 6.** Kiro asks a few clarifying questions. Answer in a few words each and choose the simplest option when offered. Review and accept the files Kiro writes. If you do not use Supervised mode, still open each file to see what it holds.
+**Step 6.** Kiro usually asks a few clarifying questions. Answer in a few words each and choose the simplest option when offered. If it writes the files straight away without asking, go on to the review. Review and accept the files Kiro writes. If you do not use Supervised mode, still open each file to see what it holds.
 
 **Step 7.** In the Kiro panel (the ghost icon in the side bar), open the Specs section. Look for `guestbook-greeter`. Note whether it is listed. Then open `.kiro/specs/guestbook-greeter/` in the file explorer and confirm that it holds `requirements.md`, `design.md` and `tasks.md`. If Kiro used a different folder name, ask it to move the folder to `.kiro/specs/guestbook-greeter`.
 
@@ -222,11 +220,12 @@ Choose the one-time **Allow** in this lesson. Lesson 05 shows how to try the oth
 ## Sources
 
 Knowledge-base files used (each cites the documentation pages listed):
-- `05-specs.md`, sections 1, 2, 2.1, 3, 4, 5, 6, 7, 9, 10.1, 10.3, 11, 12, 13: https://kiro.dev/docs/specs.md, https://kiro.dev/docs/specs/feature-specs.md, https://kiro.dev/docs/specs/quick-spec.md, https://kiro.dev/docs/specs/bugfix-specs.md, https://kiro.dev/docs/specs/plan.md, https://kiro.dev/docs/specs/best-practices.md, https://kiro.dev/docs/specs/correctness.md
-- `03-chat-modes-permissions-checkpoints.md`, sections 1.2 and 2: https://kiro.dev/docs/ide/chat.md
-- `11-permissions-sandbox-kiroignore.md`, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md
-- `21-config-scopes-and-precedence.md`, section 2: https://kiro.dev/docs/configuration.md
+- [DOCS] `05-specs.md`, sections 1, 2, 2.1, 3, 4, 5, 6, 7, 9, 10.1, 10.3, 11, 12, 13: https://kiro.dev/docs/specs.md, https://kiro.dev/docs/specs/feature-specs.md, https://kiro.dev/docs/specs/quick-spec.md, https://kiro.dev/docs/specs/bugfix-specs.md, https://kiro.dev/docs/specs/plan.md, https://kiro.dev/docs/specs/best-practices.md, https://kiro.dev/docs/specs/correctness.md
+- [DOCS] `03-chat-modes-permissions-checkpoints.md`, sections 1.2 and 2: https://kiro.dev/docs/ide/chat.md
+- [DOCS] `11-permissions-sandbox-kiroignore.md`, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md
+- [DOCS] `21-config-scopes-and-precedence.md`, section 2: https://kiro.dev/docs/configuration.md
+- [VERIFIED-bundle] The six EARS shapes, the task markers, the optional-task asterisk and the Task Dependency Graph rule, read from the shipped code of IDE 1.5.49 and checked with its own format validator.
 
-Written against Kiro IDE 1.5.49. The six EARS shapes, the task markers, the optional-task asterisk and the Task Dependency Graph rule were read from that version's shipped code and checked with its own format validator. The rest comes from the documentation. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
+Written against Kiro IDE 1.5.49. Apart from the `[VERIFIED-bundle]` item, everything comes from the documentation. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
 
 Not in the knowledge base: the Open Preview button and `Ctrl+Shift+V`. They come from Kiro IDE's VS Code editor base. Confirm them in your own Kiro window.

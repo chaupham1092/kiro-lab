@@ -30,10 +30,9 @@ A file with no front matter at all counts as `always`, so writing `inclusion: al
 **Trust.** Kiro treats a folder it has not been told to trust with caution: until you trust it, Kiro does not load that folder's steering, custom agents, or other project configuration. The decision is stored outside the project, so a downloaded project cannot trust itself. Later in this lesson Kiro will ask whether you trust the lab folder. Say yes: it is a throwaway folder.
 
 > **Things the documentation has not settled.** The lesson works around each of these, so none of them can trip you up.
-> - **(X2)** If a global file and a project file give conflicting advice, the documentation pages disagree about which one wins. Today no global file is involved, so it does not matter.
-> - **(X1)** Whether a custom agent also receives your steering files is not settled. The lab folder ships a helper agent named `tutor`. Do the test below in the default chat agent, not in `tutor`.
-> - **(X13)** Which permission mode a fresh Kiro IDE starts in is not settled. Look at the mode menu in your chat box and note what yours says. Either way you will be able to review the file changes Kiro makes.
-> - **(agents-perms-9)** The exact wording of the IDE's trust prompt is not documented. This text describes the prompt by what it does, not by its words.
+> - If a global file and a project file give conflicting advice, the documentation pages disagree about which one wins. Today no global file is involved, so it does not matter.
+> - Whether a custom agent also receives your steering files is not settled. The lab folder ships a helper agent named `tutor`. Do the test below in the default chat agent, not in `tutor`.
+> - Which permission mode a fresh Kiro IDE starts in is not settled. Look at the mode menu in your chat box and note what yours says. Either way you will be able to review the file changes Kiro makes.
 
 ## Worked example
 
@@ -82,7 +81,7 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 1.** Run `lab start 02-steering-house-rules`. The Lab builds a throwaway workspace folder and prints its location.
 
-**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. Open `LESSON.md` there; it is this same text.
+**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. Open `LESSON.md` there. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
 **Step 3.** Create the two files from the worked example. Pick one way:
 - Ask Kiro: `Create two steering files in .kiro/steering: crypt-always.md and crypt-manual.md, with exactly the content I give you.` Then paste the two blocks from the worked example (without the file-name lines).
@@ -98,7 +97,7 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 8.** Run `lab peek steering`. This is a read-only look at your global steering folder: it lists file names and counts and never prints contents. Any file listed there applies to every project you open. Ignore them for today unless one mentions `CRYPT-`.
 
-> **Stuck?** In the chat, switch to the `tutor` agent by clicking the agent name in the chat box. It gives hints, not answers. Remember (X1): run the marker test itself in the default agent.
+> **Stuck?** In the chat, switch to the `tutor` agent by clicking the agent name in the chat box. It gives hints, not answers. Remember: run the marker test itself in the default agent.
 
 ## Check yourself
 

@@ -14,7 +14,7 @@ This lesson builds both pictures and ends with a small map you fill in yourself.
 
 **What Kiro is.** Kiro is an AI coding agent. You describe what you want in a chat. Kiro reads your project, edits files, runs commands, and asks you before anything risky. On top of plain chat it adds structure that you can store with your project: specs, steering, hooks, extra tools, custom agents and permissions. Later lessons take these one at a time.
 
-**One agent, several doors.** You can reach the same agent in a desktop editor (Kiro IDE), in a VS Code extension, in a terminal (`kiro-cli`), in a browser (Kiro Web) and on a phone (Kiro Mobile). Kiro Crew is a separate product that sits on top of the CLI. The doors share one agent program, so project settings written once apply in all of them. Two commands are easy to mix up: `kiro` opens the IDE, and `kiro-cli` is the terminal agent. This course uses the IDE. CLI steps are written from the documentation and have not been run yet.
+**One agent, several doors.** You can reach the same agent in a desktop editor (Kiro IDE), in a VS Code extension, in a terminal (`kiro-cli`), in a browser (Kiro Web) and on a phone (Kiro Mobile). Kiro Crew is a separate product that sits on top of the CLI. The IDE and the CLI read the same project folders and the same Kiro home folder. Support for each feature on Web and Mobile differs and is not settled, so do not assume a setting you write for the IDE works there. Two commands are easy to mix up: `kiro` opens the IDE, and `kiro-cli` is the terminal agent. This course uses the IDE. CLI steps are written from the documentation and have not been run yet.
 
 **Install and sign in.** You download the installer from kiro.dev and run it. The first launch asks you to sign in. The sign-in happens in your browser, with GitHub, Google, an AWS Builder ID or your organisation's account. After that you open a folder with File, then Open Folder. To see which version you have, run `kiro --version` in a terminal. On version 1.5.49 it prints three lines: the version number, a build hash and the processor type.
 
@@ -38,8 +38,8 @@ Your Kiro home folder is not one settings file. It is a whole tree. On a real in
 **How the Lab treats each place.** For P, you build things and then delete the folder. For G, you only look: `lab peek` lists file names and counts in your Kiro home and never prints contents. `lab snap` and `lab diff` show what changed there between two moments. Nothing in this course writes to your real Kiro home.
 
 > **Things the documentation has not settled.** The lesson works around both, so neither can trip you up.
-> - **(X13)** Which permission mode a fresh Kiro IDE starts in is not settled. You will read the mode off your own chat box instead of assuming it.
-> - **(agents-perms-9)** The exact wording of the IDE's trust prompt is not documented. This text describes the prompt by what it does, not by its words.
+> - Which permission mode a fresh Kiro IDE starts in is not settled. You will read the mode off your own chat box instead of assuming it.
+> - The exact wording of the IDE's trust prompt is not documented. This course describes the prompt by what it does, not by its words, in every lesson.
 
 ## Worked example
 
@@ -84,7 +84,7 @@ You will do this in a real Kiro window. Each step is small.
 
 **Step 4.** In a terminal, run `kiro --version`. Copy the whole output into a new file `evidence/version.txt`. If your terminal does not know `kiro`, look for the version number in Kiro's own About screen and write it on the first line of that file.
 
-**Step 5.** Find your way around. Click the ghost icon in the side bar and find the four areas: Specs, Agent Hooks, Steering, MCP Servers. Press `Ctrl+L` to open the chat. Look at the chat box and find the agent picker and the permission mode menu. Note which mode the menu shows (X13).
+**Step 5.** Find your way around. Click the ghost icon in the side bar and find the four areas: Specs, Agent Hooks, Steering, MCP Servers. Press `Ctrl+L` to open the chat. Look at the chat box and find the agent picker and the permission mode menu. Note which mode the menu shows.
 
 **Step 6.** Ask Kiro one question in the chat: `In two sentences, what is in the folder I opened?` Kiro only needs to read for this, so it should answer without changing anything. Notice whether it asked you for anything.
 
@@ -152,12 +152,13 @@ The Lab never clicks these for you.
 ## Sources
 
 Knowledge-base files used (each cites the documentation pages listed):
-- `01-what-is-kiro-and-surfaces.md`, sections 1, 2, 4, 9: https://kiro.dev/docs/how-kiro-works.md and https://kiro.dev/docs/getting-started/installation.md
-- `02-install-auth-first-run.md`, sections 2.2, 3.1, 3.2, 3.3, 4, 5: https://kiro.dev/docs/getting-started/installation.md, https://kiro.dev/docs/getting-started/authentication.md, https://kiro.dev/docs/ide/setup.md
-- `03-chat-modes-permissions-checkpoints.md`, sections 1.1, 4.1: https://kiro.dev/docs/ide/chat.md
-- `11-permissions-sandbox-kiroignore.md`, sections 3.2, 4: https://kiro.dev/docs/permissions.md
-- `21-config-scopes-and-precedence.md`, section 2: https://kiro.dev/docs/configuration.md
+- [DOCS] `01-what-is-kiro-and-surfaces.md`, sections 1, 2, 4, 9: https://kiro.dev/docs/how-kiro-works.md and https://kiro.dev/docs/getting-started/installation.md
+- [DOCS] `02-install-auth-first-run.md`, sections 2.2, 3.1, 3.2, 3.3, 4, 5: https://kiro.dev/docs/getting-started/installation.md, https://kiro.dev/docs/getting-started/authentication.md, https://kiro.dev/docs/ide/setup.md
+- [DOCS] `03-chat-modes-permissions-checkpoints.md`, sections 1.1, 4.1: https://kiro.dev/docs/ide/chat.md
+- [DOCS] `11-permissions-sandbox-kiroignore.md`, sections 3.2, 4: https://kiro.dev/docs/permissions.md
+- [DOCS] `21-config-scopes-and-precedence.md`, section 2: https://kiro.dev/docs/configuration.md
+- [VERIFIED-run] The three-line `kiro --version` output and the list of entries in the Kiro home folder, read from a real installation of Kiro IDE 1.5.49.
 
-Written against Kiro IDE 1.5.49. The version output and the list of entries in the Kiro home folder were read from a real installation of that version; the rest comes from the documentation.
+Written against Kiro IDE 1.5.49. Apart from the items labelled `[VERIFIED-run]`, everything comes from the documentation.
 
 Not in the knowledge base: the Open Preview button and `Ctrl+Shift+V`. They come from Kiro IDE's VS Code editor base. Confirm them in your own Kiro window.

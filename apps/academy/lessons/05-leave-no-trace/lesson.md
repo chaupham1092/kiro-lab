@@ -49,8 +49,7 @@ The Lab sorts paths into classes. `config` covers `settings`, `steering`, `hooks
 Because `KIRO_HOME` moves everything the Lab reads, `lab snap`, `lab diff`, `lab restore` and `lab check` in a terminal that has the variable set all work on the sandbox's Kiro home. That is why this lesson can practise on a safe folder without starting Kiro at all.
 
 > **Things the documentation has not settled.** The lesson works around each of these, so none of them can trip you up.
-> - **(X13)** Which permission mode a fresh Kiro IDE starts in is not settled. Part C asks you to read the mode off your own chat box.
-> - **(agents-perms-9)** The exact wording of the IDE's trust prompt is not documented. This text describes the prompt by what it does, not by its words.
+> - Which permission mode a fresh Kiro IDE starts in is not settled. Part C asks you to read the mode off your own chat box.
 > - Nobody has confirmed that the IDE keeps **all** its global files inside the sandbox. Open questions: where the sign-in is stored (expect to sign in again), whether trust records and memories move, whether the IDE still writes something into your real Kiro home, whether the `kiro` command passes the folder options along, whether a second Kiro can run beside your main one, and whether a new sandbox starts as a fully fresh IDE. Steps 5 to 12 never start Kiro, so they do not depend on any of this. Part C is an experiment with a safety net.
 
 ## Worked example
@@ -216,13 +215,13 @@ All three counts should now be 0.
 
 **Step 14.** In the first terminal, run `lab sandbox` again. It prints two commands, one for PowerShell and one for POSIX shells. Each sets `KIRO_HOME` and starts Kiro with the two IDE folder options and the lab workspace folder. Run the one for your shell. If Kiro opens your normal window and profile instead, close it and stop here. It means the options were not passed along.
 
-**Step 15.** In the sandboxed Kiro, expect to sign in again. Trust the lab folder if asked. Press `Ctrl+L`, and write down the permission mode you see (X13). Then ask Kiro: `Run node --version and show me the output.` When the prompt appears, read its choices, then click **Allow**. Ask the same thing again. Does it prompt you again? Write it down.
+**Step 15.** In the sandboxed Kiro, expect to sign in again. Trust the lab folder if asked. Press `Ctrl+L`, and write down the permission mode you see. Then ask Kiro: `Run node --version and show me the output.` When the prompt appears, read its choices, then click **Allow**. Ask the same thing again. Does it prompt you again? Write it down.
 
 **Step 16.** Ask it a third time. This time choose **Always allow**, then "this session". Ask a fourth time. Does it prompt you? Write it down. Neither choice is saved to disk.
 
 **Step 17.** Before you go further, check your real Kiro folder. In the second terminal, run `lab diff --snapshot <id>` with the id from Step 13. If it shows anything, your real folder was touched. Stop, close the sandboxed Kiro, and undo each added path with `lab restore --apply --only <path>` run in the second terminal. A changed file, such as a permissions file, must be fixed by hand. Do not continue to Step 18.
 
-**Step 18.** Only if Step 17 showed nothing: ask `Run node -p 1+1 and show me the output.` and choose **Always allow**, then "this workspace". Close the sandboxed Kiro completely. In the first terminal, run `lab diff`. New paths such as a permissions file or a `workspace-roots` entry would show where Kiro saved the rule. Run `lab diff --snapshot <id>` in the second terminal once more, to confirm the real folder is still unchanged.
+**Step 18.** Only if Step 17 showed nothing: ask `Run node -p 1+1 and show me the output.` and choose **Always allow**, then "this workspace". Before you close the sandboxed Kiro, open the Command Palette (`Ctrl+Shift+P`) and run "Kiro: Sign Out". Deleting the sandbox removes only the local sign-in token, and the session on your account stays until you sign out. Then close the sandboxed Kiro completely. In the first terminal, run `lab diff`. New paths such as a permissions file or a `workspace-roots` entry would show where Kiro saved the rule. Run `lab diff --snapshot <id>` in the second terminal once more, to confirm the real folder is still unchanged.
 
 **Step 19.** Fill in `evidence/sandbox-observed.md`.
 
@@ -260,7 +259,7 @@ Your chat history in Kiro's storage, and your sign-in. A trust record or permiss
 
 Do these in order, in the first terminal.
 
-1. Close the sandboxed Kiro window if it is still open.
+1. If the sandboxed Kiro is still open, run "Kiro: Sign Out" from the Command Palette (`Ctrl+Shift+P`), then close the window. Skip the sign-out if you skipped Part C.
 2. Run `lab clean`. This deletes the lab workspace folder, including your evidence files. Your progress mark stays.
 3. Run `lab check --clean`. It confirms the workspace is gone and looks for leftovers in the sandbox Kiro home.
 4. Run `lab sandbox --teardown`. This deletes the sandbox folders and everything Kiro or you put in them. Only you can run this step: the Lab never removes the sandbox on its own.
@@ -277,6 +276,7 @@ This lesson is scope **G**, run only against a sandbox. Its files are inside `.l
 |---|---|---|
 | Files you create by hand in the sandbox Kiro home | `.lab/sandbox/kiro-home/` | `lab restore --apply --only <path>` for added files, by hand for changed ones, or `lab sandbox --teardown` |
 | Anything the sandboxed Kiro writes in Part C (sign-in, trust record, permission rules) | `.lab/sandbox/`, if Kiro honours the folder options | `lab sandbox --teardown`, which only you can run |
+| Sign-in session (scope A) | Your account | You sign out with "Kiro: Sign Out" |
 | Chat history | Kiro's own storage | Delete the conversation yourself |
 
 Your real Kiro home folder is the `.kiro` folder inside your user folder, unless you set `KIRO_HOME` to another absolute folder outside the sandbox. This lesson does not write to it. The only way it could change is if Kiro ignored the sandbox, and the real-folder diff in Part C is there to catch that.
@@ -292,10 +292,12 @@ Your real Kiro home folder is the `.kiro` folder inside your user folder, unless
 ## Sources
 
 Knowledge-base files used (each cites the documentation pages listed):
-- `21-config-scopes-and-precedence.md`, section 2 and the master table in section 3: https://kiro.dev/docs/configuration.md
-- `11-permissions-sandbox-kiroignore.md`, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md
-- `03-chat-modes-permissions-checkpoints.md`, section 4.2: https://kiro.dev/docs/permissions.md
+- [DOCS] `21-config-scopes-and-precedence.md`, section 2 and the master table in section 3: https://kiro.dev/docs/configuration.md
+- [DOCS] `11-permissions-sandbox-kiroignore.md`, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md
+- [DOCS] `03-chat-modes-permissions-checkpoints.md`, section 4.2: https://kiro.dev/docs/permissions.md
+- [DOCS] `02-install-auth-first-run.md`, the "Kiro: Sign Out" command: https://kiro.dev/docs/getting-started/authentication.md
+- [VERIFIED-bundle] The IDE's agent code reads `KIRO_HOME` and ignores unusable values, read from the shipped code of IDE 1.5.49.
 
-Written against Kiro IDE 1.5.49. The fact that the IDE's agent code reads `KIRO_HOME` and ignores unusable values was read from that version's shipped code. Everything about snapshots, diff, restore and the sandbox folders describes the Lab's own behaviour, which is documented in `skeleton/docs/PERSISTENCE.md` in this repository. Whether the IDE keeps every global file inside the sandbox has not been tested. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
+Written against Kiro IDE 1.5.49. Everything about snapshots, diff, restore and the sandbox folders describes the Lab's own behaviour, which is documented in `skeleton/docs/PERSISTENCE.md` in this repository. Whether the IDE keeps every global file inside the sandbox has not been tested. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
 
 Not in the knowledge base: the Open Preview button, `Ctrl+Shift+V`, and the File, Open File menu item. They come from Kiro IDE's VS Code editor base. Confirm them in your own Kiro window.

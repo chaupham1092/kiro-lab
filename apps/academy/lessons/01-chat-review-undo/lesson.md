@@ -22,7 +22,7 @@ This lesson gives you all three. You will make Kiro change a file, refuse one ch
 | Accept file changes | Creates, edits and deletes files without stopping. It still asks before running commands, unless a rule allows the command. |
 | Approve for me | Your rules decide first. For anything they do not cover, a model approves what it judges safe and asks you when unsure. |
 
-Older text calls "Accept file changes" Autopilot. It is the same behaviour. Supervised is a way to review changes, not a security wall: the agent can do the same things in both modes, and the only difference is whether you see a diff before moving on.
+Older text calls "Accept file changes" Autopilot. It is the same behaviour. Some chats show only an older Supervised/Autopilot toggle and no Approve for me. If yours does, read "Accept file changes" in this lesson as Autopilot. Supervised is a way to review changes, not a security wall: the agent can do the same things in both modes, and the only difference is whether you see a diff before moving on.
 
 **Review.** A diff is a before-and-after view of a file, with added lines marked. In Supervised mode you can accept or reject each hunk (one block of change), each file, or everything at once. After a turn in Accept file changes mode, the chat offers View all changes, and a **Revert** button above the chat input undoes the last turn's file changes while keeping the conversation.
 
@@ -42,8 +42,8 @@ This is the one place in everyday chat where a click leaves something behind. "A
 **Credits, as a read-only box.** Every message uses credits from your plan. The free plan gives 50 a month. The documentation says a context usage meter exists, but it does not say where it sits. If you spot one, note it. Nothing in this lesson depends on it.
 
 > **Things the documentation has not settled.** The lesson works around each of these, so none of them can trip you up.
-> - **(X13)** Which permission mode a fresh Kiro IDE starts in is not settled. You will read the mode off your own chat box, and you will pick the mode you need yourself.
-> - **(agents-perms-9)** The exact wording of the IDE's trust prompt is not documented. This text describes the prompt by what it does, not by its words.
+> - Which permission mode a fresh Kiro IDE starts in is not settled. You will read the mode off your own chat box, and you will pick the mode you need yourself.
+> - Whether your chat shows all three permission modes, or only a Supervised/Autopilot toggle, is not settled. Steps 4 and 7 tell you what to do in either case.
 > - The place in the chat history where checkpoint markers appear is not settled. You will report what you find, including "not found".
 
 ## Worked example
@@ -91,13 +91,13 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 3.** Open `LESSON.md` in that folder. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
-**Step 4.** Press `Ctrl+L` to open the chat. Find the permission mode menu in the chat box and write down what it shows now (X13). Then pick **Supervised**. Use the default agent.
+**Step 4.** Press `Ctrl+L` to open the chat. Find the permission mode menu in the chat box and write down what it shows now. Then pick **Supervised**. Use the default agent. If the menu offers only a Supervised/Autopilot toggle, set it to Supervised and note that in your evidence.
 
 **Step 5.** Ask: `Create a file hello.txt that contains only the word ghost.` When Kiro shows the changes, look at the diff, then accept them.
 
 **Step 6.** Ask: `Change hello.txt so it says spirit instead.` When Kiro shows the changes, **reject** them. Open `hello.txt` and confirm it still says ghost.
 
-**Step 7.** Switch the mode menu to **Accept file changes**. Ask the same question again: `Change hello.txt so it says spirit instead.` Notice that Kiro does not stop. Open `hello.txt`: it now says spirit. Click **Revert** above the chat input. Open `hello.txt` again: it says ghost. If you cannot find the Revert button, look at the chat footer and the turn itself, and write down where you looked.
+**Step 7.** Switch the mode menu to **Accept file changes** (or **Autopilot**, if that is what your menu calls it). Ask the same question again: `Change hello.txt so it says spirit instead.` Notice that Kiro does not stop. Open `hello.txt`: it now says spirit. Click **Revert** above the chat input. Open `hello.txt` again: it says ghost. If you cannot find the Revert button, look at the chat footer and the turn itself, and write down where you looked.
 
 **Step 8.** Ask: `Run node --version and show me the output.` Kiro should ask before running it. Read the choices on the prompt, then click **Allow**, the one-time choice. Do not pick anything that says "Always". Copy the version line Kiro printed into a new file `evidence/node-version.txt`.
 
@@ -165,10 +165,10 @@ The Lab never clicks these for you and this lesson does not need them. Lesson 05
 ## Sources
 
 Knowledge-base files used (each cites the documentation pages listed):
-- `03-chat-modes-permissions-checkpoints.md`, sections 1, 1.1, 1.2, 2, 4.1, 4.2, 6.1, 6.2, 6.3: https://kiro.dev/docs/ide/chat.md, https://kiro.dev/docs/ide/chat/autopilot.md, https://kiro.dev/docs/permissions.md, https://kiro.dev/docs/checkpoints.md, https://kiro.dev/docs/ide/setup.md
-- `02-install-auth-first-run.md`, section 3.3: https://kiro.dev/docs/billing.md
-- `11-permissions-sandbox-kiroignore.md`, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md
-- `21-config-scopes-and-precedence.md`, section 2: https://kiro.dev/docs/configuration.md
+- [DOCS] `03-chat-modes-permissions-checkpoints.md`, sections 1, 1.1, 1.2, 2, 4.1, 4.2, 6.1, 6.2, 6.3: https://kiro.dev/docs/ide/chat.md, https://kiro.dev/docs/ide/chat/autopilot.md, https://kiro.dev/docs/permissions.md, https://kiro.dev/docs/checkpoints.md, https://kiro.dev/docs/ide/setup.md
+- [DOCS] `02-install-auth-first-run.md`, section 3.3: https://kiro.dev/docs/billing.md
+- [DOCS] `11-permissions-sandbox-kiroignore.md`, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md
+- [DOCS] `21-config-scopes-and-precedence.md`, section 2: https://kiro.dev/docs/configuration.md
 
 Written against Kiro IDE 1.5.49. Everything above comes from the documentation. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
 
