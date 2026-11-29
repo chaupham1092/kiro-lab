@@ -79,7 +79,7 @@ Pip: Do not start by changing things. Look first.
 **Step 6 (optional experiment).** Learn what Kiro does with the bad name, on your own machine. Start a new chat session (hooks activate when a session starts), send any short message, and then look in the folder for `crypt-heard.log`. Also open the Kiro output panel, where the IDE shows hook output, and look for a message about the hook. Write what you saw in `evidence/observation.txt`. The Lab does not check this file. If nothing appears, that is an answer too: it fits the case but does not prove why, because the shell question above is also unsettled.
 
 ## Your turn
-
+ To read the case text formatted, open `LESSON.md` and click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`.
 The fix is one word. Do it by hand in the editor.
 
 **Step 1.** In `crypt-greeter.json`, change the trigger of the first hook (`crypt-door-log`) to the correct JSON name for "a message was sent". Do not touch the command, and do not touch the second hook. The second hook was already fine, and "fixing" it is the tempting wrong move.

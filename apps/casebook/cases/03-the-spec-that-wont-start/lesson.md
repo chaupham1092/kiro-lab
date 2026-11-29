@@ -81,7 +81,7 @@ Pip: A task list that "just sits there" is a clue. Something is stopping it from
 **Step 6 (optional).** Look at the same file in Kiro's Kiro panel, in the Specs list. Note whether `crypt-door` is listed and whether Start task buttons appear above any task. Write what you see in `evidence/observation.txt`. The Lab does not check this file. Because this is not settled, whatever you see is a useful record.
 
 ## Your turn
-
+ To read the case text formatted, open `LESSON.md` and click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`.
 You will rewrite the task list by hand. Keep the same three tasks and their two sub-tasks.
 
 **Step 1.** In `tasks.md`, turn each `## Task` and `### Task` heading into a checkbox line. Task 1, task 2 and task 3 are top-level lines like `- [ ] 1. Write the greeting list`. The two sub-tasks become indented lines like `  - [ ] 2.1 Add the lookup function`. Indent what belongs to a task under it.

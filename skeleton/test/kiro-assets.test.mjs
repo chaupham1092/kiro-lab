@@ -60,7 +60,18 @@ test('.kiro is not ignored by .gitignore', () => {
   const lines = fs.readFileSync(path.join(REPO, '.gitignore'), 'utf8').split(/\r?\n/).map((l) => l.trim());
   assert.ok(!lines.some((l) => /^\/?\.kiro(\/|\*)?/.test(l)));
 });
-test('lab workspace opens LESSON.md as formatted text (requirement 2.7)', () => {
-  const s = JSON.parse(fs.readFileSync(path.join(REPO, 'skeleton/template/workspace-base/.vscode/settings.json'), 'utf8'));
-  assert.equal(s['workbench.editorAssociations']['LESSON.md'], 'vscode.markdown.preview.editor');
+test('the Your turn section of every built unit says how to open the formatted view (requirement 2.7)', () => {
+  assert.ok(!fs.existsSync(path.join(REPO, 'skeleton/template/workspace-base/.vscode')));
+  const packs = [...fs.readdirSync(path.join(REPO, 'apps')).map((a) => path.join(REPO, 'apps', a)), path.join(REPO, 'skeleton/template/pack')];
+  let seen = 0;
+  for (const dir of packs) {
+    const pack = readJson(path.join(dir, 'pack.json'));
+    for (const u of pack.units.filter((x) => x.status === 'built')) {
+      const md = fs.readFileSync(path.join(dir, pack.unitsDir || 'lessons', u.id, 'lesson.md'), 'utf8');
+      const turn = md.split(/^## /m).find((s) => s.startsWith('Your turn')) || '';
+      assert.ok(turn.includes('Open Preview') && turn.includes('Ctrl+Shift+V'), dir + ' ' + u.id);
+      seen++;
+    }
+  }
+  assert.ok(seen >= 10);
 });

@@ -12,7 +12,7 @@ Hello, Pip
 ```
 (The first line of the block is only the file name.)
 ## Your turn
-Create `notes/hello.md` in this folder and put the words `Hello, Pip` in it. Then run `lab check`.
+To read this lesson as formatted text, open `LESSON.md` and click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. Then create `notes/hello.md` in this folder and put the words `Hello, Pip` in it. Then run `lab check`.
 {{checks}}
 ## Check yourself
 <details>

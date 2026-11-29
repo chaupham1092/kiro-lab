@@ -539,3 +539,7 @@ Kiro IDE 1.5.49, 2026-11-27.
 
 ### Day 2 assets, not yet observed in the IDE (2026-11-27)
 - [UNCERTAIN] Project hooks lint-unit (PostFileSave) and guard-global-kiro (PreToolUse, exit 2) are contract-tested as scripts only. Firing and blocking inside Kiro are not observed. Agents lesson-author and lesson-reviewer (permissions and resources fields) and prompts new-unit and review-unit ($ARGUMENTS) are written from the docs and not loaded in the IDE.
+
+### LESSON.md formatted view in Kiro IDE (content-build, requirement 2.7)
+- [FAILED-owner-test] A lab workspace file `.vscode/settings.json` with `workbench.editorAssociations` mapping `LESSON.md` to `vscode.markdown.preview.editor` did NOT make Kiro IDE open `LESSON.md` as formatted text. The owner still saw raw Markdown. Decision: the setting and the `.vscode` folder were removed from `skeleton/template/workspace-base`, and requirement 2.7 now asks every "Your turn" section to explain how to open the preview by hand.
+- [UNCERTAIN, verify in Kiro] The lessons say: click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. Both come from the VS Code editor base and are not in Kiro's own documentation. The exact UI wording (button label, tooltip, whether the shortcut is unchanged) is to be verified in a real Kiro window in the verification step, then this line should be marked VERIFIED or the lesson text corrected.

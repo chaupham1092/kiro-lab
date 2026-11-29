@@ -79,7 +79,7 @@ Pip: Compare the healthy file with the sick one. The difference is small enough 
 **Step 6 (optional experiment).** Test the prediction from the Field notes before you fix anything. In the chat, with the default agent, ask: `In one sentence, what is this folder for?`. If `crypt-quiet.md` were read as a `manual` file, the reply should show the loud marker `CRYPT-LOUD` and not `CRYPT-QUIET`. Write what you actually got in `evidence/observation.txt`. The Lab does not check this file. Model replies vary, so ask once more if the result looks odd.
 
 ## Your turn
-
+ To read the case text formatted, open `LESSON.md` and click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`.
 **Step 1.** Repair `crypt-quiet.md` so that `---` is the first thing in the file. Do it by hand in the editor. Change nothing else in that file, and do not touch `crypt-loud.md`.
 
 **Step 2.** Save the file.

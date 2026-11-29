@@ -61,7 +61,7 @@ Assumptions (marked for the design review):
 4. IF a learner cannot use Kiro (no install, no sign-in or no credits), THEN every unit SHALL still be readable on GitHub as plain Markdown, with a worked example that shows the expected outcome of each step.
 5. IF Node.js is not installed, THEN the rendered `LESSON.md` SHALL include a plain-language checklist of every check so the learner can verify by hand.
 6. THE Lab SHALL NOT require the learner to open the repository root in Kiro for any unit.
-7. WHEN the learner opens `LESSON.md` in the lab workspace in Kiro IDE, THE workspace SHALL show it as formatted text (headings, tables, folded answers) rather than raw Markdown, using a project-scoped editor setting inside the lab workspace that `lab clean` removes with the workspace.
+7. THE "Your turn" section of every lesson and case SHALL tell the learner how to open `LESSON.md` as formatted text in Kiro IDE: click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. The Lab SHALL NOT rely on an editor setting for this: the `workbench.editorAssociations` setting in the lab workspace `.vscode/settings.json` did not work in Kiro IDE (owner test, recorded in `facts-to-recheck.md`), so the setting was removed. The exact wording of the button and shortcut is to be verified in Kiro.
 
 ### Requirement 3: Exercise checking without a server
 
