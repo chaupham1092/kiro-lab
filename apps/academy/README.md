@@ -9,7 +9,7 @@ Nothing here is permanent. Everything a lesson creates lives in `.lab/` inside t
 - Node.js 18 or newer (`node --version`). No `npm install`: there are no dependencies.
 - For the real exercise: Kiro IDE, signed in.
 
-`lab <command>` below means `npm run lab -- <command>`, run from this folder (`apps/academy`).
+`lab <command>` below means `npm run lab -- <command>`, run from this folder (`apps/academy`). In Windows PowerShell 5.1, npm drops flags such as `--clean` unless the double dash is quoted: write `npm run lab '--' check --clean`.
 
 ## Try the mechanism without Kiro (about 3 minutes)
 

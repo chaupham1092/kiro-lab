@@ -1,6 +1,6 @@
 # Leave no trace: undo, diff and the sandbox
 
-About 40 minutes, or about 30 without the optional Part C. You need Node.js 18 or newer for the `lab` commands. Kiro IDE is needed only for Part C. In this text, `lab <command>` means `npm run lab -- <command>`, run from the folder that holds `pack.json`.
+About 40 minutes, or about 30 without the optional Part C. You need Node.js 18 or newer for the `lab` commands. Kiro IDE is needed only for Part C. In this text, `lab <command>` means `npm run lab -- <command>`, run from the folder that holds `pack.json`. In Windows PowerShell 5.1, npm drops flags such as `--clean` unless the double dash is quoted: write `npm run lab '--' check --clean`.
 
 This lesson is different from the others. It changes files in a Kiro home folder, so the Lab will not start it until `KIRO_HOME` points into a sandbox. Steps 1 to 4 in Your turn set that up. Do them first. The Kiro home folder you use here starts empty, lives inside this project, and is not your real one.
 

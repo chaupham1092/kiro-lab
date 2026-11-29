@@ -1,6 +1,6 @@
 # Case 01: The deaf hook
 
-About 20 minutes. You need Kiro IDE installed and signed in, and Node.js 18 or newer for the `lab` commands. In this text, `lab <command>` means `npm run lab -- <command>`, run from the folder that holds `pack.json`. This case is about hooks, but you do not need to know anything about them yet: the Field notes teach what you need before the scene begins.
+About 20 minutes. You need Kiro IDE installed and signed in, and Node.js 18 or newer for the `lab` commands. In this text, `lab <command>` means `npm run lab -- <command>`, run from the folder that holds `pack.json`. In Windows PowerShell 5.1, npm drops flags such as `--clean` unless the double dash is quoted: write `npm run lab '--' check --clean`. This case is about hooks, but you do not need to know anything about them yet: the Field notes teach what you need before the scene begins.
 
 ## Why this matters
 

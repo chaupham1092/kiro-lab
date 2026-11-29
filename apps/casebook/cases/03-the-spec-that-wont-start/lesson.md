@@ -1,6 +1,6 @@
 # Case 03: The spec that will not start
 
-About 25 minutes. You need Kiro IDE installed and signed in, and Node.js 18 or newer for the `lab` commands. In this text, `lab <command>` means `npm run lab -- <command>`, run from the folder that holds `pack.json`. You do not need to have used specs before. The Field notes teach what a task list must look like.
+About 25 minutes. You need Kiro IDE installed and signed in, and Node.js 18 or newer for the `lab` commands. In this text, `lab <command>` means `npm run lab -- <command>`, run from the folder that holds `pack.json`. In Windows PowerShell 5.1, npm drops flags such as `--clean` unless the double dash is quoted: write `npm run lab '--' check --clean`. You do not need to have used specs before. The Field notes teach what a task list must look like.
 
 ## Why this matters
 
