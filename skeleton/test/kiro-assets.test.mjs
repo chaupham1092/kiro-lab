@@ -60,3 +60,7 @@ test('.kiro is not ignored by .gitignore', () => {
   const lines = fs.readFileSync(path.join(REPO, '.gitignore'), 'utf8').split(/\r?\n/).map((l) => l.trim());
   assert.ok(!lines.some((l) => /^\/?\.kiro(\/|\*)?/.test(l)));
 });
+test('lab workspace opens LESSON.md as formatted text (requirement 2.7)', () => {
+  const s = JSON.parse(fs.readFileSync(path.join(REPO, 'skeleton/template/workspace-base/.vscode/settings.json'), 'utf8'));
+  assert.equal(s['workbench.editorAssociations']['LESSON.md'], 'vscode.markdown.preview.editor');
+});

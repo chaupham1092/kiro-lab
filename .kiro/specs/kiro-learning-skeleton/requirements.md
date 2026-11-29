@@ -61,6 +61,7 @@ Assumptions (marked for the design review):
 4. IF a learner cannot use Kiro (no install, no sign-in or no credits), THEN every unit SHALL still be readable on GitHub as plain Markdown, with a worked example that shows the expected outcome of each step.
 5. IF Node.js is not installed, THEN the rendered `LESSON.md` SHALL include a plain-language checklist of every check so the learner can verify by hand.
 6. THE Lab SHALL NOT require the learner to open the repository root in Kiro for any unit.
+7. WHEN the learner opens `LESSON.md` in the lab workspace in Kiro IDE, THE workspace SHALL show it as formatted text (headings, tables, folded answers) rather than raw Markdown, using a project-scoped editor setting inside the lab workspace that `lab clean` removes with the workspace.
 
 ### Requirement 3: Exercise checking without a server
 
