@@ -1,0 +1,19 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "crypt-door-log",
+      "description": "Should add a line to crypt-heard.log every time a message is sent to Kiro",
+      "trigger": "PromptSubmit",
+      "action": { "type": "command", "command": "echo heard >> crypt-heard.log" },
+      "timeout": 10
+    },
+    {
+      "name": "crypt-bell",
+      "description": "Adds a line to crypt-bell.log when Kiro finishes a turn",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "echo bell >> crypt-bell.log" },
+      "timeout": 10
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+The trigger of the first hook was PromptSubmit. That name is not in Kiro's list of triggers. The right name is UserPromptSubmit.

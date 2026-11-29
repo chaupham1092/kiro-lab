@@ -111,9 +111,9 @@ Rules for the builder: write only inside the repository folders named below; nev
 - [ ] 9. Casebook (Phase B, spec `casebook-pack`)
   - [ ] 9.1 Write the `casebook-pack` spec in Kiro (Requirements-First) and run its tasks
     - _Requirements: 10.1, 10.2, 13.1_
-  - [ ] 9.2 Build `apps/casebook/` with cases `01-the-deaf-hook`, `02-the-silent-rule`, `03-the-spec-that-wont-start` and planned cases 04 to 07
+  - [x] 9.2 Build `apps/casebook/` with cases `01-the-deaf-hook`, `02-the-silent-rule`, `03-the-spec-that-wont-start` and planned cases 04 to 07
     - _Requirements: 10.2, 10.4, 10.5_
-  - [ ] 9.3 Verify the commit that adds `apps/casebook/` changes nothing under `skeleton/src/`
+  - [x] 9.3 Verify the commit that adds `apps/casebook/` changes nothing under `skeleton/src/`
     - _Requirements: 10.3_
 
 - [ ] 10. Polish and verification (Phase B)

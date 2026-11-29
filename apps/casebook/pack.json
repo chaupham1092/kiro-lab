@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "name": "casebook",
+  "title": "The Exorcist's Casebook",
+  "knowledgeBase": "../../.kiro/reference/kiro-knowledge",
+  "unitsDir": "cases",
+  "navigation": "free",
+  "unitTypes": {
+    "lesson": ["Why this matters", "Field notes", "The scene", "Investigate", "Your turn",
+               "Check yourself", "Clean up", "Where this touches your Kiro settings", "Sources"]
+  },
+  "voice": {
+    "start": "Pip: Foreman Pip here. The haunted workspace is ready. Gloves on, lights low.",
+    "pass": "Pip: Case closed. Every required check passed, and the haunting is over.",
+    "fail": "Pip: The ghost is still in there. Read the clues above, fix one thing, and run lab check again.",
+    "clean": "Pip: Workspace removed. No ghosts, no mess."
+  },
+  "units": [
+    { "id": "01-the-deaf-hook", "status": "built" },
+    { "id": "02-the-silent-rule", "status": "built" },
+    { "id": "03-the-spec-that-wont-start", "status": "built" },
+    { "id": "04-the-haunted-permission", "status": "planned" },
+    { "id": "05-the-ignored-folder", "status": "planned" },
+    { "id": "06-the-agent-without-rules", "status": "planned" },
+    { "id": "07-the-mute-mcp-server", "status": "planned" }
+  ]
+}

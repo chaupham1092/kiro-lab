@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "01-the-deaf-hook",
+  "type": "case",
+  "title": "The deaf hook (a trigger name Kiro does not know)",
+  "level": "L13",
+  "scope": "P",
+  "exercises": [
+    { "id": "ex1", "title": "Find the wrong trigger name in a hook file and correct it", "scope": "P" }
+  ],
+  "surfaces": ["ide"],
+  "minutes": 20,
+  "requiresSandbox": false,
+  "mkdirs": [".kiro/hooks", "evidence"],
+  "kb": [
+    { "file": "07-hooks.md", "section": "2", "label": "DOCS", "claim": "project hooks are JSON files in .kiro/hooks, and one file can hold many hooks" },
+    { "file": "07-hooks.md", "section": "2", "label": "VERIFIED-bundle", "claim": "version must be the text v1, hooks needs at least one entry, and trigger is only checked as non-empty text" },
+    { "file": "07-hooks.md", "section": "3", "label": "VERIFIED-bundle", "claim": "the IDE code lists sixteen trigger names; the JSON value for Prompt Submit is UserPromptSubmit" },
+    { "file": "07-hooks.md", "section": "5", "label": "DOCS", "claim": "a command action runs in the project root" },
+    { "file": "07-hooks.md", "section": "6", "label": "DOCS", "claim": "hook output appears in the Kiro output panel in the IDE" },
+    { "file": "07-hooks.md", "section": "12", "label": "DOCS", "claim": "trigger names are case-sensitive PascalCase in standalone hook files" },
+    { "file": "07-hooks.md", "section": "13", "label": "VERIFIED-bundle", "claim": "the trigger is UserPromptSubmit, not PromptSubmit" },
+    { "file": "07-hooks.md", "section": "2", "label": "DOCS", "claim": "hooks activate when a session starts" },
+    { "file": "11-permissions-sandbox-kiroignore.md", "section": "4", "label": "DOCS", "claim": "an untrusted workspace does not load its project configuration; trust is stored outside the repo" }
+  ],
+  "uncertainDeps": [
+    { "id": "X3", "where": "facts-to-recheck.md section 1" }
+  ],
+  "ledger": [
+    { "id": "gw-trust", "kind": "incidental", "what": "Workspace trust record", "where": "<kiro home>/workspace-roots/<hash>/",
+      "undo": "run lab diff, then lab restore --apply --only <path> for the path it lists", "verifiedBy": "c7" },
+    { "id": "gw-chat", "kind": "incidental", "what": "Chat history (only if you run the optional experiment)", "where": "Kiro's own history storage",
+      "undo": "remove the conversation from Kiro's chat history yourself", "verifiedBy": "manual" }
+  ],
+  "checks": [
+    { "id": "c1", "kind": "verified", "type": "file-exists", "required": true, "path": ".kiro/hooks/crypt-greeter.json",
+      "say": "The hook file crypt-greeter.json is still in .kiro/hooks",
+      "hint": "The ghost lives inside that file. Do not move or delete it; repair it in place." },
+    { "id": "c2", "kind": "verified", "type": "hook-schema", "required": true, "path": ".kiro/hooks/crypt-greeter.json",
+      "say": "Every hook in crypt-greeter.json uses a trigger from Kiro's documented list",
+      "hint": "Read the found line: it names the hook and the trigger that is not on the list. Compare it with the list in Field notes." },
+    { "id": "c3", "kind": "verified", "type": "json-equals", "required": true, "path": ".kiro/hooks/crypt-greeter.json", "pointer": "/hooks/0/trigger", "value": "UserPromptSubmit",
+      "say": "The first hook (crypt-door-log) fires on UserPromptSubmit, the moment you send a message",
+      "hint": "The first hook is meant to react to a sent message. The JSON name for that event is UserPromptSubmit, spelled exactly like that." },
+    { "id": "c4", "kind": "verified", "type": "json-equals", "required": true, "path": ".kiro/hooks/crypt-greeter.json", "pointer": "/hooks/0/action/command", "value": "echo heard >> crypt-heard.log",
+      "say": "The first hook still runs the original command, echo heard >> crypt-heard.log",
+      "hint": "The command was fine. Put it back exactly as it was; only the trigger needed repair." },
+    { "id": "c5", "kind": "verified", "type": "json-equals", "required": true, "path": ".kiro/hooks/crypt-greeter.json", "pointer": "/hooks/1/trigger", "value": "Stop",
+      "say": "The second hook (crypt-bell) is untouched and still fires on Stop",
+      "hint": "Stop was already a valid name. Leave the second hook alone." },
+    { "id": "c6", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/diagnosis.txt", "pattern": "trigger", "flags": "i",
+      "say": "evidence/diagnosis.txt holds your diagnosis and mentions the trigger (evidence you wrote)",
+      "hint": "Create evidence/diagnosis.txt and write one or two sentences: which field was wrong and what the right value is." },
+    { "id": "c7", "kind": "verified", "type": "snapshot-clean", "required": false, "classes": ["config", "trust"],
+      "say": "No config or trust files changed in your Kiro home since your snapshot (skipped if you took none)",
+      "hint": "Run lab diff to see which paths changed. A trust record for the lab folder is expected; the Clean up section shows how to undo it." }
+  ]
+}

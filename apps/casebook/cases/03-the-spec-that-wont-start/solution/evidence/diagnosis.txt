@@ -1,0 +1,1 @@
+The tasks were written as Task headings, but tasks.md needs checkbox lines. There was also no Task Dependency Graph section with waves. I converted the headings to checkbox tasks and added the graph.
