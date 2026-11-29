@@ -1,6 +1,6 @@
 # Haunted Academy
 
-A linear course that teaches Kiro by doing, one lesson at a time. It is one of two apps built on the Kiro Lab skeleton in `../../skeleton`. The other app is Casebook (`../casebook`, not built yet).
+A linear course that teaches Kiro by doing, one lesson at a time. It is one of two apps built on the Kiro Lab skeleton in `../../skeleton`. The other app is Casebook (`../casebook`), a set of broken-setup cases to diagnose.
 
 Nothing here is permanent. Everything a lesson creates lives in `.lab/` inside this folder, and `lab clean` deletes it. Lessons also say which Kiro actions do write outside a project (for example "Always allow" in a permission prompt) and how to undo them.
 

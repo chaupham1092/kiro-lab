@@ -12,7 +12,7 @@
   "voice": {
     "start": "Pip: Foreman Pip here. The haunted workspace is ready. Gloves on, lights low.",
     "pass": "Pip: Case closed. Every required check passed, and the haunting is over.",
-    "fail": "Pip: The ghost is still in there. Read the clues above, fix one thing, and run lab check again.",
+    "fail": "Pip: The ghost is still in there, and it is smirking. Read the clues above, fix one thing, and run lab check again.",
     "clean": "Pip: Workspace removed. No ghosts, no mess."
   },
   "units": [

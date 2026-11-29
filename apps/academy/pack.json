@@ -10,10 +10,10 @@
                "Check yourself", "Clean up", "Where this touches your Kiro settings", "Sources"]
   },
   "voice": {
-    "start": "Pip: Welcome to the crypt. Your lab workspace is ready.",
-    "pass": "Pip: Every required check passed. Well done.",
-    "fail": "Pip: Not yet. Read the hints above, fix one thing, and run lab check again.",
-    "clean": "Pip: Workspace removed. Nothing is left in the crypt."
+    "start": "Pip: Welcome to the crypt! Your lab workspace is ready. Nothing in here is permanent, so go ahead and poke things.",
+    "pass": "Pip: Every required check passed. Boo-tiful work!",
+    "fail": "Pip: Not yet, but no screaming. Read the hints above, fix one thing, and run lab check again.",
+    "clean": "Pip: Workspace removed. The crypt is empty and I swept up after you."
   },
   "units": [
     { "id": "00-first-run-and-footprint", "status": "built" },

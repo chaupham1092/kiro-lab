@@ -10,7 +10,7 @@
                "Check yourself", "Clean up", "Where this touches your Kiro settings", "Sources"]
   },
   "voice": {
-    "start": "Pip: Your lab workspace is ready.",
+    "start": "Pip: Your lab workspace is ready. Nothing in here is permanent.",
     "pass": "Pip: Every required check passed.",
     "fail": "Pip: Not yet. Read the hints above, fix one thing, and run lab check again.",
     "clean": "Pip: Workspace removed. Nothing is left behind."
