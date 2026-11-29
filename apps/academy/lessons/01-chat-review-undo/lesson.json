@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "01-chat-review-undo",
+  "type": "lesson",
+  "title": "Chat, review and undo",
+  "level": "L2",
+  "scope": "P",
+  "exercises": [
+    { "id": "ex1", "title": "Make a change, reject one, revert one, and answer one command prompt with Allow once", "scope": "P" }
+  ],
+  "surfaces": ["ide"],
+  "minutes": 25,
+  "requiresSandbox": false,
+  "mkdirs": ["evidence"],
+  "kb": [
+    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "1", "label": "DOCS", "claim": "Kiro tells a question from an instruction by itself; this is model behaviour with no guarantee" },
+    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "1.1", "label": "DOCS", "claim": "Ctrl+L opens the chat panel; Ctrl+Shift+P opens the Command Palette" },
+    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "1.2", "label": "DOCS", "claim": "the agent selector sits in the chat input bar; sessions start with the Default agent and a Let's build screen" },
+    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "2", "label": "DOCS", "claim": "the Vibe and Spec picker no longer exists in IDE 1.x; the built-in workflows are Spec, Plan, Bug Fix, Quick Spec" },
+    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "4.1", "label": "DOCS", "claim": "three permission modes (Supervised, Accept file changes, Approve for me) chosen per chat; Supervised shows per-hunk diffs and rejecting restores the pre-turn state; Revert undoes the latest turn; Supervised is a review workflow, not a security control" },
+    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "4.2", "label": "DOCS", "claim": "approval prompt buttons Allow, Always allow (all workspaces, this workspace, this session), Deny, Always deny; reads in the workspace and read-only git commands run silently" },
+    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "6.1", "label": "DOCS", "claim": "every message creates a checkpoint; fork copies the conversation and leaves files alone" },
+    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "6.2", "label": "DOCS", "claim": "Restore reverts Kiro's file changes and discards later conversation; Revert undoes only the last turn; manual edits, shell-made files and MCP changes are not tracked" },
+    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "6.3", "label": "DOCS", "claim": "checkpoints are not git commits" },
+    { "file": "02-install-auth-first-run.md", "section": "3.3", "label": "DOCS", "claim": "the free plan has 50 credits a month" },
+    { "file": "11-permissions-sandbox-kiroignore.md", "section": "3.2", "label": "DOCS", "claim": "user permission rules live under the Kiro home settings folder; workspace rules live under workspace-roots, outside the repo" },
+    { "file": "11-permissions-sandbox-kiroignore.md", "section": "3.5", "label": "DOCS", "claim": "Always allow offers all workspaces, this workspace, or this session" },
+    { "file": "11-permissions-sandbox-kiroignore.md", "section": "4", "label": "DOCS", "claim": "an untrusted workspace does not load its steering; trust is stored outside the repo" },
+    { "file": "21-config-scopes-and-precedence.md", "section": "2", "label": "DOCS", "claim": "global scope is the Kiro home folder and can be moved with KIRO_HOME; trust and per-user permissions live under workspace-roots" }
+  ],
+  "uncertainDeps": [
+    { "id": "X13", "where": "facts-to-recheck.md section 1" },
+    { "id": "agents-perms-9", "where": "_recheck-agents-perms.md item 9" }
+  ],
+  "ledger": [
+    { "id": "gw-trust", "kind": "incidental", "what": "Workspace trust record", "where": "<kiro home>/workspace-roots/<hash>/",
+      "undo": "run lab diff, then lab restore --apply --only <path> for the path it lists", "verifiedBy": "g1" },
+    { "id": "gw-chat", "kind": "incidental", "what": "Chat history", "where": "Kiro's own history storage",
+      "undo": "remove the conversation from Kiro's chat history yourself", "verifiedBy": "manual" }
+  ],
+  "checks": [
+    { "id": "f1", "kind": "verified", "type": "file-exists", "required": true, "path": "hello.txt",
+      "say": "A file named hello.txt exists in the lab folder",
+      "hint": "Ask Kiro again: Create a file hello.txt that contains only the word ghost. Accept the change." },
+    { "id": "f2", "kind": "verified", "type": "file-matches", "required": true, "path": "hello.txt", "pattern": "^ghost", "flags": "m",
+      "say": "hello.txt says ghost",
+      "hint": "If the file says something else, ask Kiro to put only the word ghost in hello.txt." },
+    { "id": "f3", "kind": "verified", "type": "file-matches", "required": true, "path": "hello.txt", "pattern": "spirit", "negate": true,
+      "say": "hello.txt does not say spirit (you rejected one change and reverted the other)",
+      "hint": "If hello.txt says spirit, click Revert above the chat input, or ask Kiro to put ghost back." },
+    { "id": "a1", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/node-version.txt", "pattern": "v?\\d+\\.\\d+\\.\\d+",
+      "say": "evidence/node-version.txt holds a version number that Kiro printed for node --version (evidence you pasted)",
+      "hint": "Ask Kiro to run node --version, click Allow, and paste the version line it printed into that file." },
+    { "id": "a2", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/what-i-saw.md", "pattern": "^After Reject, hello\\.txt said: .*ghost", "flags": "im",
+      "say": "evidence/what-i-saw.md says hello.txt still said ghost after you rejected the change (evidence you wrote)",
+      "hint": "Do Step 6 again and open hello.txt after you click Reject. Write what it said on that line." },
+    { "id": "a3", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/what-i-saw.md", "pattern": "^In Supervised, Kiro paused to show me the change \\(yes or no\\): *(yes|no)\\b", "flags": "im",
+      "say": "evidence/what-i-saw.md answers whether Kiro paused in Supervised mode with yes or no (evidence you wrote)",
+      "hint": "Write yes or no after the colon on that line." },
+    { "id": "a4", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/what-i-saw.md", "pattern": "TODO", "negate": true,
+      "say": "evidence/what-i-saw.md has no TODO left (evidence you wrote)",
+      "hint": "Every line still showing TODO needs a few words from you. Writing not found is a fine answer for the checkpoint line." },
+    { "id": "g1", "kind": "verified", "type": "snapshot-clean", "required": false, "classes": ["config", "trust"],
+      "say": "No config or trust files changed in your Kiro home since your snapshot (skipped if you took none)",
+      "hint": "Run lab diff to see which paths changed. A trust record for the lab folder is expected. A changed permissions file means you chose an Always button; the Clean up section shows how to undo it." }
+  ]
+}
