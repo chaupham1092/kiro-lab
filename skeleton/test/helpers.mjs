@@ -38,10 +38,12 @@ export function scratch() {
   for (const part of ['bin', 'src', 'template', 'hooks']) copyTree(path.join(SKELETON_SRC, part), path.join(skeleton, part));
   const pack = path.join(root, 'apps', 'academy');
   fs.mkdirSync(pack, { recursive: true });
-  for (const part of ['lessons', 'pack.json', 'package.json']) {
-    const s = path.join(PACK_SRC, part);
-    if (fs.statSync(s).isDirectory()) copyTree(s, path.join(pack, part)); else fs.copyFileSync(s, path.join(pack, part));
-  }
+  // Pinned fixture: only UNIT is built, every other unit is planned, so engine tests do not change as content grows.
+  copyTree(path.join(PACK_SRC, 'lessons', UNIT), path.join(pack, 'lessons', UNIT));
+  fs.copyFileSync(path.join(PACK_SRC, 'package.json'), path.join(pack, 'package.json'));
+  const packJson = readJson(path.join(PACK_SRC, 'pack.json'));
+  packJson.units = packJson.units.map((u) => ({ ...u, status: u.id === UNIT ? 'built' : 'planned' }));
+  fs.writeFileSync(path.join(pack, 'pack.json'), JSON.stringify(packJson, null, 2) + '\n');
   const kb = path.join(root, '.kiro', 'reference', 'kiro-knowledge');
   fs.mkdirSync(kb, { recursive: true });
   for (const f of ['06-steering.md', '11-permissions-sandbox-kiroignore.md', '21-config-scopes-and-precedence.md']) fs.copyFileSync(path.join(KB_SRC, f), path.join(kb, f));
