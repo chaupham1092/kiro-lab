@@ -127,11 +127,11 @@ Rules for the builder: write only inside the repository folders named below; nev
     - _Requirements: 15.3_
 
 - [ ] 11. Submission (Phase B)
-  - [ ] 11.1 Root `README.md` (both apps, run steps, Kiro features used) and `KIRO_USAGE.md` (only what exists as files or build-log results)
+  - [x] 11.1 Root `README.md` (both apps, run steps, Kiro features used) and `KIRO_USAGE.md` (only what exists as files or build-log results)
     - _Requirements: 13.5, 15.1_
   - [ ] 11.2 Record and publish the demo video under three minutes following the outline
     - _Requirements: 15.4_
-  - [ ] 11.3 Devpost text, write-up, blog post and social post
+  - [x] 11.3 Devpost text, write-up, blog post and social post
     - _Requirements: 15.1, 15.3_
   - [ ] 11.4 Secrets scan, `git check-ignore -v .kiro` prints nothing, history starts on or after Oct 30, license shown in About
     - _Requirements: 15.1, 15.2_
