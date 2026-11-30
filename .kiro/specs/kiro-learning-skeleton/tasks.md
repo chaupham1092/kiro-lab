@@ -133,7 +133,7 @@ Rules for the builder: write only inside the repository folders named below; nev
     - _Requirements: 15.4_
   - [x] 11.3 Devpost text, write-up, blog post and social post
     - _Requirements: 15.1, 15.3_
-  - [ ] 11.4 Secrets scan, `git check-ignore -v .kiro` prints nothing, history starts on or after Oct 30, license shown in About
+  - [x] 11.4 Secrets scan, `git check-ignore -v .kiro` prints nothing, history starts on or after Oct 30, license shown in About
     - _Requirements: 15.1, 15.2_
 
 ## Notes
