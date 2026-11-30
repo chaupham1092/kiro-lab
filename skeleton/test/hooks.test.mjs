@@ -138,3 +138,16 @@ test('guard hook: blocks only the real Kiro home (JSON-escaped Windows path and 
   assert.equal(run('{"tool_input":null}').status, 0);
   assert.equal(run('[]').status, 0);
 });
+
+test('guard hook: text being written may mention the Kiro home; only the target path or command is checked', () => {
+  const fakeHome = mk('kiro-lab-guardhome-');
+  const run = (tool_name, tool_input) => spawnSync(process.execPath, [GUARD], {
+    input: JSON.stringify({ hook_event_name: 'PreToolUse', tool_name, tool_input }), encoding: 'utf8',
+    env: { ...process.env, USERPROFILE: fakeHome, HOME: fakeHome, KIRO_HOME: '' },
+  });
+  const prose = 'Global steering lives in ~/.kiro/steering/ and %USERPROFILE%\\.kiro\\steering.';
+  assert.equal(run('fs_write', { path: 'apps/academy/lessons/x/lesson.md', text: prose }).status, 0);
+  assert.equal(run('str_replace', { path: 'lesson.md', oldStr: 'a', newStr: prose }).status, 0);
+  assert.equal(run('fs_write', { path: '~/.kiro/steering/x.md', text: 'hello' }).status, 2);
+  assert.equal(run('str_replace', { path: `${fakeHome}\\.kiro\\hooks\\x.json`, oldStr: 'a', newStr: 'b' }).status, 2);
+});
