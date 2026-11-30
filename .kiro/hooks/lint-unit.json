@@ -5,7 +5,7 @@
       "name": "lint-unit",
       "description": "Lints the lesson packs under apps/ when a lesson or case file is saved. Reports only; never blocks.",
       "trigger": "PostFileSave",
-      "matcher": "apps/.*/(lessons|cases)/",
+      "matcher": "apps[\\\\/].*[\\\\/](lessons|cases)[\\\\/]",
       "action": { "type": "command", "command": "node skeleton/hooks/lint-unit.mjs" },
       "timeout": 10,
       "enabled": true
