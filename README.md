@@ -37,7 +37,7 @@ New to Kiro? Follow these steps in order. Commands are for PowerShell on Windows
 
 5. Run `npm run lab -- start 00-first-run-and-footprint`. Pip prints the path of your throwaway lab folder.
 6. In Kiro choose **File, Open Folder** and open **that printed folder**, not the whole `kiro-lab` folder. When Kiro asks whether you trust the folder, say yes.
-7. Open `LESSON.md`. It opens as a formatted page (if you see raw text, press **Ctrl+Shift+V**). It teaches first, then walks you through doing it in Kiro's chat.
+7. Open `LESSON.md`, click inside it and press **Ctrl+Shift+V** to see it as a formatted page (headings, tables, fold-out answers). It teaches first, then walks you through doing it in Kiro's chat.
 8. When the lesson says so, go back to the terminal and run `npm run lab -- check`. It says what passed and gives a hint for anything that did not.
 9. Finish with `npm run lab -- clean`. It deletes the lab folder, so nothing stays behind.
 10. Next lesson, same way: `npm run lab -- start 01-chat-review-undo`, and so on up to `05-leave-no-trace`.
