@@ -123,7 +123,7 @@ Rules for the builder: write only inside the repository folders named below; nev
     - _Requirements: 2.2, 6.5_
   - [ ]* 10.3 If the owner installs Kiro CLI, run the CLI steps of the lessons and remove the "not yet run" label with the CLI version
     - _Requirements: 2.3_
-  - [ ]* 10.4 Implement `lab build-site` and publish GitHub Pages
+  - [x]* 10.4 Implement the static site generator (`npm run build-site`, `skeleton/tools/build-site.mjs`, output `docs/`; see `skeleton/docs/SITE.md`). Publishing GitHub Pages stays with the owner after the repository is public
     - _Requirements: 15.3_
 
 - [ ] 11. Submission (Phase B)

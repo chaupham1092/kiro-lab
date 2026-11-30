@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave no trace: undo, diff and the sandbox | Haunted Academy</title>
+<meta name="description" content="Kiro Lab: learn Kiro by doing, and leave nothing behind.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="brand" href="../index.html">Kiro Lab</a>
+<nav aria-label="Site"><a href="../academy/index.html">Academy</a> <a href="../casebook/index.html">Casebook</a></nav>
+</header>
+<main id="main">
+<p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Haunted Academy</a> / Leave no trace: undo, diff and the sandbox</p>
+<article class="unit">
+<h1 id="leave-no-trace-undo-diff-and-the-sandbox">Leave no trace: undo, diff and the sandbox</h1>
+<p class="meta">Surfaces: ide, cli. Scope: G.</p>
+<blockquote><p><strong>Scope: G (writes user-level Kiro state).</strong> This lesson writes its own files only inside this folder. Kiro itself may also write the following. For each: what, where, how to undo.</p>
+<ul><li>Files you create by hand in the sandbox Kiro home (steering/crypt-decoy.md, settings/crypt-setting.txt): <code>&lt;pack&gt;/.lab/sandbox/kiro-home/</code>. Undo: lab restore --apply --only steering/crypt-decoy.md, rewrite the settings file with its first content, or lab sandbox --teardown.</li><li>Anything the sandboxed Kiro writes in Part C (sign-in, trust record, permission rules): <code>&lt;pack&gt;/.lab/sandbox/, if Kiro honours the folder options</code>. Undo: run lab sandbox --teardown yourself; if a real-folder diff shows a change, lab restore --apply --only &lt;path&gt; for an added path (only you can do this; the Lab cannot).</li><li>Chat history: <code>Kiro's own history storage</code>. Undo: remove the conversation from Kiro's chat history yourself (only you can do this; the Lab cannot).</li></ul>
+<p>Optional: run <code>lab snap</code> before you start to see exactly what changed later.</p></blockquote>
+
+<p>About 40 minutes, or about 30 without the optional Part C. You need Node.js 18 or newer for the <code>lab</code> commands. Kiro IDE is needed only for Part C. In this text, <code>lab &lt;command&gt;</code> means <code>npm run lab -- &lt;command&gt;</code>, run from the folder that holds <code>pack.json</code>. In Windows PowerShell 5.1, npm drops flags such as <code>--clean</code> unless the double dash is quoted: write <code>npm run lab '--' check --clean</code>.</p>
+<p>This lesson is different from the others. It changes files in a Kiro home folder, so the Lab will not start it until <code>KIRO_HOME</code> points into a sandbox. Steps 1 to 4 in Your turn set that up. Do them first. The Kiro home folder you use here starts empty, lives inside this project, and is not your real one.</p>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Every lesson so far said &quot;nothing permanent&quot;. This lesson shows you how to prove it, and what to do when something did stay behind.</p>
+<p>You will learn four things: what <code>lab clean</code> removes and what it leaves, how to read a <code>lab diff</code>, what <code>lab restore</code> can and cannot undo, and how a sandbox keeps experiments away from your real Kiro folder. You will practise all of it on a throwaway Kiro home, so a mistake costs nothing.</p>
+<h2 id="the-idea">The idea</h2>
+<p><strong>Four places a trace can hide.</strong> You met these in lesson 00. Here is how each one is removed.</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Place</th><th scope="col">Example</th><th scope="col">Removed by</th></tr></thead><tbody><tr><td>The lab workspace</td><td>the folder <code>lab start</code> builds, with your lesson files</td><td><code>lab clean</code></td></tr><tr><td>Your Kiro home folder</td><td>steering, hooks, agents, permission rules, trust records</td><td>you, with help from <code>lab diff</code> and <code>lab restore</code>, or the sandbox</td></tr><tr><td>Your account</td><td>sign-in, plan, credits, cloud sessions</td><td>you, inside Kiro and your account pages. The Lab cannot</td></tr><tr><td>The app and its storage</td><td>the installed program, its logs, your chat history</td><td>you, inside Kiro or with your operating system. The Lab cannot</td></tr></tbody></table></div>
+<p><strong>What <code>lab clean</code> does.</strong> It deletes the lab workspace folder, and only when that folder carries the Lab's marker file. It keeps your progress mark and any snapshots. It never touches your Kiro home folder, your chat history or anything you installed.</p>
+<p><strong>Snapshot, diff, restore.</strong> These three commands watch your Kiro home folder from the outside.</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>lab snap</code></td><td>Records a fingerprint (a SHA-256 hash and a size) for each file under the config and trust paths. It stores hashes only, never contents, so a secret in a settings file is never copied.</td></tr><tr><td><code>lab diff</code></td><td>Compares the folder now with the latest snapshot. It lists paths <strong>added</strong>, <strong>changed</strong> and <strong>removed</strong>.</td></tr><tr><td><code>lab restore</code></td><td>A dry run. It lists what could be undone and prints the exact command for one path.</td></tr><tr><td><code>lab restore --apply --only &lt;path&gt;</code></td><td>Deletes that one path, and only if the diff shows it was added. It refuses anything else.</td></tr></tbody></table></div>
+<p>Paths in the diff are written relative to the Kiro home folder, with forward slashes, for example <code>steering/crypt-decoy.md</code>.</p>
+<p>The Lab sorts paths into classes. <code>config</code> covers <code>settings</code>, <code>steering</code>, <code>hooks</code>, <code>agents</code>, <code>skills</code>, <code>prompts</code>, <code>workflows</code> and <code>powers</code>. <code>trust</code> covers <code>workspace-roots</code>. These two are fingerprinted. Memories and everything else, such as sessions and logs, are not, and are never restored.</p>
+<p><strong>Why restore only deletes.</strong> The Lab keeps hashes, not copies. It can tell you a file was added, so it can delete it. It cannot bring back a file that was changed or removed, because it has no copy of the old content. For those, the dry run says &quot;blocked&quot; and you undo the change by hand. Even then, a hash compares bytes. If you rewrite a file with different line endings, the diff still shows it as changed.</p>
+<p><strong>What only you or Kiro can remove.</strong> Chat history stays in Kiro's own storage until you delete it in Kiro. Memories, if you ever turn that feature on, are managed inside Kiro. Your sign-in belongs to your account. A power you install is written to a global folder, and the Lab teaches that by explanation only. The installed Kiro app is removed like any other app. The Lab never reads or restores these.</p>
+<p><strong>Which clicks leave a rule behind.</strong> You saw in lesson 01 that a command prompt offers Allow, Always allow, Deny and Always deny. &quot;Allow&quot; runs once and saves nothing. &quot;Always allow&quot; asks for a reach: all workspaces, this workspace, or this session. All workspaces is saved in <code>settings/permissions.yaml</code> in your Kiro home. This workspace is saved in <code>workspace-roots/&lt;hash&gt;/permissions.yaml</code>, also in your Kiro home, not in the project. This session is not saved. Part C compares them in the sandbox.</p>
+<p><strong>The sandbox.</strong> Kiro reads the environment variable <code>KIRO_HOME</code> to find its global folder. The value must be an absolute path. A relative path, a drive root, your own home folder or any folder above it is ignored, and Kiro silently uses the real folder instead. The IDE's agent code reads this variable, and the V3 CLI keeps its global config, sign-ins and sessions there.</p>
+<p><code>lab sandbox</code> creates three empty folders under <code>.lab/sandbox/</code> and a marker file: <code>kiro-home</code>, <code>ide-user</code> and <code>ide-ext</code>. It then prints a command that starts Kiro with <code>KIRO_HOME</code> and two IDE folder options pointed at them. The Lab does not start Kiro for you. <code>lab sandbox --teardown</code> deletes the sandbox, and only when the marker is present.</p>
+<p>Because <code>KIRO_HOME</code> moves everything the Lab reads, <code>lab snap</code>, <code>lab diff</code>, <code>lab restore</code> and <code>lab check</code> in a terminal that has the variable set all work on the sandbox's Kiro home. That is why this lesson can practise on a safe folder without starting Kiro at all.</p>
+<blockquote><p><strong>Things the documentation has not settled.</strong> The lesson works around each of these, so none of them can trip you up.</p>
+<ul><li>Which permission mode a fresh Kiro IDE starts in is not settled. Part C asks you to read the mode off your own chat box. (X13)</li><li>Nobody has confirmed that the IDE keeps <strong>all</strong> its global files inside the sandbox. Open questions: where the sign-in is stored (expect to sign in again), whether trust records and memories move, whether the IDE still writes something into your real Kiro home, whether the <code>kiro</code> command passes the folder options along, whether a second Kiro can run beside your main one, and whether a new sandbox starts as a fully fresh IDE. Steps 5 to 12 never start Kiro, so they do not depend on any of this. Part C is an experiment with a safety net.</li></ul></blockquote>
+<h2 id="worked-example">Worked example</h2>
+<p>This is a whole round trip on the sandbox's Kiro home, with the commands you will run and what you should see. Your folder paths and snapshot id will differ.</p>
+<pre tabindex="0"><code>lab snap
+  snapshot 20261201T101502331Z: 1 config and trust file(s) hashed (hashes only, no contents saved)
+
+(you add steering/crypt-decoy.md and change settings/crypt-setting.txt by hand)
+
+lab diff
+  added: 1
+    steering/crypt-decoy.md
+  changed: 1
+    settings/crypt-setting.txt
+  removed: 0
+
+lab restore
+  would delete: steering/crypt-decoy.md (added since the snapshot)
+  blocked: settings/crypt-setting.txt (needs a backup, which this slice does not take; undo by hand)
+  Dry run. To delete one path: lab restore --apply --only &lt;path&gt;
+
+lab restore --apply --only steering/crypt-decoy.md
+  deleted: steering/crypt-decoy.md
+
+(you rewrite settings/crypt-setting.txt with its first content, using the same command that made it)
+
+lab diff
+  added: 0
+  changed: 0
+  removed: 0</code></pre>
+<p>Read it in three parts. The added file was removed by the Lab, one path at a time. The changed file was blocked, so you fixed it yourself. The last diff is empty, which is the proof that the folder is back to how it was.</p>
+<h2 id="your-turn">Your turn</h2>
+<p>You will do this in a terminal. Part C also uses Kiro. Take your time; each step is small.</p>
+<p><strong>One rule for everything below.</strong> Use <strong>one</strong> terminal window for Steps 1 to 12, the one where you set <code>KIRO_HOME</code>. A new window does not have the variable, and its commands would look at your real Kiro folder. Before you create or change any file, check that <code>KIRO_HOME</code> shows the sandbox.</p>
+<p><strong>Step 1.</strong> Run <code>lab sandbox</code>. It prints <code>Sandbox ready:</code> followed by a folder. Call that folder the sandbox folder. The Kiro home you will use is the folder <code>kiro-home</code> inside it.</p>
+<p><strong>Step 2.</strong> In the same terminal, point <code>KIRO_HOME</code> at it.</p>
+<p>PowerShell:</p>
+<pre tabindex="0"><code>$env:KIRO_HOME = &quot;&lt;sandbox folder&gt;\kiro-home&quot;</code></pre>
+<p>macOS, Linux or Git Bash:</p>
+<pre tabindex="0"><code>export KIRO_HOME=&quot;&lt;sandbox folder&gt;/kiro-home&quot;</code></pre>
+<p>Replace <code>&lt;sandbox folder&gt;</code> with the folder from Step 1.</p>
+<p><strong>Step 3.</strong> Run <code>lab doctor</code>. Find the line <code>Kiro home resolves to:</code>. It must end with <code>(KIRO_HOME)</code> and the path must contain <code>.lab</code> and <code>sandbox</code>. If it says <code>(default)</code> or <code>(ignored...)</code>, stop. The variable was not accepted, and the next steps would touch your real folder. Fix the path from Step 1 first.</p>
+<p><strong>Step 4.</strong> Run <code>lab start 05-leave-no-trace</code>. It prints the lab workspace folder. Ignore the line that tells you to open the folder in Kiro: you do not need to for Steps 5 to 12. Then save the doctor output as evidence.</p>
+<p>PowerShell:</p>
+<pre tabindex="0"><code>npm run lab -- doctor | Set-Content .lab\workspace\evidence\home.txt</code></pre>
+<p>macOS, Linux or Git Bash:</p>
+<pre tabindex="0"><code>npm run lab -- doctor &gt; .lab/workspace/evidence/home.txt</code></pre>
+<p><strong>Step 5.</strong> Read this lesson in its formatted view. In Kiro IDE choose File, then Open File (not Open Folder), and pick <code>LESSON.md</code> in the lab workspace folder. Then click the Open Preview button at the top right of the editor, or press <code>Ctrl+Shift+V</code>. Opening a single file should not open the folder as a workspace, so it should not create a trust record. That, and the Open Preview button, come from the VS Code editor base of Kiro IDE, are not listed in Kiro's own documentation, and need confirming in your own window. If neither works, read this text on GitHub, or press <code>Ctrl+Shift+P</code> and look for a command with &quot;Markdown&quot; and &quot;Preview&quot; in its name.</p>
+<p><strong>Step 6.</strong> Create a starting state in the sandbox's Kiro home, then take a snapshot. Check first that <code>KIRO_HOME</code> shows the sandbox path.</p>
+<p>PowerShell:</p>
+<pre tabindex="0"><code>echo $env:KIRO_HOME
+New-Item -ItemType Directory -Force &quot;$env:KIRO_HOME\settings&quot;, &quot;$env:KIRO_HOME\steering&quot; | Out-Null
+Set-Content -Path &quot;$env:KIRO_HOME\settings\crypt-setting.txt&quot; -Value &quot;keep&quot;
+npm run lab -- snap</code></pre>
+<p>macOS, Linux or Git Bash:</p>
+<pre tabindex="0"><code>echo &quot;$KIRO_HOME&quot;
+mkdir -p &quot;$KIRO_HOME/settings&quot; &quot;$KIRO_HOME/steering&quot;
+echo keep &gt; &quot;$KIRO_HOME/settings/crypt-setting.txt&quot;
+npm run lab -- snap</code></pre>
+<p>The snapshot should report 1 file.</p>
+<p><strong>Step 7.</strong> Make two changes: add a new file and change the existing one.</p>
+<p>PowerShell:</p>
+<pre tabindex="0"><code>Set-Content -Path &quot;$env:KIRO_HOME\steering\crypt-decoy.md&quot; -Value &quot;CRYPT-DECOY house rule&quot;
+Set-Content -Path &quot;$env:KIRO_HOME\settings\crypt-setting.txt&quot; -Value &quot;changed&quot;</code></pre>
+<p>macOS, Linux or Git Bash:</p>
+<pre tabindex="0"><code>echo &quot;CRYPT-DECOY house rule&quot; &gt; &quot;$KIRO_HOME/steering/crypt-decoy.md&quot;
+echo changed &gt; &quot;$KIRO_HOME/settings/crypt-setting.txt&quot;</code></pre>
+<p><strong>Step 8.</strong> Read the diff and keep it as evidence.</p>
+<p>PowerShell:</p>
+<pre tabindex="0"><code>npm run lab -- diff | Set-Content .lab\workspace\evidence\diff-before.txt
+Get-Content .lab\workspace\evidence\diff-before.txt</code></pre>
+<p>macOS, Linux or Git Bash:</p>
+<pre tabindex="0"><code>npm run lab -- diff &gt; .lab/workspace/evidence/diff-before.txt
+cat .lab/workspace/evidence/diff-before.txt</code></pre>
+<p>You should see one added path and one changed path.</p>
+<p><strong>Step 9.</strong> Run <code>lab restore</code> with no flags and read what it lists. Which path would it delete, and which is blocked? Then delete the added one: <code>lab restore --apply --only steering/crypt-decoy.md</code>. Optional: run <code>lab restore --apply</code> with no <code>--only</code>, and then try <code>--only settings/crypt-setting.txt</code>, to see how it refuses. Neither deletes anything.</p>
+<p><strong>Step 10.</strong> Undo the change by hand. Use the <strong>same command</strong> that created the file in Step 6, so the bytes match. For PowerShell that is <code>Set-Content -Path &quot;$env:KIRO_HOME\settings\crypt-setting.txt&quot; -Value &quot;keep&quot;</code>. For a POSIX shell it is <code>echo keep &gt; &quot;$KIRO_HOME/settings/crypt-setting.txt&quot;</code>. Then save a second diff.</p>
+<p>PowerShell:</p>
+<pre tabindex="0"><code>npm run lab -- diff | Set-Content .lab\workspace\evidence\diff-after.txt
+Get-Content .lab\workspace\evidence\diff-after.txt</code></pre>
+<p>macOS, Linux or Git Bash:</p>
+<pre tabindex="0"><code>npm run lab -- diff &gt; .lab/workspace/evidence/diff-after.txt
+cat .lab/workspace/evidence/diff-after.txt</code></pre>
+<p>All three counts should now be 0.</p>
+<p><strong>Step 11.</strong> Open <code>evidence/what-i-saw.md</code> in the lab workspace folder and replace every <code>TODO</code> with your answer.</p>
+<p><strong>Step 12.</strong> Run <code>lab check</code>. Fix anything that fails, one thing at a time, then run it again.</p>
+<p><strong>Part C (optional): try the Allow choices in a sandboxed Kiro.</strong> This is an experiment. It may not work, and that is a useful result. Skip it if you want. If you skip it, write <code>no</code> after <code>Part C done</code> in <code>evidence/sandbox-observed.md</code> and go on to Clean up.</p>
+<p><strong>Step 13.</strong> Take a safety net first. Open a <strong>second</strong> terminal window in the same folder (the one with <code>pack.json</code>). It has no <code>KIRO_HOME</code>. Run <code>lab doctor</code> there and check that it says <code>(default)</code>. Run <code>lab snap</code> there and write down the snapshot id it prints. Then, in your first terminal, run <code>lab snap</code> again so that the latest snapshot belongs to the sandbox.</p>
+<p><strong>Step 14.</strong> In the first terminal, run <code>lab sandbox</code> again. It prints two commands, one for PowerShell and one for POSIX shells. Each sets <code>KIRO_HOME</code> and starts Kiro with the two IDE folder options and the lab workspace folder. Run the one for your shell. If Kiro opens your normal window and profile instead, close it and stop here. It means the options were not passed along.</p>
+<p><strong>Step 15.</strong> In the sandboxed Kiro, expect to sign in again. Trust the lab folder if asked (the prompt's exact wording is not documented, so see the note above) (agents-perms-9). Press <code>Ctrl+L</code>, and write down the permission mode you see. Then ask Kiro: <code>Run node --version and show me the output.</code> When the prompt appears, read its choices, then click <strong>Allow</strong>. Ask the same thing again. Does it prompt you again? Write it down.</p>
+<p><strong>Step 16.</strong> Ask it a third time. This time choose <strong>Always allow</strong>, then &quot;this session&quot;. Ask a fourth time. Does it prompt you? Write it down. Neither choice is saved to disk.</p>
+<p><strong>Step 17.</strong> Before you go further, check your real Kiro folder. In the second terminal, run <code>lab diff --snapshot &lt;id&gt;</code> with the id from Step 13. If it shows anything, your real folder was touched. Stop, close the sandboxed Kiro, and undo each added path with <code>lab restore --apply --only &lt;path&gt;</code> run in the second terminal. A changed file, such as a permissions file, must be fixed by hand. Do not continue to Step 18.</p>
+<p><strong>Step 18.</strong> Only if Step 17 showed nothing: ask <code>Run node -p 1+1 and show me the output.</code> and choose <strong>Always allow</strong>, then &quot;this workspace&quot;. Before you close the sandboxed Kiro, open the Command Palette (<code>Ctrl+Shift+P</code>) and run &quot;Kiro: Sign Out&quot;. Deleting the sandbox removes only the local sign-in token, and the session on your account stays until you sign out. Then close the sandboxed Kiro completely. In the first terminal, run <code>lab diff</code>. New paths such as a permissions file or a <code>workspace-roots</code> entry would show where Kiro saved the rule. Run <code>lab diff --snapshot &lt;id&gt;</code> in the second terminal once more, to confirm the real folder is still unchanged.</p>
+<p><strong>Step 19.</strong> Fill in <code>evidence/sandbox-observed.md</code>.</p>
+<blockquote><p><strong>Stuck?</strong> In the chat of a normal lab window, switch to the <code>tutor</code> agent by clicking the agent name in the chat box. It gives hints, not answers. If a Lab command says the snapshot belongs to a different Kiro home, you ran it in the wrong terminal. Run <code>lab snap</code> in that terminal and try again.</p></blockquote>
+<h2 id="check-yourself">Check yourself</h2>
+<p>Now see how you did. Run <code>lab check</code> in the <strong>first</strong> terminal, where <code>KIRO_HOME</code> is the sandbox. Here is what it looks at:</p>
+<ul><li class="task"><label><input type="checkbox"> evidence/home.txt shows lab doctor resolving the Kiro home to the sandbox through KIRO_HOME (evidence you pasted) (evidence you supply)</label></li><li class="task"><label><input type="checkbox"> evidence/diff-before.txt shows the diff listing steering/crypt-decoy.md as added (evidence you pasted) (evidence you supply)</label></li><li class="task"><label><input type="checkbox"> evidence/diff-before.txt shows the diff listing settings/crypt-setting.txt as changed (evidence you pasted) (evidence you supply)</label></li><li class="task"><label><input type="checkbox"> evidence/diff-after.txt shows a diff with nothing added, changed or removed (evidence you pasted) (evidence you supply)</label></li><li class="task"><label><input type="checkbox"> evidence/what-i-saw.md says how the dry run marked the changed file and names one thing the Lab cannot remove (evidence you wrote) (evidence you supply)</label></li><li class="task"><label><input type="checkbox"> evidence/what-i-saw.md has no TODO left (evidence you wrote) (evidence you supply)</label></li><li class="task"><label><input type="checkbox"> The Kiro home that KIRO_HOME names has no steering file about CRYPT-DECOY (the added file was restored) (the Lab can see this)</label></li><li class="task"><label><input type="checkbox"> No settings file in that Kiro home still holds only the word changed (the changed file was undone by hand) (the Lab can see this)</label></li><li class="task"><label><input type="checkbox"> evidence/sandbox-observed.md says whether you did Part C (advice only; evidence you wrote) (evidence you supply; advice only)</label></li><li class="task"><label><input type="checkbox"> evidence/sandbox-observed.md has no TODO left (advice only; evidence you wrote) (evidence you supply; advice only)</label></li></ul>
+<p>Checks marked &quot;the Lab can see this&quot; are read straight from your files and from the Kiro home that <code>KIRO_HOME</code> names. Checks marked &quot;evidence you supply&quot; only prove that your files say what the check looks for. The Lab cannot see which buttons you clicked, and it cannot tell output you pasted from output you typed. If one fails, read the hint, fix one thing, and run it again.</p>
+<p>Then think about these three questions. The answers are folded away on purpose.</p>
+<details><summary>1. A diff shows a changed permissions file in your real Kiro folder after a lesson. Can <code>lab restore</code> fix it?</summary>
+<p>No. The Lab keeps hashes, not copies, so it cannot bring back the old content. The dry run lists the path as blocked. You open the file and remove the rule you added by hand, then run the diff again to confirm. Taking a snapshot before the lesson is what lets you see the problem at all.</p>
+</details>
+<details><summary>2. Why does the Lab refuse to start this lesson unless KIRO_HOME is inside the sandbox?</summary>
+<p>Because the exercise creates and deletes files in a Kiro home folder. If that folder were your real one, a typo could damage your own settings. The sandbox gate makes the safe folder the only possible target, and <code>lab doctor</code> lets you see which folder the Lab is using.</p>
+</details>
+<details><summary>3. After <code>lab clean</code> and a sandbox teardown, name two things that can still exist on your machine.</summary>
+<p>Your chat history in Kiro's storage, and your sign-in. A trust record or permission rule in your real Kiro folder could also remain, if Kiro ignored the sandbox. Only you can remove chat history and sign in. A real-folder record is found with <code>lab diff</code> against a snapshot, and removed with <code>lab restore</code> if it was added.</p>
+</details>
+<h2 id="clean-up">Clean up</h2>
+<p>Do these in order, in the first terminal.</p>
+<ol><li>If the sandboxed Kiro is still open, run &quot;Kiro: Sign Out&quot; from the Command Palette (<code>Ctrl+Shift+P</code>), then close the window. Skip the sign-out if you skipped Part C.</li><li>Run <code>lab clean</code>. This deletes the lab workspace folder, including your evidence files. Your progress mark stays.</li><li>Run <code>lab check --clean</code>. It confirms the workspace is gone and looks for leftovers in the sandbox Kiro home.</li><li>Run <code>lab sandbox --teardown</code>. This deletes the sandbox folders and everything Kiro or you put in them. Only you can run this step: the Lab never removes the sandbox on its own.</li><li>Remove the variable from the terminal. PowerShell: <code>Remove-Item Env:KIRO_HOME</code>. POSIX shell: <code>unset KIRO_HOME</code>. Or close the terminal window.</li><li>If you did Part C, run <code>lab diff --snapshot &lt;id&gt;</code> in the second terminal one last time. It should show nothing. If it shows an added path, run <code>lab restore --apply --only &lt;path&gt;</code> there. If it shows a changed file, undo that by hand.</li><li>Snapshots stay in <code>.lab/snapshots</code>. They hold hashes only. Delete the folder <code>.lab</code> inside this app folder if you want them gone.</li><li>Kiro keeps your chat history in its own storage. The Lab cannot remove it. Delete the conversation from Kiro's chat history yourself if you want it gone.</li></ol>
+<h2 id="where-this-touches-your-kiro-settings">Where this touches your Kiro settings</h2>
+<p>This lesson is scope <strong>G</strong>, run only against a sandbox. Its files are inside <code>.lab/</code>: the workspace, the snapshots and the sandbox folders. In Steps 1 to 12 the only Kiro home that changes is the empty one inside <code>.lab/sandbox/</code>, and you change it by hand. Part C starts a Kiro that is meant to write into the sandbox too. Whether it really does is not confirmed, and the second terminal's diff is how you find out.</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">Undo</th></tr></thead><tbody><tr><td>Files you create by hand in the sandbox Kiro home</td><td><code>.lab/sandbox/kiro-home/</code></td><td><code>lab restore --apply --only &lt;path&gt;</code> for added files, by hand for changed ones, or <code>lab sandbox --teardown</code></td></tr><tr><td>Anything the sandboxed Kiro writes in Part C (sign-in, trust record, permission rules)</td><td><code>.lab/sandbox/</code>, if Kiro honours the folder options</td><td><code>lab sandbox --teardown</code>, which only you can run</td></tr><tr><td>Sign-in session (scope A)</td><td>Your account</td><td>You sign out with &quot;Kiro: Sign Out&quot;</td></tr><tr><td>Chat history</td><td>Kiro's own storage</td><td>Delete the conversation yourself</td></tr></tbody></table></div>
+<p>Your real Kiro home folder is the <code>.kiro</code> folder inside your user folder, unless you set <code>KIRO_HOME</code> to another absolute folder outside the sandbox. This lesson does not write to it. The only way it could change is if Kiro ignored the sandbox, and the real-folder diff in Part C is there to catch that.</p>
+<p><strong>Know which clicks are permanent.</strong> Outside a sandbox these write to your real Kiro home and outlive any project:</p>
+<ul><li><strong>Always allow</strong>, then &quot;all workspaces&quot;: <code>settings/permissions.yaml</code>.</li><li><strong>Always allow</strong>, then &quot;this workspace&quot;: <code>workspace-roots/&lt;hash&gt;/permissions.yaml</code>, outside the project.</li><li>A steering, hooks or agents file placed in the global folders.</li><li>Trusting a folder: a record in <code>workspace-roots/</code>.</li><li><strong>Allow</strong> and &quot;this session&quot; are the choices that are not saved.</li></ul>
+<h2 id="sources">Sources</h2>
+<p>Knowledge-base files used (each cites the documentation pages listed):</p>
+<ul><li>[DOCS] <code>21-config-scopes-and-precedence.md</code>, section 2 and the master table in section 3: https://kiro.dev/docs/configuration.md</li><li>[DOCS] <code>11-permissions-sandbox-kiroignore.md</code>, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md</li><li>[DOCS] <code>03-chat-modes-permissions-checkpoints.md</code>, section 4.2: https://kiro.dev/docs/permissions.md</li><li>[DOCS] <code>02-install-auth-first-run.md</code>, the &quot;Kiro: Sign Out&quot; command: https://kiro.dev/docs/getting-started/authentication.md</li><li>[VERIFIED-bundle] The IDE's agent code reads <code>KIRO_HOME</code> and ignores unusable values, read from the shipped code of IDE 1.5.49.</li></ul>
+<p>Written against Kiro IDE 1.5.49. Everything about snapshots, diff, restore and the sandbox folders describes the Lab's own behaviour, which is documented in <code>skeleton/docs/PERSISTENCE.md</code> in this repository. Whether the IDE keeps every global file inside the sandbox has not been tested. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.</p>
+<p>Not in the knowledge base: the Open Preview button, <code>Ctrl+Shift+V</code>, and the File, Open File menu item. They come from Kiro IDE's VS Code editor base. Confirm them in your own Kiro window.</p>
+</article>
+<nav class="pager" aria-label="Lesson navigation"><a rel="prev" href="04-hooks-react-to-events.html">&larr; Make Kiro react to events</a><a href="index.html">All lessons</a><span></span></nav>
+</main>
+<footer>Nothing in the Lab is permanent. MIT licensed.</footer>
+</body>
+</html>

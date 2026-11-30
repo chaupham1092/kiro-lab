@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make Kiro react to events | Haunted Academy</title>
+<meta name="description" content="Kiro Lab: learn Kiro by doing, and leave nothing behind.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="brand" href="../index.html">Kiro Lab</a>
+<nav aria-label="Site"><a href="../academy/index.html">Academy</a> <a href="../casebook/index.html">Casebook</a></nav>
+</header>
+<main id="main">
+<p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Haunted Academy</a> / Make Kiro react to events</p>
+<article class="unit">
+<h1 id="make-kiro-react-to-events-hooks">Make Kiro react to events (hooks)</h1>
+<p class="meta">Surfaces: ide. Scope: P.</p>
+<blockquote><p><strong>Scope: P (project only).</strong> This lesson writes its own files only inside this folder. Kiro itself may also write the following. For each: what, where, how to undo.</p>
+<ul><li>Workspace trust record: <code>&lt;kiro home&gt;/workspace-roots/&lt;hash&gt;/</code>. Undo: run lab diff, then lab restore --apply --only &lt;path&gt; for the path it lists.</li><li>Chat history: <code>Kiro's own history storage</code>. Undo: remove the conversation from Kiro's chat history yourself (only you can do this; the Lab cannot).</li></ul>
+<p>Optional: run <code>lab snap</code> before you start to see exactly what changed later.</p></blockquote>
+
+<p>About 30 minutes. You need Kiro IDE installed and signed in, and Node.js 18 or newer for the <code>lab</code> commands and for the hook in this lesson. In this text, <code>lab &lt;command&gt;</code> means <code>npm run lab -- &lt;command&gt;</code>, run from the folder that holds <code>pack.json</code>. In Windows PowerShell 5.1, npm drops flags such as <code>--clean</code> unless the double dash is quoted: write <code>npm run lab '--' check --clean</code>.</p>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Steering asks Kiro to follow a rule. A <strong>hook</strong> makes something happen whether Kiro remembers the rule or not. A hook says: when this event occurs, run this. The event can be &quot;Kiro saved a file&quot;, &quot;you sent a prompt&quot;, or &quot;Kiro is about to run a tool&quot;. What runs can be a command on your computer, or a prompt to Kiro.</p>
+<p>Hooks are how you add checks and automatic notes without retyping instructions. Because a hook runs without you watching, you need to know three things before you write one: what the file looks like, which events exist and how they are spelled, and what a hook does not react to. This lesson covers all three with a small hook that writes one line to a log file.</p>
+<h2 id="the-idea">The idea</h2>
+<p><strong>Where hooks live.</strong> A project's hooks are JSON files in <code>.kiro/hooks/</code>. One file can hold several hooks, and the file name does not matter. The documentation says hooks activate when a session starts, so start a new chat after you add or change one. The IDE also lets you create a hook from the Agent Hooks section of the Kiro panel, where you can describe the hook in chat and Kiro writes the JSON. A global folder <code>hooks</code> inside your Kiro home runs in every project. The documentation lists it for the CLI. Whether the IDE reads it is not settled, and this lesson does not use it.</p>
+<p><strong>The file.</strong> This is the shape of a hook file (IDE 1.5.49):</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Needed</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>version</code></td><td>yes</td><td>Must be the exact text <code>&quot;v1&quot;</code></td></tr><tr><td><code>hooks</code></td><td>yes</td><td>A list with at least one hook</td></tr><tr><td><code>name</code></td><td>yes</td><td>Short name, shown in the hook list</td></tr><tr><td><code>trigger</code></td><td>yes</td><td>The event, spelled exactly as in the table below</td></tr><tr><td><code>matcher</code></td><td>no</td><td>Narrows the event. For file triggers it is a regular expression tested against the file path</td></tr><tr><td><code>action</code></td><td>yes</td><td><code>{ &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;...&quot; }</code> or <code>{ &quot;type&quot;: &quot;agent&quot;, &quot;prompt&quot;: &quot;...&quot; }</code></td></tr><tr><td><code>timeout</code></td><td>no</td><td>Seconds, a whole number. The default is 60</td></tr><tr><td><code>enabled</code></td><td>no</td><td><code>false</code> skips the hook without deleting it</td></tr></tbody></table></div>
+<p>Some documentation pages still show <code>timeout_ms</code> and <code>cache_ttl_seconds</code>. Those belong to an older profile form, and the field for a standalone hook file is <code>timeout</code> in seconds.</p>
+<p><strong>Triggers.</strong> The name goes in the file exactly as written, with capital letters.</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Trigger</th><th scope="col">Fires when</th></tr></thead><tbody><tr><td><code>UserPromptSubmit</code></td><td>You send a prompt</td></tr><tr><td><code>PreToolUse</code></td><td>Kiro is about to run a tool. Can block it</td></tr><tr><td><code>PostToolUse</code></td><td>A tool has run</td></tr><tr><td><code>PostFileCreate</code>, <code>PostFileSave</code>, <code>PostFileDelete</code></td><td>Kiro creates, saves or deletes a file</td></tr><tr><td><code>PreTaskExec</code>, <code>PostTaskExec</code></td><td>A spec task starts or ends (lesson 03)</td></tr><tr><td><code>Stop</code></td><td>Kiro finishes a turn</td></tr><tr><td><code>SessionStart</code></td><td>A new chat session begins</td></tr></tbody></table></div>
+<p>There are sixteen triggers in the IDE's code. Names you may see in older tutorials, such as <code>PromptSubmit</code>, <code>FileSave</code> or <code>PreTaskExecution</code>, are wrong for these files. Older tutorials also use a different file format with the ending <code>.kiro.hook</code>. This lesson does not use it. Kiro's own check of a hook file only requires the trigger to be non-empty text. A misspelled trigger may therefore pass without an error. Whether Kiro warns about it is not tested. The Lab's own check is stricter and rejects a name that is not on the list, and you will see it do so.</p>
+<p><strong>Two kinds of action.</strong> A <code>command</code> hook runs a program on your computer in the project folder. It is fast and uses no credits. Kiro sends the event as JSON on the standard input of the command. For file triggers that JSON includes <code>file_path</code>. An <code>agent</code> hook sends a prompt to Kiro, so it uses credits and cannot block anything. Be careful with an agent hook that edits the file it reacts to: the documentation does not describe a safeguard against it triggering itself.</p>
+<p><strong>Exit codes.</strong> For a hook that runs before something happens, the exit code of the command decides.</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Exit code</th><th scope="col">Effect</th></tr></thead><tbody><tr><td>0</td><td>Success</td></tr><tr><td>2</td><td>Block. For <code>PreToolUse</code>, the tool does not run and the error text goes back to Kiro</td></tr><tr><td>anything else</td><td>A warning appears and Kiro carries on</td></tr></tbody></table></div>
+<p>Exit code 1 does not block. Only 2 does. Whether exit code 2 stops a prompt on <code>UserPromptSubmit</code> in the IDE is not settled, so this lesson uses it only on <code>PreToolUse</code>, where the lab folder already ships a real example.</p>
+<p><strong>What a file hook ignores.</strong> The three file triggers fire only for changes <strong>Kiro</strong> makes. If you save a file yourself in the editor, they do not run. Hooks on Kiro Web and Kiro Mobile are not settled, so this lesson uses the IDE only.</p>
+<p><strong>Matchers.</strong> A matcher keeps a hook narrow. For a file trigger it is a regular expression matched against the full file path, and it matches anywhere in the path unless you anchor it. In JSON a backslash must be doubled, so a dot is written <code>\\.</code>. Narrow matchers are good practice: a hook that fires on every save is slow and noisy.</p>
+<p><strong>Trust.</strong> A hook command runs with your own permissions, and Kiro treats what a hook prints as something you set up yourself. Only run hooks you have read.</p>
+<blockquote><p><strong>Things the documentation has not settled.</strong> The lesson works around each of these, so none of them can trip you up.</p>
+<ul><li>Whether <code>UserPromptSubmit</code> blocks on exit code 2 differs between pages and versions. Not used here. (X3)</li><li>Timeout names differ between pages. The lesson uses <code>timeout</code> in seconds. (X5)</li><li>Which shell the IDE uses to run a hook command on Windows is not documented. The command here, <code>node .kiro/hooks/save-log.mjs</code>, is written to work the same in any shell, as long as <code>node</code> is on the path of the shell Kiro uses.</li><li>Whether an edit to an <strong>existing</strong> file fires <code>PostFileSave</code> has not been confirmed. In one trial on IDE 1.5.49, a hook fired about six seconds after Kiro created a new file. You will test the edit case yourself.</li></ul></blockquote>
+<h2 id="worked-example">Worked example</h2>
+<p>You will write one hook and one script. The script is already in your lab folder. It reads the event JSON and adds one line to <code>evidence/hook-log.txt</code>.</p>
+<pre tabindex="0"><code>// .kiro/hooks/save-log.mjs (already in your lab folder, read it)
+import fs from 'node:fs';
+import path from 'node:path';
+
+let raw = '';
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', (c) =&gt; { raw += c; });
+process.stdin.on('end', () =&gt; {
+  let file = '(no path)';
+  try { file = JSON.parse(raw).file_path || file; } catch { /* keep the default */ }
+  try {
+    fs.mkdirSync('evidence', { recursive: true });
+    fs.appendFileSync(path.join('evidence', 'hook-log.txt'), `saved: ${file} at ${new Date().toISOString()}\n`);
+  } catch { /* a logging problem must never break the hook */ }
+  process.exit(0);
+});</code></pre>
+<p>The hook file you create is <code>.kiro/hooks/save-log.json</code>:</p>
+<pre tabindex="0"><code>{
+  &quot;version&quot;: &quot;v1&quot;,
+  &quot;hooks&quot;: [
+    {
+      &quot;name&quot;: &quot;save-log&quot;,
+      &quot;description&quot;: &quot;Writes one line to evidence/hook-log.txt when Kiro saves ghost-note.md.&quot;,
+      &quot;trigger&quot;: &quot;PostFileSave&quot;,
+      &quot;matcher&quot;: &quot;ghost-note\\.md$&quot;,
+      &quot;action&quot;: { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;node .kiro/hooks/save-log.mjs&quot; },
+      &quot;timeout&quot;: 10
+    }
+  ]
+}</code></pre>
+<p>Read it left to right. When Kiro saves a file whose path ends in <code>ghost-note.md</code>, run the script, and give it ten seconds. Files with other names are ignored because of the matcher.</p>
+<p>If everything works, <code>evidence/hook-log.txt</code> gains a line each time Kiro saves that file. An illustration, not exact output:</p>
+<pre tabindex="0"><code>saved: C:\labs\crypt\ghost-note.md at 2026-12-01T10:15:02.331Z</code></pre>
+<h2 id="your-turn">Your turn</h2>
+<p>You will do this in a real Kiro window. Take your time; each step is small.</p>
+<p><strong>Step 0 (optional, recommended).</strong> In a terminal, run <code>lab snap</code>. At the end, <code>lab diff</code> shows what this lesson changed in your Kiro home folder.</p>
+<p><strong>Step 1.</strong> Run <code>lab start 04-hooks-react-to-events</code>. The Lab builds a throwaway workspace folder and prints its location.</p>
+<p><strong>Step 2.</strong> In Kiro IDE choose File, then Open Folder, and open <strong>that workspace folder</strong> (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9). It is a throwaway folder.</p>
+<p><strong>Step 3.</strong> Open <code>LESSON.md</code> in that folder. For the formatted view, click the Open Preview button at the top right of the editor, or press <code>Ctrl+Shift+V</code>. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press <code>Ctrl+Shift+P</code> and look for a command with &quot;Markdown&quot; and &quot;Preview&quot; in its name.</p>
+<p><strong>Step 4.</strong> Open <code>.kiro/hooks/lab-guard.json</code>. Every lab folder ships with it. Find its trigger and note what its <code>matcher</code> is for. Open <code>.kiro/hooks/save-log.mjs</code> and read it. Then open <code>evidence/what-i-saw.md</code> and fill in the first two lines.</p>
+<p><strong>Step 5.</strong> Create <code>.kiro/hooks/save-log.json</code> with the content from the worked example. Choose one way:</p>
+<ul><li>Create the file in the editor yourself and paste the JSON.</li><li>Or ask Kiro: <code>Create .kiro/hooks/save-log.json with exactly the JSON I give you.</code> and paste it. Review and accept the change. If Kiro offers more than a one-time &quot;Allow&quot;, choose the one-time &quot;Allow&quot;.</li></ul>
+<p><strong>Step 6.</strong> Break it on purpose. Change <code>PostFileSave</code> to <code>FileSave</code>, save, and run <code>lab check</code>. The check named <code>h2</code> fails and names the trigger it does not accept. Change it back to <code>PostFileSave</code>, save, and run <code>lab check</code> again to see <code>h2</code> pass.</p>
+<p><strong>Step 7.</strong> Start a new chat so that Kiro loads the hook. In the Kiro panel (the ghost icon in the side bar), open Agent Hooks and look for <code>save-log</code>. Write down whether it is listed.</p>
+<p><strong>Step 8.</strong> Ask Kiro: <code>Create a file ghost-note.md in the root of this folder that contains: A ghost was here.</code> Accept it. Wait about ten seconds, then open <code>evidence/hook-log.txt</code>. Did a new line appear?</p>
+<p><strong>Step 9.</strong> Ask Kiro: <code>Add a second line to ghost-note.md: It left a note.</code> Accept it, wait, and look at the log again. Write down whether a new line appeared. If you are not sure, write that.</p>
+<p><strong>Step 10.</strong> Open <code>ghost-note.md</code> in the editor yourself, add a line of your own, and save it with <code>Ctrl+S</code>. Wait ten seconds and look at the log.</p>
+<p><strong>Step 11.</strong> Ask Kiro: <code>Create a file other.md that contains: not a ghost note.</code> Wait and look at the log.</p>
+<p><strong>Step 12.</strong> Fill in the rest of <code>evidence/what-i-saw.md</code>. If <code>evidence/hook-log.txt</code> never appeared, see the note below.</p>
+<p><strong>Step 13.</strong> Run <code>lab peek hooks</code>. It lists file names and counts in your global hooks folder and never prints contents. Any file listed there runs in every project you open. Nothing in this lesson adds to it.</p>
+<blockquote><p><strong>Stuck?</strong> In the chat, switch to the <code>tutor</code> agent by clicking the agent name in the chat box. It gives hints, not answers. If the log never appears, check these in order: the hook is listed and enabled in Agent Hooks (look for an enable toggle), you started a new chat after saving the hook file, the file name ends in <code>ghost-note.md</code>, and running <code>node --version</code> in a terminal works. Where Kiro shows hook errors has not been checked, so look for a message in the chat or in the editor's output views.</p></blockquote>
+<h2 id="check-yourself">Check yourself</h2>
+<p>Now see how you did. Run <code>lab check</code>. Here is what it looks at:</p>
+<ul><li class="task"><label><input type="checkbox"> A file .kiro/hooks/save-log.json exists and is valid JSON (the Lab can see this)</label></li><li class="task"><label><input type="checkbox"> save-log.json follows the v1 hook format with a trigger from the documented list (the Lab can see this)</label></li><li class="task"><label><input type="checkbox"> The first hook reacts to PostFileSave (the Lab can see this)</label></li><li class="task"><label><input type="checkbox"> The first hook runs a command (no credits used) (the Lab can see this)</label></li><li class="task"><label><input type="checkbox"> The command runs the script .kiro/hooks/save-log.mjs (the Lab can see this)</label></li><li class="task"><label><input type="checkbox"> The hook has a matcher that names ghost-note, so it stays narrow (the Lab can see this)</label></li><li class="task"><label><input type="checkbox"> evidence/what-i-saw.md names the trigger of lab-guard.json and the exit code that blocks a tool (evidence you wrote) (evidence you supply)</label></li><li class="task"><label><input type="checkbox"> evidence/hook-log.txt holds a line saved: ... ghost-note.md (a line the hook wrote, evidence you supply) (evidence you supply)</label></li><li class="task"><label><input type="checkbox"> evidence/what-i-saw.md says whether the hook was listed and whether creating ghost-note.md added a log line (evidence you wrote) (evidence you supply)</label></li><li class="task"><label><input type="checkbox"> evidence/what-i-saw.md says what happened after a Kiro edit, your own edit and a file with another name (evidence you wrote) (evidence you supply)</label></li><li class="task"><label><input type="checkbox"> evidence/what-i-saw.md has no TODO left (evidence you wrote) (evidence you supply)</label></li><li class="task"><label><input type="checkbox"> Your own edit and the other file name added no log line (the documented behaviour; evidence you wrote) (evidence you supply; advice only)</label></li><li class="task"><label><input type="checkbox"> Your global Kiro hooks folder has no file about save-log (the lesson stayed project-only) (the Lab can see this)</label></li><li class="task"><label><input type="checkbox"> No config or trust files changed in your Kiro home since your snapshot (skipped if you took none) (the Lab can see this; advice only)</label></li></ul>
+<p>Checks marked &quot;the Lab can see this&quot; are read straight from your files. Checks marked &quot;evidence you supply&quot; only prove that your files say what the check looks for. The Lab cannot see whether Kiro ran the hook, and it cannot tell a log line the hook wrote from one you typed. If one fails, read the hint, fix one thing, and run it again.</p>
+<p>Then think about these three questions. The answers are folded away on purpose.</p>
+<details><summary>1. You want a rule that must never be broken, such as &quot;never write to a certain folder&quot;. Why is a PreToolUse hook a better fit than a steering file?</summary>
+<p>Steering is guidance that Kiro usually follows but can ignore. A <code>PreToolUse</code> hook is a program that checks the tool call and can exit with code 2 to stop it. The tool does not run. That is why the lab folder's own guard is a hook.</p>
+</details>
+<details><summary>2. Your hook never fires when you save a file in the editor. Is it broken?</summary>
+<p>No. File triggers fire for changes Kiro makes, not for your own edits. To react to your own saves, you would need a different tool, such as an editor task or a git hook.</p>
+</details>
+<details><summary>3. Why is a narrow matcher better than no matcher?</summary>
+<p>Without one, the hook runs for every file Kiro touches. That costs time, fills logs with noise, and with an agent action it costs credits too. A matcher states exactly which files you care about, and it documents your intent.</p>
+</details>
+<h2 id="clean-up">Clean up</h2>
+<ol><li>Run <code>lab clean</code>. This deletes the lab workspace folder, including the hook you wrote and the log. Nothing else is deleted. Your progress mark stays.</li><li>Run <code>lab check --clean</code>. It confirms the workspace is gone and looks for leftovers.</li><li>If you took a snapshot in Step 0, run <code>lab diff</code>. A new path under <code>workspace-roots/</code> is Kiro's record that you trusted the lab folder. A changed or added permissions file would mean you chose an &quot;Always&quot; button. To remove an added path, run <code>lab restore</code> (a dry run that only lists), then <code>lab restore --apply --only &lt;path&gt;</code> for that one path.</li><li>Kiro keeps your chat history in its own storage. The Lab cannot remove it. Delete the conversation from Kiro's chat history yourself if you want it gone.</li></ol>
+<h2 id="where-this-touches-your-kiro-settings">Where this touches your Kiro settings</h2>
+<p>This lesson is scope <strong>P</strong>: it writes only inside the lab folder. The hook you wrote lives in the project's <code>.kiro/hooks</code> folder, so it exists only while the lab folder does. The global form of a hook, the <code>hooks</code> folder in your Kiro home, would run in every project. You only looked at it with <code>lab peek</code>. Two things outside the folder can still change, both caused by Kiro, not by the Lab:</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">Undo</th></tr></thead><tbody><tr><td>A trust record for the lab folder</td><td><code>workspace-roots/&lt;hash&gt;/</code> inside your Kiro home folder</td><td><code>lab diff</code>, then <code>lab restore --apply --only &lt;path&gt;</code></td></tr><tr><td>Chat history</td><td>Kiro's own storage</td><td>Delete the conversation yourself</td></tr></tbody></table></div>
+<p>Your Kiro home folder is the <code>.kiro</code> folder inside your user folder, unless you set the environment variable <code>KIRO_HOME</code> to another absolute folder.</p>
+<p><strong>Know which clicks are permanent.</strong> These actions write outside any project, and they keep working after you delete the project:</p>
+<ul><li>Choosing <strong>Always allow</strong> in a permission prompt, then &quot;all workspaces&quot;: saved in <code>settings/permissions.yaml</code> in your Kiro home folder.</li><li>Choosing <strong>Always allow</strong>, then &quot;this workspace&quot;: saved in <code>workspace-roots/&lt;hash&gt;/permissions.yaml</code>, outside the project.</li><li>&quot;This session&quot; is the choice that is not saved.</li><li>A hook file placed in the global <code>hooks</code> folder.</li><li>Trusting a folder: the record lives in <code>workspace-roots/</code>.</li></ul>
+<p>The Lab never clicks these for you and this lesson does not need them. Lesson 05 shows how to try them safely in a sandbox.</p>
+<h2 id="sources">Sources</h2>
+<p>Knowledge-base files used (each cites the documentation pages listed):</p>
+<ul><li>[DOCS] <code>07-hooks.md</code>, sections 1, 2, 3, 4, 5, 6, 9, 11, 12, 13: https://kiro.dev/docs/hooks.md, https://kiro.dev/docs/hooks/types.md, https://kiro.dev/docs/hooks/actions.md, https://kiro.dev/docs/hooks/best-practices.md, https://kiro.dev/docs/hooks/troubleshooting.md, https://kiro.dev/docs/ide/whats-new-v1/hooks.md</li><li>[DOCS] <code>11-permissions-sandbox-kiroignore.md</code>, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md</li><li>[DOCS] <code>21-config-scopes-and-precedence.md</code>, section 2 and the hooks row of section 3: https://kiro.dev/docs/configuration.md</li><li>[VERIFIED-bundle] The trigger names, the file fields and the exit-code set, read from the shipped code of IDE 1.5.49.</li><li>[VERIFIED-run] A hook fired about six seconds after Kiro created a file, in one trial on IDE 1.5.49 with a hook that matched a single file name. It does not cover edits of existing files, editor saves or other triggers.</li></ul>
+<p>Written against Kiro IDE 1.5.49. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.</p>
+<p>Not in the knowledge base: the Open Preview button and <code>Ctrl+Shift+V</code>. They come from Kiro IDE's VS Code editor base. Confirm them in your own Kiro window.</p>
+</article>
+<nav class="pager" aria-label="Lesson navigation"><a rel="prev" href="03-specs-idea-to-tasks.html">&larr; From idea to task list</a><a href="index.html">All lessons</a><a rel="next" href="05-leave-no-trace.html">Leave no trace: undo, diff and the sandbox &rarr;</a></nav>
+</main>
+<footer>Nothing in the Lab is permanent. MIT licensed.</footer>
+</body>
+</html>
