@@ -117,7 +117,7 @@ Rules for the builder: write only inside the repository folders named below; nev
     - _Requirements: 10.3_
 
 - [ ] 10. Polish and verification (Phase B)
-  - [ ] 10.1 Clean-clone test: follow `EXTENDING.md` to create a third pack in under ten minutes; fix the docs
+  - [x] 10.1 Clean-clone test: follow `EXTENDING.md` to create a third pack in under ten minutes; fix the docs
     - _Requirements: 9.5_
   - [ ] 10.2 Measure prompts and credits per lesson; add a credit note only with measured numbers
     - _Requirements: 2.2, 6.5_
