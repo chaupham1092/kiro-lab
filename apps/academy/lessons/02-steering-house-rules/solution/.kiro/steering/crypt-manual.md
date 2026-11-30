@@ -2,4 +2,4 @@
 inclusion: manual
 ---
 # Crypt manual rule
-When this file is included, also end the answer with the exact line: CRYPT-MANUAL
+Reply format while this file is included: add the single word CRYPT-MANUAL on its own line, just before the last line.

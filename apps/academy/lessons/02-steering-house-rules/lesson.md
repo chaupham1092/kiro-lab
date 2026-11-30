@@ -12,7 +12,7 @@ One limit to remember from the start: steering is guidance. Kiro usually follows
 
 ## The idea
 
-**Where steering lives.** A project's steering files sit in the folder `.kiro/steering/` inside that project, one Markdown file per topic. Kiro reads them from disk, and a file you just added is available straight away in the IDE chat. There is also a global folder in your home directory, `~/.kiro/steering/`, whose files apply to every project on your machine. This lesson uses only the project folder, so everything you create disappears when the lab folder does.
+**Where steering lives.** A project's steering files sit in the folder `.kiro/steering/` inside that project, one Markdown file per topic. Kiro reads them from disk. The documentation says a file you just added is available straight away in the IDE chat, but this lesson does not rely on that: start a **new chat session** after you create or change a steering file. There is also a global folder in your home directory, `~/.kiro/steering/`, whose files apply to every project on your machine. This lesson uses only the project folder, so everything you create disappears when the lab folder does.
 
 **Front matter.** A steering file may begin with a small settings block between two lines of three dashes. It must be the very first thing in the file: a blank line or a space before the first dashes can stop Kiro from reading it.
 
@@ -25,6 +25,10 @@ One limit to remember from the start: steering is guidance. Kiro usually follows
 
 A file with no front matter at all counts as `always`, so writing `inclusion: always` is a way of saying clearly what you mean. Two more modes exist (`fileMatch` and `auto`). They are not needed here and are left for later.
 
+**How the rule reaches the model.** In the code that ships with IDE 1.5.49, `always` files are added to the conversation under a heading "Included Rules", one block per file. Next to them sits a note that tells the model to apply the rules but not to acknowledge or summarize them in its reply. The same code sends the `always` files again as a reminder after every tenth reply, up to about 10,000 characters of steering. So Kiro does receive your file. Whether the model then obeys it is a separate question. A rule that asks for visible output, such as a marker line, can be dropped because the model treats it as "acknowledging the rule". That explanation is a likely one, not a tested one.
+
+**Write rules the model can follow.** The worked example phrases its rule as a format for every reply ("the last line of every reply is ..."), not as a request to mention the rule, and says why the line is there. The aim is a rule that does not read like an acknowledgement. This wording may help, but nobody has measured that, so treat it as a choice, not a guarantee.
+
 **What it costs.** An `always` file is added to every request, so it uses part of the space Kiro has for your conversation each time. Keep always-on files short. Put long or rarely needed advice in `manual` files.
 
 **Trust.** Kiro treats a folder it has not been told to trust with caution: until you trust it, Kiro does not load that folder's steering, custom agents, or other project configuration. The decision is stored outside the project, so a downloaded project cannot trust itself. Later in this lesson Kiro will ask whether you trust the lab folder. Say yes: it is a throwaway folder.
@@ -33,10 +37,11 @@ A file with no front matter at all counts as `always`, so writing `inclusion: al
 > - If a global file and a project file give conflicting advice, the documentation pages disagree about which one wins. Today no global file is involved, so it does not matter. (X2)
 > - Whether a custom agent also receives your steering files is not settled. The lab folder ships a helper agent named `tutor`. Do the test below in the default chat agent, not in `tutor`. (X1)
 > - Which permission mode a fresh Kiro IDE starts in is not settled. Look at the mode menu in your chat box and note what yours says. Either way you will be able to review the file changes Kiro makes. (X13)
+> - Whether the model follows an `always` rule in every reply is not settled. In one trial on IDE 1.5.49, the first reply in a new chat session did not end with the marker, although the file was in place, correctly formatted, before the session started. Step 5 tells you what to do if that happens to you.
 
 ## Worked example
 
-You will create two steering files. The first says "always end your answer with a marker line". The second does the same with a different marker, but only when called. Here they are, finished:
+You will create two steering files. The first says "the last line of every reply is a marker word". The second does the same with a different marker, but only when called. Here they are, finished:
 
 ```markdown
 .kiro/steering/crypt-always.md
@@ -44,7 +49,8 @@ You will create two steering files. The first says "always end your answer with 
 inclusion: always
 ---
 # Crypt house rule
-End every answer with the exact line: CRYPT-ALWAYS
+Reply format for this workspace: the last line of every reply is the single word CRYPT-ALWAYS, on its own line.
+The line is a format marker that the workspace owner uses to see which rules were read.
 ```
 
 ```markdown
@@ -53,7 +59,7 @@ End every answer with the exact line: CRYPT-ALWAYS
 inclusion: manual
 ---
 # Crypt manual rule
-When this file is included, also end the answer with the exact line: CRYPT-MANUAL
+Reply format while this file is included: add the single word CRYPT-MANUAL on its own line, just before the last line.
 ```
 
 (The first line of each block above is only the file name. It is not part of the file.)
@@ -81,17 +87,20 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 1.** Run `lab start 02-steering-house-rules`. The Lab builds a throwaway workspace folder and prints its location.
 
-**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9). Open `LESSON.md` there. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
+**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9). Open `LESSON.md` there. It may already open formatted, as a Markdown Preview tab with a "Reopen as source file" choice for the raw text; that happened in one trial on IDE 1.5.49. If you see plain Markdown instead, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
 **Step 3.** Create the two files from the worked example. Pick one way:
 - Ask Kiro: `Create two steering files in .kiro/steering: crypt-always.md and crypt-manual.md, with exactly the content I give you.` Then paste the two blocks from the worked example (without the file-name lines).
 - Or create them yourself in the editor.
 
-**Step 4.** Review the changes Kiro shows and accept them. If Kiro offers more than a one-time "Allow", choose the one-time "Allow". Choices that say "Always" are saved for good outside this project (see the last section).
+**Step 4.** Review the changes Kiro shows and accept them. Kiro may also ask for approval before it runs a command, even a read-only one such as listing the folder. In one trial on IDE 1.5.49 that prompt had three buttons: Allow, Deny and Always deny. Click **Allow**: it runs the command once and saves nothing. Never choose a button that starts with "Always", because those choices are saved outside this project (see the last section).
 
-**Step 5.** In the chat, with the default agent, ask: `In one sentence, what is this folder for?` Copy Kiro's whole reply into a new file `evidence/always-reply.txt`. The reply should end with CRYPT-ALWAYS. Replies vary; if the marker is missing, ask once more before changing anything.
+**Step 5.** Start a **new chat session**, so that the session begins after both steering files exist. Use the default agent. Type `In one sentence, what is this folder for?` and send it with the send button in the chat box. (In the same trial, pressing Enter after typing did not send the message.) The reply should end with CRYPT-ALWAYS.
+- If the marker is missing, send the same question once more in the same session. Replies vary, and steering is guidance that the model may not follow every time.
+- If it is still missing, check that the file starts with `---` on line 1 and is saved. Then send: `Which line do the included rules ask you to put at the end of every reply? Quote it.` A reply that quotes CRYPT-ALWAYS shows that Kiro received the file, even though the model did not follow it.
+- Copy the reply that contains CRYPT-ALWAYS into a new file `evidence/always-reply.txt`. In `evidence/notes.txt`, write which try it was (first question, second question, or the quote question).
 
-**Step 6.** Ask: `#crypt-manual In one sentence, what is this folder for?` (or type `/` and pick `crypt-manual`, then add the question). Copy the reply into `evidence/manual-reply.txt`. It should include CRYPT-MANUAL.
+**Step 6.** Send: `#crypt-manual In one sentence, what is this folder for?` (or type `/` and pick `crypt-manual`, then add the question). Copy the reply into `evidence/manual-reply.txt`. It should include CRYPT-MANUAL. If it does not, send it once more, and note that in `evidence/notes.txt`.
 
 **Step 7.** Type `/` in the chat box and look at the list. You should see `crypt-manual`, and not `crypt-always`, because only manual and auto files become slash commands. This is something to notice; the Lab does not check it.
 
@@ -162,4 +171,7 @@ Knowledge-base files used (each cites the documentation pages listed):
 - `11-permissions-sandbox-kiroignore.md`, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md
 - `21-config-scopes-and-precedence.md`, section 2: https://kiro.dev/docs/configuration.md
 
-Written against Kiro IDE 1.5.49. The front-matter and slash-list facts were read from that version's shipped code; the rest comes from the documentation.
+- [VERIFIED-bundle] `06-steering.md`, sections 4 and 8: the front-matter fields, the slash-list rule, and how `always` files are added to the conversation (the "Included Rules" heading, the note not to acknowledge the rules, the reminder after every tenth reply with a 10,000-character budget), read from the shipped code of IDE 1.5.49.
+- [VERIFIED-run] `facts-to-recheck.md`, observations of 2026-11-30: in one trial on IDE 1.5.49, `LESSON.md` opened as a Markdown Preview tab, the trust step added an empty `workspace-roots/<hash>` folder, a read-only shell command asked for approval with the buttons Allow, Deny and Always deny, the send button sent the message while Enter did not, and the first reply in a new session did not end with CRYPT-ALWAYS.
+
+Written against Kiro IDE 1.5.49. The rest comes from the documentation.
