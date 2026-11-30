@@ -6,7 +6,7 @@ Status values: **done** (evidence given), **user action** (only you can do it), 
 ## Repo
 | Item | Status | Evidence or what to do |
 |---|---|---|
-| Public GitHub repo created in the window | user action | `origin` is https://github.com/chaupham1092/kiro-lab.git and it returned 404 on 2026-11-29 (private or not pushed). First commit is 2026-11-27, so the history is inside the window. Push and make it public. |
+| Public GitHub repo created in the window | done | https://github.com/chaupham1092/kiro-lab is public (made public 2026-11-30), MIT license detected by GitHub, first commit 2026-11-27. |
 | LICENSE shown in About sidebar | partly | `LICENSE` (MIT, 2026, josieta) is committed. The sidebar shows it only after the repo is public and GitHub detects it. Check it. |
 | `/.kiro` committed, `git check-ignore -v .kiro` prints nothing | done | Command printed nothing (exit 1) on 2026-11-29. `.kiro/` is tracked. |
 | `.kiro/specs`, `steering`, `hooks`, agents, MCP, powers actually used | partly | Specs (2), steering (8 files), hooks (2), agents (2), prompts (2) are present and in use. There is no MCP config and no power, and `KIRO_USAGE.md` says so. |
@@ -19,7 +19,7 @@ Status values: **done** (evidence given), **user action** (only you can do it), 
 ## App
 | Item | Status | Evidence or what to do |
 |---|---|---|
-| Live URL works from a clean browser | user action | The product is a local command-line tool. The nearest thing to a URL is the static lesson site in `docs/`. Enable GitHub Pages (Settings, Pages, branch main, folder /docs) after the repo is public, then open it in a private window. Or give the repo URL. |
+| Live URL works from a clean browser | done | https://chaupham1092.github.io/kiro-lab/ (GitHub Pages from main /docs, built 2026-11-30; home, academy and casebook pages return 200). The interactive lab itself runs locally from the repo. |
 | Works on the device shown in the video | user action | Tested on Windows with Node 22 only. Record on that machine. |
 | Credentials in the private Devpost field | done | No login. Write "none needed". |
 | First 30 seconds make sense to a stranger | partly | The README and `submission/devpost-description.md` open with what, who and why. Read them once as a stranger would. |

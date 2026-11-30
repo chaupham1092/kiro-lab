@@ -45,8 +45,8 @@ Four planned cases (permissions, ignored folders, an agent without rules, a mute
 Kiro (IDE, specs, steering, hooks, custom agents, saved prompts), Node.js, JavaScript (ES modules), Markdown, JSON, HTML and CSS (static site), GitHub, MIT license.
 
 ## Links to fill in
-- Repository: [PUBLIC GITHUB URL. The `origin` remote is https://github.com/chaupham1092/kiro-lab.git but it returned 404 on 2026-11-29, so it is private or not pushed yet.]
-- App URL: [Static lesson site if you turn on GitHub Pages: https://chaupham1092.github.io/kiro-lab/ after Settings, Pages, branch main, folder /docs. Otherwise the repository URL, since the product is a local command-line tool.]
+- Repository: https://github.com/chaupham1092/kiro-lab
+- App URL: https://chaupham1092.github.io/kiro-lab/ (lesson site; the full interactive lab runs locally from the repo, see README)
 - Demo video: [YouTube URL]
 - Test credentials: none needed.
 - Bonus blog and social posts: [URLs]

@@ -1,6 +1,6 @@
 # Kiro Lab
 
-**Kiro Lab is a skeleton plus two apps: `skeleton/` (the `lab` engine), `apps/academy` (Haunted Academy) and `apps/casebook` (The Exorcist's Casebook).** It is an entry for the Kiroween 2026 hackathon, category **Skeleton Crew**.
+**Kiro Lab is a skeleton plus two apps: `skeleton/` (the `lab` engine), `apps/academy` (Haunted Academy) and `apps/casebook` (The Exorcist's Casebook).** It is an entry for the Kiroween 2026 hackathon, category **Skeleton Crew**. Read the lessons online at **https://chaupham1092.github.io/kiro-lab/**, then clone the repo to do them in Kiro.
 
 It is for people who open Kiro for the first time and want to learn it by doing, and for anyone who wants to write their own "learn a tool by doing" lessons. A lesson pack is Markdown plus JSON. The `lab` engine builds a throwaway workspace from a pack, tells you what to do in Kiro, checks the result on your disk, and deletes the workspace. Nothing stays behind in your Kiro settings.
 
