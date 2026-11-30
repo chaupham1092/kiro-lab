@@ -40,7 +40,7 @@ The Lab sorts paths into classes. `config` covers `settings`, `steering`, `hooks
 
 **What only you or Kiro can remove.** Chat history stays in Kiro's own storage until you delete it in Kiro. Memories, if you ever turn that feature on, are managed inside Kiro. Your sign-in belongs to your account. A power you install is written to a global folder, and the Lab teaches that by explanation only. The installed Kiro app is removed like any other app. The Lab never reads or restores these.
 
-**Which clicks leave a rule behind.** You saw in lesson 01 that a command prompt offers Allow, Always allow, Deny and Always deny. "Allow" runs once and saves nothing. "Always allow" asks for a reach: all workspaces, this workspace, or this session. All workspaces is saved in `settings/permissions.yaml` in your Kiro home. This workspace is saved in `workspace-roots/<hash>/permissions.yaml`, also in your Kiro home, not in the project. This session is not saved. Part C compares them in the sandbox.
+**Which clicks leave a rule behind.** The documentation says a command prompt offers Allow, Always allow, Deny and Always deny. Lesson 01 showed that your prompt may have fewer: in one trial on IDE 1.5.49 a prompt had no Always allow button. "Allow" runs once and saves nothing. "Always allow" asks for a reach: all workspaces, this workspace, or this session. All workspaces is saved in `settings/permissions.yaml` in your Kiro home. This workspace is saved in `workspace-roots/<hash>/permissions.yaml`, also in your Kiro home, not in the project. This session is not saved. Part C compares them in the sandbox.
 
 **The sandbox.** Kiro reads the environment variable `KIRO_HOME` to find its global folder. The value must be an absolute path. A relative path, a drive root, your own home folder or any folder above it is ignored, and Kiro silently uses the real folder instead. The IDE's agent code reads this variable, and the V3 CLI keeps its global config, sign-ins and sessions there.
 
@@ -217,7 +217,7 @@ All three counts should now be 0.
 
 **Step 15.** In the sandboxed Kiro, expect to sign in again. Trust the lab folder if asked (the prompt's exact wording is not documented, so see the note above) (agents-perms-9). Press `Ctrl+L`, and write down the permission mode you see. Then ask Kiro: `Run node --version and show me the output.` When the prompt appears, read its choices, then click **Allow**. Ask the same thing again. Does it prompt you again? Write it down.
 
-**Step 16.** Ask it a third time. This time choose **Always allow**, then "this session". Ask a fourth time. Does it prompt you? Write it down. Neither choice is saved to disk.
+**Step 16.** Ask it a third time. If the prompt has no **Always allow** button, write `no button` on both Always allow lines of `evidence/sandbox-observed.md` and skip Steps 16 and 18. Otherwise choose **Always allow**, then "this session". Ask a fourth time. Does it prompt you? Write it down. Neither choice is saved to disk.
 
 **Step 17.** Before you go further, check your real Kiro folder. In the second terminal, run `lab diff --snapshot <id>` with the id from Step 13. If it shows anything, your real folder was touched. Stop, close the sandboxed Kiro, and undo each added path with `lab restore --apply --only <path>` run in the second terminal. A changed file, such as a permissions file, must be fixed by hand. Do not continue to Step 18.
 
@@ -297,6 +297,7 @@ Knowledge-base files used (each cites the documentation pages listed):
 - [DOCS] `03-chat-modes-permissions-checkpoints.md`, section 4.2: https://kiro.dev/docs/permissions.md
 - [DOCS] `02-install-auth-first-run.md`, the "Kiro: Sign Out" command: https://kiro.dev/docs/getting-started/authentication.md
 - [VERIFIED-bundle] The IDE's agent code reads `KIRO_HOME` and ignores unusable values, read from the shipped code of IDE 1.5.49.
+- [VERIFIED-run] One trial on IDE 1.5.49 (2026-11-30): a prompt for a read-only shell command showed Allow, Deny and Always deny, with no Always allow button.
 
 Written against Kiro IDE 1.5.49. Everything about snapshots, diff, restore and the sandbox folders describes the Lab's own behaviour, which is documented in `skeleton/docs/PERSISTENCE.md` in this repository. Whether the IDE keeps every global file inside the sandbox has not been tested. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
 

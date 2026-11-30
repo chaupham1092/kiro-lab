@@ -80,13 +80,13 @@ You will do this in a real Kiro window. Each step is small.
 
 **Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it.
 
-**Step 3.** Open `LESSON.md` in that folder. It first opens as plain Markdown text. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. Kiro IDE is built on the same editor base as VS Code, where these are the standard ways. They are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
+**Step 3.** Open `LESSON.md` in that folder. It may open as plain Markdown text, or already formatted as a Markdown Preview tab (that happened in one trial on IDE 1.5.49). If you see plain text, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. Kiro IDE is built on the same editor base as VS Code, where these are the standard ways. They are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
 **Step 4.** In a terminal, run `kiro --version`. Copy the whole output into a new file `evidence/version.txt`. If your terminal does not know `kiro`, look for the version number in Kiro's own About screen and write it on the first line of that file.
 
 **Step 5.** Find your way around. Click the ghost icon in the side bar and find the four areas: Specs, Agent Hooks, Steering, MCP Servers. Press `Ctrl+L` to open the chat. Look at the chat box and find the agent picker and the permission mode menu. Note which mode the menu shows.
 
-**Step 6.** Ask Kiro one question in the chat: `In two sentences, what is in the folder I opened?` Kiro only needs to read for this, so it should answer without changing anything. Notice whether it asked you for anything.
+**Step 6.** Ask Kiro one question in the chat: `In two sentences, what is in the folder I opened?` Send it with the send button in the chat box. In one trial on IDE 1.5.49, pressing Enter after typing did not send. Kiro only needs to read for this, so it should answer without changing anything. Notice whether it asked you for anything. It may ask before running a command that lists the folder; in that trial the prompt showed Allow, Deny and Always deny. Click **Allow**, which runs it once and saves nothing.
 
 **Step 7.** In a terminal, run `lab doctor`. One line says where your Kiro home folder is. Then run `lab peek steering` and note how many global steering files you have. Then run `lab peek all` for the whole tree. These commands read file names and counts only.
 
@@ -158,6 +158,7 @@ Knowledge-base files used (each cites the documentation pages listed):
 - [DOCS] `11-permissions-sandbox-kiroignore.md`, sections 3.2, 4: https://kiro.dev/docs/permissions.md
 - [DOCS] `21-config-scopes-and-precedence.md`, section 2: https://kiro.dev/docs/configuration.md
 - [VERIFIED-run] The three-line `kiro --version` output and the list of entries in the Kiro home folder, read from a real installation of Kiro IDE 1.5.49.
+- [VERIFIED-run] One trial on IDE 1.5.49 (2026-11-30): `LESSON.md` opened as a Markdown Preview tab, a read-only folder listing asked for approval with Allow, Deny and Always deny, and the send button sent a message while Enter did not.
 
 Written against Kiro IDE 1.5.49. Apart from the items labelled `[VERIFIED-run]`, everything comes from the documentation.
 

@@ -40,11 +40,11 @@ UserPromptSubmit, PostFileCreate, PostFileSave, PostFileDelete, Manual
 
 **The names on screen are friendlier than the names in the file.** The hook editor and the documentation talk about "Prompt Submit", "File Save" and "Pre Task Execution". The JSON wants the long forms: `UserPromptSubmit`, `PostFileSave`, `PreTaskExec`. Typing the friendly words into the file is the classic slip.
 
-**Here is the trap.** The check that Kiro runs on a hook file only asks that `trigger` is some non-empty text. It does not compare it with the list of sixteen. So a file with a made-up trigger name passes the format check and looks perfectly healthy.
+**Here is the trap.** The check that Kiro runs on a hook file only asks that `trigger` is some non-empty text. It does not compare it with the list of sixteen. So a file with a made-up trigger name passes the format check and looks perfectly healthy. Only later, when Kiro loads the hook, does the name get looked up. The table it uses also accepts a few older camelCase spellings such as `promptSubmit` (small p), but not `PromptSubmit`.
 
 **Two limits on what this case claims.**
 
-- The claim "this trigger is not on Kiro's list" is solid, because the list comes from the code that ships with the IDE. What Kiro then does with an unknown trigger (warn you, skip the hook silently, something else) has not been tested, and the documentation does not say. This case shows you how to test it yourself, and does not tell you the answer.
+- The claim "this trigger is not on Kiro's list" is solid, because the list comes from the code that ships with the IDE. That code also says what happens next: Kiro skips the hook and writes a warning, "Hook trigger is not a recognized name", to its log, not to the chat. Nobody has yet watched this happen in a running window, and where that log shows on screen has not been checked. This case shows you how to see it for yourself.
 - Which shell Kiro uses to run a hook command on Windows is not settled either. The commands in this case, `echo text >> file`, work in the Windows command prompt, in PowerShell and in Linux or macOS shells.
 
 > **Things the documentation has not settled.**
@@ -70,13 +70,13 @@ Pip: Do not start by changing things. Look first.
 
 **Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder**, not the whole repository. If Kiro asks whether you trust the folder, trust it: it is a throwaway folder.
 
-**Step 3.** Open `LESSON.md` in that folder. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
+**Step 3.** Open `LESSON.md` in that folder. It may already open formatted, as a Markdown Preview tab. If you see plain text, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
 **Step 4.** Open `.kiro/hooks/crypt-greeter.json`. Read both hooks slowly. For each hook, ask three questions: is `version` right, is the trigger on the list of sixteen, is the action complete?
 
 **Step 5.** Now ask the Lab for its opinion. In a terminal run `lab check`. Several checks will fail, and that is fine: it is a detector here, not a grade. Look at the lines that start with `found:`. The one for the hook-format check names the hook and the exact trigger it does not recognise.
 
-**Step 6 (optional experiment).** Learn what Kiro does with the bad name, on your own machine. Start a new chat session (hooks activate when a session starts), send any short message, and then look in the folder for `crypt-heard.log`. Also open the Kiro output panel, where the IDE shows hook output, and look for a message about the hook. Write what you saw in `evidence/observation.txt`. The Lab does not check this file. If nothing appears, that is an answer too: it fits the case but does not prove why, because the shell question above is also unsettled.
+**Step 6 (optional experiment).** Learn what Kiro does with the bad name, on your own machine. Start a new chat session (hooks activate when a session starts), send any short message, and then look in the folder for `crypt-heard.log`. Also open the Kiro output panel, where the documentation says the IDE shows hook output, and look for a line about the hook. That has not been checked in a running window, so "not found" is a fine answer. Write what you saw in `evidence/observation.txt`. The Lab does not check this file. If nothing appears, that is an answer too: it fits the case but does not prove why, because the shell question above is also unsettled.
 
 ## Your turn
  To read the case text formatted, open `LESSON.md` and click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`.
@@ -143,7 +143,7 @@ Choosing **Always allow** in a permission prompt writes a rule outside any proje
 ## Sources
 
 Knowledge-base files used (each cites the documentation pages listed):
-- `07-hooks.md`, sections 2, 3, 5, 6, 12, 13: https://kiro.dev/docs/hooks.md, https://kiro.dev/docs/hooks/types.md and https://kiro.dev/docs/hooks/actions.md. The trigger list, the editor's friendly labels and the format check were read from the code shipped with Kiro IDE 1.5.49 [VERIFIED-bundle]. The file location, the output panel, the cost of command and agent actions (a command is free, an agent action uses credits), and that `Stop` fires when Kiro finishes its turn come from the documentation [DOCS].
+- `07-hooks.md`, sections 2, 3, 5, 6, 12, 13: https://kiro.dev/docs/hooks.md, https://kiro.dev/docs/hooks/types.md and https://kiro.dev/docs/hooks/actions.md. The trigger list and its alias table, the skip-and-log rule for an unknown name, the editor's friendly labels and the format check were read from the code shipped with Kiro IDE 1.5.49 [VERIFIED-bundle]. The file location, the output panel, the cost of command and agent actions (a command is free, an agent action uses credits), and that `Stop` fires when Kiro finishes its turn come from the documentation [DOCS].
 - `11-permissions-sandbox-kiroignore.md`, section 4: https://kiro.dev/docs/permissions.md
 
-This case matches Kiro IDE 1.5.49. What Kiro does at run time with an unknown trigger name was not tested.
+This case matches Kiro IDE 1.5.49. What Kiro does at run time with an unknown trigger name was read from the shipped code, not watched in a running window.

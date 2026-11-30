@@ -39,9 +39,9 @@ Some documentation pages still show `timeout_ms` and `cache_ttl_seconds`. Those 
 | `Stop` | Kiro finishes a turn |
 | `SessionStart` | A new chat session begins |
 
-There are sixteen triggers in the IDE's code. Names you may see in older tutorials, such as `PromptSubmit`, `FileSave` or `PreTaskExecution`, are wrong for these files. Older tutorials also use a different file format with the ending `.kiro.hook`. This lesson does not use it. Kiro's own check of a hook file only requires the trigger to be non-empty text. A misspelled trigger may therefore pass without an error. Whether Kiro warns about it is not tested. The Lab's own check is stricter and rejects a name that is not on the list, and you will see it do so.
+The IDE's code names sixteen triggers; `SessionEnd`, `SubagentStop` and `Manual` are not used in this lesson. Names you may see in older tutorials, such as `PromptSubmit`, `FileSave` or `PreTaskExecution`, are wrong for these files. Older tutorials also use a different file format with the ending `.kiro.hook`. This lesson does not use it. Kiro's format check of a hook file only requires the trigger to be non-empty text, so a misspelled trigger passes it. When Kiro then loads the hook, the shipped code looks the name up in a fixed table. A name that is not in the table makes Kiro skip that hook and write a warning ("Hook trigger is not a recognized name") to its log. Nothing in the code sends that warning to the chat, and where the log shows on screen has not been checked. The same table also accepts a few older camelCase spellings, such as `promptSubmit` or `fileEdited`. This lesson uses only the exact names above. The Lab's own check is stricter and rejects a name that is not on the list, and you will see it do so.
 
-**Two kinds of action.** A `command` hook runs a program on your computer in the project folder. It is fast and uses no credits. Kiro sends the event as JSON on the standard input of the command. For file triggers that JSON includes `file_path`. An `agent` hook sends a prompt to Kiro, so it uses credits and cannot block anything. Be careful with an agent hook that edits the file it reacts to: the documentation does not describe a safeguard against it triggering itself.
+**Two kinds of action.** A `command` hook runs a program on your computer in the project folder. It is fast and uses no credits. Kiro sends the event as JSON on the standard input of the command. For file triggers that JSON includes `file_path`, which is the path as Kiro's file tool received it. It can be relative or absolute, and on Windows it may use `\` or `/`. An `agent` hook sends a prompt to Kiro, so it uses credits and cannot block anything. Be careful with an agent hook that edits the file it reacts to: the documentation does not describe a safeguard against it triggering itself.
 
 **Exit codes.** For a hook that runs before something happens, the exit code of the command decides.
 
@@ -55,7 +55,7 @@ Exit code 1 does not block. Only 2 does. Whether exit code 2 stops a prompt on `
 
 **What a file hook ignores.** The three file triggers fire only for changes **Kiro** makes. If you save a file yourself in the editor, they do not run. Hooks on Kiro Web and Kiro Mobile are not settled, so this lesson uses the IDE only.
 
-**Matchers.** A matcher keeps a hook narrow. For a file trigger it is a regular expression matched against the full file path, and it matches anywhere in the path unless you anchor it. In JSON a backslash must be doubled, so a dot is written `\\.`. Narrow matchers are good practice: a hook that fires on every save is slow and noisy.
+**Matchers.** A matcher keeps a hook narrow. For a file trigger it is a regular expression matched against that same `file_path`, and it matches anywhere in the path unless you anchor it. Because the separator can be `\` or `/`, match the file name, or allow both separators: the regular expression `[\\/]`, written `[\\\\/]` inside the JSON string. In JSON a backslash must be doubled, so a dot is written `\\.`. Narrow matchers are good practice: a hook that fires on every save is slow and noisy.
 
 **Trust.** A hook command runs with your own permissions, and Kiro treats what a hook prints as something you set up yourself. Only run hooks you have read.
 
@@ -63,7 +63,7 @@ Exit code 1 does not block. Only 2 does. Whether exit code 2 stops a prompt on `
 > - Whether `UserPromptSubmit` blocks on exit code 2 differs between pages and versions. Not used here. (X3)
 > - Timeout names differ between pages. The lesson uses `timeout` in seconds. (X5)
 > - Which shell the IDE uses to run a hook command on Windows is not documented. The command here, `node .kiro/hooks/save-log.mjs`, is written to work the same in any shell, as long as `node` is on the path of the shell Kiro uses.
-> - Whether an edit to an **existing** file fires `PostFileSave` has not been confirmed. In one trial on IDE 1.5.49, a hook fired about six seconds after Kiro created a new file. You will test the edit case yourself.
+> - Whether an edit to an **existing** file fires `PostFileSave` has not been seen in a running window. The shipped code of IDE 1.5.49 sends `PostFileSave` after Kiro's write, append and replace tools, and sends both `PostFileCreate` and `PostFileSave` when Kiro creates a file. In one trial, a hook fired about six seconds after Kiro created a new file. You will test the edit case yourself.
 
 ## Worked example
 
@@ -124,7 +124,7 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9). It is a throwaway folder.
 
-**Step 3.** Open `LESSON.md` in that folder. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
+**Step 3.** Open `LESSON.md` in that folder. It may already open formatted, as a Markdown Preview tab. If you see plain text, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
 **Step 4.** Open `.kiro/hooks/lab-guard.json`. Every lab folder ships with it. Find its trigger and note what its `matcher` is for. Open `.kiro/hooks/save-log.mjs` and read it. Then open `evidence/what-i-saw.md` and fill in the first two lines.
 
@@ -212,7 +212,7 @@ Knowledge-base files used (each cites the documentation pages listed):
 - [DOCS] `07-hooks.md`, sections 1, 2, 3, 4, 5, 6, 9, 11, 12, 13: https://kiro.dev/docs/hooks.md, https://kiro.dev/docs/hooks/types.md, https://kiro.dev/docs/hooks/actions.md, https://kiro.dev/docs/hooks/best-practices.md, https://kiro.dev/docs/hooks/troubleshooting.md, https://kiro.dev/docs/ide/whats-new-v1/hooks.md
 - [DOCS] `11-permissions-sandbox-kiroignore.md`, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md
 - [DOCS] `21-config-scopes-and-precedence.md`, section 2 and the hooks row of section 3: https://kiro.dev/docs/configuration.md
-- [VERIFIED-bundle] The trigger names, the file fields and the exit-code set, read from the shipped code of IDE 1.5.49.
+- [VERIFIED-bundle] The trigger names and the alias table, the skip-and-log rule for an unknown trigger, the file fields, the exit-code set, the `file_path` value and which file tools send `PostFileSave`, read from the shipped code of IDE 1.5.49.
 - [VERIFIED-run] A hook fired about six seconds after Kiro created a file, in one trial on IDE 1.5.49 with a hook that matched a single file name. It does not cover edits of existing files, editor saves or other triggers.
 
 Written against Kiro IDE 1.5.49. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.

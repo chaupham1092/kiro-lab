@@ -70,13 +70,13 @@ Pip: Compare the healthy file with the sick one. The difference is small enough 
 
 **Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder**, not the whole repository. If Kiro asks whether you trust the folder, trust it: it is a throwaway folder.
 
-**Step 3.** Open `LESSON.md` in that folder. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
+**Step 3.** Open `LESSON.md` in that folder. It may already open formatted, as a Markdown Preview tab. If you see plain text, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
 **Step 4.** Open `.kiro/steering/crypt-loud.md` and then `.kiro/steering/crypt-quiet.md`. Look at the line numbers in the margin. On which line does the first `---` sit in each file?
 
 **Step 5.** Run `lab check` in a terminal. The front-matter check for `crypt-quiet.md` fails and says what it found. It reads raw bytes, so it sees what the editor can hide.
 
-**Step 6 (optional experiment).** Test the prediction from the Field notes before you fix anything. In the chat, with the default agent, ask: `In one sentence, what is this folder for?`. If `crypt-quiet.md` were read as a `manual` file, the reply should show the loud marker `CRYPT-LOUD` and not `CRYPT-QUIET`. Write what you actually got in `evidence/observation.txt`. The Lab does not check this file. Model replies vary, so ask once more if the result looks odd.
+**Step 6 (optional experiment).** Test the prediction from the Field notes before you fix anything. In the chat, with the default agent, ask: `In one sentence, what is this folder for?`. If `crypt-quiet.md` were read as a `manual` file, the reply should show the loud marker `CRYPT-LOUD` and not `CRYPT-QUIET`. Write what you actually got in `evidence/observation.txt`. The Lab does not check this file. Start a new chat session first, and send with the send button in the chat box (in one trial on IDE 1.5.49, Enter did not send). Model replies vary, so ask once more if the result looks odd. Steering is guidance that the model may not follow every time: in one trial on IDE 1.5.49 a correct `always` marker rule was missing from the first reply. So a missing marker on its own does not prove that Kiro skipped the file.
 
 ## Your turn
  To read the case text formatted, open `LESSON.md` and click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`.
@@ -146,5 +146,6 @@ Knowledge-base files used (each cites the documentation pages listed):
 - `06-steering.md`, sections 2, 4, 4.3, 4.5, 12: https://kiro.dev/docs/steering.md. The default-to-always rule for files without front matter was read from the code shipped with Kiro IDE 1.5.49 [VERIFIED-bundle]; the rest comes from the documentation [DOCS].
 - `interactivity-capabilities.md`, the note on byte-order marks in the workflows section: a PowerShell 5.1 run on the build machine [VERIFIED-run].
 - `11-permissions-sandbox-kiroignore.md`, section 4: https://kiro.dev/docs/permissions.md
+- [VERIFIED-run] One trial on IDE 1.5.49 (2026-11-30): the send button sent a message while Enter did not, and the first reply in a new session left out the marker of a correct `always` file.
 
 This case matches Kiro IDE 1.5.49. What Kiro does with a file whose front matter is not first was not tested.

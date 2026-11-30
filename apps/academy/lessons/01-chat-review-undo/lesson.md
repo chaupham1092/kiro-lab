@@ -26,7 +26,7 @@ Older text calls "Accept file changes" Autopilot. It is the same behaviour. Some
 
 **Review.** A diff is a before-and-after view of a file, with added lines marked. In Supervised mode you can accept or reject each hunk (one block of change), each file, or everything at once. After a turn in Accept file changes mode, the chat offers View all changes, and a **Revert** button above the chat input undoes the last turn's file changes while keeping the conversation.
 
-**Command prompts.** Kiro runs commands only with your approval, unless a rule or a default allows them. Reads inside the workspace and plain git status commands run silently. Anything else shows a prompt with four choices:
+**Command prompts.** Kiro runs commands only with your approval, unless a rule or a default allows them. The documentation says reads inside the workspace and plain git status commands run silently. A shell command that only reads can still ask: in one trial on IDE 1.5.49, a folder listing (`Get-ChildItem`) asked for approval. The documentation lists four choices for the prompt:
 
 | Button | What it does |
 |---|---|
@@ -34,6 +34,8 @@ Older text calls "Accept file changes" Autopilot. It is the same behaviour. Some
 | Always allow | Saves a rule. You pick its reach: all workspaces, this workspace, or this session. |
 | Deny | Refuses this once. |
 | Always deny | Saves a refusal. |
+
+Your prompt may not show all four. In that same trial the prompt had only Allow, Deny and Always deny, with no Always allow button. Read the buttons on your own prompt and write them down in Step 8.
 
 This is the one place in everyday chat where a click leaves something behind. "All workspaces" is saved in your Kiro home folder. "This workspace" is saved there too, in a folder named after your project, not in the project itself. Only "this session" is not saved. This lesson uses **Allow** only.
 
@@ -89,17 +91,17 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9).
 
-**Step 3.** Open `LESSON.md` in that folder. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
+**Step 3.** Open `LESSON.md` in that folder. It may already open formatted, as a Markdown Preview tab. If you see plain text, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
 **Step 4.** Press `Ctrl+L` to open the chat. Find the permission mode menu in the chat box and write down what it shows now. Then pick **Supervised**. Use the default agent. If the menu offers only a Supervised/Autopilot toggle, set it to Supervised and note that in your evidence.
 
-**Step 5.** Ask: `Create a file hello.txt that contains only the word ghost.` When Kiro shows the changes, look at the diff, then accept them.
+**Step 5.** Ask: `Create a file hello.txt that contains only the word ghost.` Send each message with the send button in the chat box. In one trial on IDE 1.5.49, pressing Enter after typing did not send. When Kiro shows the changes, look at the diff, then accept them.
 
 **Step 6.** Ask: `Change hello.txt so it says spirit instead.` When Kiro shows the changes, **reject** them. Open `hello.txt` and confirm it still says ghost.
 
 **Step 7.** Switch the mode menu to **Accept file changes** (or **Autopilot**, if that is what your menu calls it). Ask the same question again: `Change hello.txt so it says spirit instead.` Notice that Kiro does not stop. Open `hello.txt`: it now says spirit. Click **Revert** above the chat input. Open `hello.txt` again: it says ghost. If you cannot find the Revert button, look at the chat footer and the turn itself, and write down where you looked.
 
-**Step 8.** Ask: `Run node --version and show me the output.` Kiro should ask before running it. Read the choices on the prompt, then click **Allow**, the one-time choice. Do not pick anything that says "Always". Copy the version line Kiro printed into a new file `evidence/node-version.txt`.
+**Step 8.** Ask: `Run node --version and show me the output.` Kiro should ask before running it. Read the choices on the prompt and note exactly which buttons you see, then click **Allow**, the one-time choice. Do not pick anything that says "Always". Copy the version line Kiro printed into a new file `evidence/node-version.txt`.
 
 **Step 9.** Scroll up through the chat history and look for the checkpoint markers. Do not restore one.
 
@@ -170,6 +172,8 @@ Knowledge-base files used (each cites the documentation pages listed):
 - [DOCS] `11-permissions-sandbox-kiroignore.md`, sections 3.2, 3.5, 4: https://kiro.dev/docs/permissions.md
 - [DOCS] `21-config-scopes-and-precedence.md`, section 2: https://kiro.dev/docs/configuration.md
 
-Written against Kiro IDE 1.5.49. Everything above comes from the documentation. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
+- [VERIFIED-run] One trial on IDE 1.5.49 (2026-11-30): a read-only `Get-ChildItem` command asked for approval with the buttons Allow, Deny and Always deny, and the send button sent a message while Enter did not.
+
+Written against Kiro IDE 1.5.49. Apart from the item labelled `[VERIFIED-run]`, everything above comes from the documentation. The other buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
 
 Not in the knowledge base: the Open Preview button and `Ctrl+Shift+V`. They come from Kiro IDE's VS Code editor base. Confirm them in your own Kiro window.

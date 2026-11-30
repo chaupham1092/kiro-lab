@@ -48,7 +48,7 @@ The public documentation shows only the event-driven shape. The six come from th
 - The character inside the brackets is the state: space means not started, a **lowercase** `x` means done, a dash means in progress, a tilde means queued. An uppercase `X` is reported as malformed.
 - Put an asterisk right after the brackets, as in `- [ ]* 2.2`, to make a task optional. Run all skips optional tasks.
 - Under a task, a line like `_Requirements: 1.2, 1.3_` names the requirements the task serves.
-- If you write headings like `## Task 1` instead of checkboxes, the task list stops working, and Kiro's format check reports an error.
+- If you write headings like `## Task 1` instead of checkboxes, Kiro's format check reports an error ("Tasks must use checkbox format"). Do not expect Start task buttons on such headings; that part has not been watched in a running window.
 - At the bottom, a section headed `## Task Dependency Graph` holds a small JSON block that groups tasks into waves. IDE 1.5.49 treats a missing graph as an error. Older versions may not.
 
 **Running tasks, not today.** In the IDE you click Start task above a task, or Run all tasks. Run all groups tasks into waves. Tasks in one wave run together, and the waves run one after another. A task marked done still needs your review.
@@ -142,7 +142,7 @@ You will do this in a real Kiro window. Take your time; each step is small.
 
 **Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9). It is a throwaway folder.
 
-**Step 3.** Open `LESSON.md` in that folder. For the formatted view, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
+**Step 3.** Open `LESSON.md` in that folder. It may already open formatted, as a Markdown Preview tab. If you see plain text, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
 
 **Step 4.** Open `idea.md` in the same folder and read it. Press `Ctrl+L` to open the chat. Note what the permission mode menu in the chat box says (X13).
 
