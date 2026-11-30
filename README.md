@@ -14,13 +14,45 @@ Both apps are only pack folders. The Casebook was added without changing anythin
 
 Pip, a small ghost, guides you in the terminal. In the Casebook Pip is the ghost-hunter foreman.
 
+## Start here: your first lesson
+New to Kiro? Follow these steps in order. Commands are for PowerShell on Windows; macOS and Linux steps are in each app's README.
+
+**Once, before you begin**
+
+1. Install [Kiro IDE](https://kiro.dev/downloads) and sign in.
+2. Install [Node.js](https://nodejs.org) 18 or newer. Check it in a terminal with `node --version`.
+3. Install [Git](https://git-scm.com/downloads) if you do not have it. Check it with `git --version`.
+
+**Get the course**
+
+4. Pick a folder on your computer, open a terminal there and run:
+   ```powershell
+   git clone https://github.com/chaupham1092/kiro-lab.git
+   cd kiro-lab\apps\academy
+   npm run lab -- list
+   ```
+   `list` shows the six lessons. There is nothing to install: no `npm install`, no packages.
+
+**Do a lesson** (start with 00 and go in order)
+
+5. Run `npm run lab -- start 00-first-run-and-footprint`. Pip prints the path of your throwaway lab folder.
+6. In Kiro choose **File, Open Folder** and open **that printed folder**, not the whole `kiro-lab` folder. When Kiro asks whether you trust the folder, say yes.
+7. Open `LESSON.md`. It opens as a formatted page (if you see raw text, press **Ctrl+Shift+V**). It teaches first, then walks you through doing it in Kiro's chat.
+8. When the lesson says so, go back to the terminal and run `npm run lab -- check`. It says what passed and gives a hint for anything that did not.
+9. Finish with `npm run lab -- clean`. It deletes the lab folder, so nothing stays behind.
+10. Next lesson, same way: `npm run lab -- start 01-chat-review-undo`, and so on up to `05-leave-no-trace`.
+
+After the Academy, try the Casebook the same way from `kiro-lab\apps\casebook`, starting with `npm run lab -- start 01-the-deaf-hook`. Each case hands you a broken Kiro setup to fix.
+
+Just want to read? Every lesson is online at **https://chaupham1092.github.io/kiro-lab/**. You learn the ideas there, but the exercises and checks only work on your computer.
+
 ## What you need
 - Node.js 18 or newer. There is no `npm install`; the project has no dependencies.
 - For the real lessons: Kiro IDE, signed in.
 - Windows, macOS or Linux. Windows with PowerShell is the main development machine; other systems are not tested.
 
-## Run it
-Clone the repository, then work from an app folder. `lab <command>` means `npm run lab -- <command>`.
+## For builders: run the tests and see the mechanism
+This part is for people who want to check or extend the skeleton. Learners can skip it. `lab <command>` means `npm run lab -- <command>`.
 
 ```powershell
 git clone https://github.com/chaupham1092/kiro-lab.git
@@ -46,7 +78,7 @@ Do a real lesson: `npm run lab -- start <unit>`, then in Kiro choose File, Open 
 
 Run the Casebook the same way from `apps/casebook`, for example `npm run lab -- start 01-the-deaf-hook`.
 
-Read the lessons without installing anything: `docs/` is a static copy of every built lesson and case (`docs/index.html`). It is served by GitHub Pages only if the repository owner turns Pages on.
+Read the lessons without installing anything at https://chaupham1092.github.io/kiro-lab/. The site is built from the packs into `docs/` (`node skeleton/tools/build-site.mjs`) and served by GitHub Pages.
 
 ## The seam: a third app in about ten minutes
 ```powershell
