@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "description": "Kiro Lab: a skeleton for learn-Kiro-by-doing lesson packs, with two apps (Academy and Casebook). No dependencies.",
+  "repository": { "type": "git", "url": "https://github.com/chaupham1092/kiro-lab" },
   "type": "module",
   "scripts": {
     "test": "node --test \"skeleton/test/*.test.mjs\"",

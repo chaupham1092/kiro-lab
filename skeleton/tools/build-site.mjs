@@ -155,6 +155,25 @@ const shortTitle = (s) => s.replace(/ \(.*\)$/, '');
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 function write(f, text) { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text.replace(/\r\n/g, '\n'), 'utf8'); }
 
+// Home-page steps for a first-time learner. The clone URL comes from the root package.json "repository" field, if any.
+function startHere(root) {
+  let url = '';
+  try { const r = readJson(path.join(root, 'package.json')).repository; url = (typeof r === 'string' ? r : r?.url || '').replace(/^git\+/, '').replace(/\.git$/, ''); } catch { /* no root package.json */ }
+  const name = url ? url.split('/').pop() : '';
+  const repo = url ? `<a href="${esc(url)}">the repository</a>` : 'the repository';
+  const clone = url ? `<pre><code>git clone ${esc(url)}.git\ncd ${esc(name)}/apps/academy\nnpm run lab -- list</code></pre>` : '';
+  return `<h2>Start here</h2>
+<p>These pages are for reading. The exercises happen on your computer, inside Kiro. Full steps are in the README of ${repo}.</p>
+<ol>
+<li>Once: install Kiro IDE and sign in, Node.js 18 or newer, and Git.</li>
+<li>Get the course: open a terminal in any folder and run:${clone}</li>
+<li>Start a lesson: <code>npm run lab -- start 00-first-run-and-footprint</code>. It prints the path of a throwaway lab folder.</li>
+<li>In Kiro choose File, Open Folder and open that printed folder (not the whole repository). Trust it when asked.</li>
+<li>Open <code>LESSON.md</code> and press Ctrl+Shift+V to read it formatted. Follow it in Kiro's chat.</li>
+<li>Check your work with <code>npm run lab -- check</code>, then remove everything with <code>npm run lab -- clean</code>. Next lesson, same way.</li>
+</ol>`;
+}
+
 export function buildSite({ root = ROOT, out = path.join(ROOT, 'docs') } = {}) {
   const files = [];
   const put = (rel, text) => { write(path.join(out, rel), text); files.push(rel); };
@@ -199,8 +218,7 @@ export function buildSite({ root = ROOT, out = path.join(ROOT, 'docs') } = {}) {
     body: `<div class="hero">${GHOST}<div><h1>Kiro Lab</h1><p class="lead">Learn Kiro by doing, and leave nothing behind. Pip the ghost guides you from your first run to hooks and specs, and sweeps up after you.</p></div></div>
 <p>Kiro Lab is a small skeleton for lesson packs, with two apps built on it. Every exercise happens in a disposable folder. Anything a lesson cannot avoid changing outside it is listed before you start, with the way to undo it.</p>
 <div class="cards">${homeCards.join('\n')}</div>
-<h2>How it works</h2>
-<ol><li>Read a lesson here, or open the same Markdown file in the repository.</li><li>Start the exercise with <code>npm run lab -- start &lt;id&gt;</code> in the app folder.</li><li>Check your work with <code>npm run lab -- check</code>, then remove everything with <code>npm run lab -- clean</code>.</li></ol>`,
+${startHere(root)}`,
   }));
   return files;
 }
