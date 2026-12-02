@@ -58,3 +58,10 @@
 .kw button:focus-visible,.kw textarea:focus-visible,.kw input:focus-visible,.kw summary:focus-visible,.kw [tabindex]:focus-visible{outline:3px solid #ffb86b;outline-offset:2px}
 @media (max-width:62rem){.kw-body{grid-template-columns:4.2rem 12rem minmax(0,1fr)}.kw-chat{grid-column:1/-1;border-left:0;border-top:1px solid var(--kline)}}
 @media (max-width:40rem){.kw-body{grid-template-columns:1fr}.kw-act{flex-direction:row}.kw-actbtn{flex:1}}
+.kw-small{padding:.1rem .5rem;font-size:.8rem}
+.kw-block{display:block;margin:.3rem 0}
+.kw-diff{background:#120e1a;border:1px solid var(--kline);border-radius:.3rem;padding:.4rem .6rem;margin:.3rem 0;font:.82rem/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-x:auto}
+.kw-review{border-left:3px solid var(--kacc);padding:.2rem .6rem;margin:.4rem 0;background:#201833}
+.kw-lint{color:var(--kmuted);font-size:.82rem;margin:.3rem 0}
+.kw-hookfile{margin-bottom:.6rem}
+.kw-review select{margin:.3rem 0}

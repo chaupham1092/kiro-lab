@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Vfs } from '../web/vfs.mjs';
-import { reply, references, saveTarget } from '../web/chat.mjs';
+import { reply, references, saveTarget, commandEffect } from '../web/chat.mjs';
 import { seeded } from './helpers.mjs';
 
 const ALWAYS = '---\ninclusion: always\n---\n# R\nthe last line is CRYPT-ALWAYS\n';
@@ -57,4 +57,28 @@ test('property: deterministic, and a manual marker never appears without a refer
     if (!references(prompt).some((n) => manual.includes(n))) assert.ok(!a.text.includes('CRYPT-MANUAL'), prompt);
     assert.ok(!a.text.includes('CRYPT-OTHER'), 'modes that are not simulated never add markers');
   });
+});
+test('rules can carry an edit, a command run or a draft; a missing file turns an edit into plain text', () => {
+  const spec = { fallback: 'f', rules: [
+    { match: 'create', say: 'ok', edit: { path: 'hello.txt', content: 'ghost\n' } },
+    { match: 'change', say: 'done', edit: { path: 'hello.txt', content: 'spirit\n', needsExisting: true, missing: 'No hello.txt yet.' } },
+    { match: 'run', say: 'asking', run: { command: 'node -v', output: 'v22' } },
+    { match: 'spec', say: 'draft', draft: { label: 'Make files', files: { 'a.md': 'x' } } }] };
+  const v = new Vfs({});
+  assert.deepEqual(reply(v, 'create it', spec).edit, { path: 'hello.txt', content: 'ghost\n' });
+  assert.equal(reply(v, 'change it', spec).edit, null);
+  assert.match(reply(v, 'change it', spec).text, /No hello\.txt yet/);
+  v.write('hello.txt', 'ghost\n');
+  assert.equal(reply(v, 'change it', spec).edit.content, 'spirit\n');
+  assert.deepEqual(reply(v, 'run it', spec).run, { command: 'node -v', output: 'v22' });
+  assert.equal(reply(v, 'a spec', spec).draft.label, 'Make files');
+  assert.deepEqual(reply(v, 'hello', spec).notes, []);
+});
+test('commandEffect appends the prepared text for one exact command and nothing else', () => {
+  const spec = { commandEffects: { 'echo x': { append: { path: 'log.txt', text: 'saved: {{file}}\n' } } } };
+  const v = new Vfs({});
+  assert.equal(commandEffect(v, spec, 'rm -rf /', 'f'), null);
+  assert.equal(commandEffect(v, spec, 'echo x', 'a.md'), 'log.txt');
+  commandEffect(v, spec, 'echo x', 'b.md');
+  assert.equal(v.read('log.txt'), 'saved: a.md\nsaved: b.md\n');
 });

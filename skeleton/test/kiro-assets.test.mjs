@@ -75,5 +75,18 @@ test('the Your turn section of every built unit says how to open the formatted v
       seen++;
     }
   }
-  assert.ok(seen >= 9);
+  assert.ok(seen >= 1);
+  let webSeen = 0;
+  for (const dir of packs) {
+    const pack = readJson(path.join(dir, 'pack.json'));
+    for (const u of pack.units.filter((x) => x.status === 'built')) {
+      const unitDir = path.join(dir, pack.unitsDir || 'lessons', u.id);
+      if (!fs.existsSync(path.join(unitDir, 'sim.json'))) continue;
+      const md = fs.readFileSync(path.join(unitDir, 'lesson.md'), 'utf8');
+      assert.match(md, /\{\{practice\}\}/, dir + ' ' + u.id + ' must place the practice window');
+      assert.match(md, /\{\{checks\}\}/, dir + ' ' + u.id + ' must place the checklist');
+      webSeen++;
+    }
+  }
+  assert.equal(webSeen, 9);
 });

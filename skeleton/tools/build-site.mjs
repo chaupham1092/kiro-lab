@@ -154,7 +154,11 @@ ${interactive ? `<script type="module" src="${up}sim/ui/lesson-page.mjs"></scrip
 function unitHtml(u, meta, mount) {
   const web = u.sim ? { web: true, checks: u.sim.checks } : {};
   let html = mdToHtml(renderLesson(u.md, u.lesson, web));
-  if (u.sim) html = html.replace('<p>{{practice}}</p>', mount);
+  if (u.sim) {
+    const before = html;
+    html = html.replace('<p>{{practice}}</p>', mount).replace('{{practice}}', mount);
+    if (html === before) throw new Error(`${u.id}: the practice window did not mount`);
+  }
   const banner = /^<blockquote>[\s\S]*?<\/blockquote>\n?/.exec(html);
   if (banner) html = html.slice(banner[0].length);
   return html.replace(/(<h1[^>]*>.*?<\/h1>)/, (h1) => `${h1}\n${meta}\n${banner ? banner[0] : ''}`);

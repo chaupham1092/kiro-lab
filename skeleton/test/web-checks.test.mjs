@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { Vfs, HOME_ROOT } from '../web/vfs.mjs';
 import { runCheck, runChecks, CHECK_TYPES } from '../web/checks.mjs';
 import { TRIGGERS } from '../src/checks.mjs';
-import { TRIGGERS as WEB_TRIGGERS } from '../web/validators.mjs';
+import { TRIGGERS as WEB_TRIGGERS, countTasks } from '../web/validators.mjs';
 import { seeded } from './helpers.mjs';
 
 const v = (files, home) => new Vfs({ files, home });
@@ -72,4 +72,9 @@ test('property: runChecks is pure and deterministic over random files', () => {
     assert.deepEqual(runChecks(f, checks), runChecks(f, checks));
     assert.equal(JSON.stringify(f.toJSON()), before, 'checks never write');
   });
+});
+test('countTasks counts top-level and optional checkbox tasks outside fences and the graph', () => {
+  const t = '# Plan\n## Tasks\n- [ ] 1. A\n  - [ ] 1.1 B\n  - [ ]* 1.2 C\n- [x] 2. D\n```\n- [ ] 9. not real\n```\n## Task Dependency Graph\n```json\n{"waves":[{"id":0,"tasks":["1"]}]}\n```\n';
+  assert.deepEqual(countTasks(t), { top: 2, optional: 1, total: 4 });
+  assert.deepEqual(countTasks('## Task 1\nnothing'), { top: 0, optional: 0, total: 0 });
 });

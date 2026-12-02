@@ -54,3 +54,17 @@ test('markdown subset: escaping, code, tables, nested lists, task items', () => 
   assert.match(mdToHtml('- a\n  - b\n- [ ] c'), /<ul><li>a<ul><li>b<\/li><\/ul><\/li><li class="task">/);
   assert.match(mdToHtml('```text\n<x>\n```'), /&lt;x&gt;/);
 });
+
+test('every built unit with a sim.json has a page with exactly one practice mount and no leftover markers', () => {
+  for (const app of ['academy', 'casebook']) {
+    const dir = app === 'academy' ? 'lessons' : 'cases';
+    for (const unit of fs.readdirSync(path.join(REPO, 'apps', app, dir))) {
+      const sim = path.join(REPO, 'apps', app, dir, unit, 'sim.json');
+      if (!fs.existsSync(sim)) continue;
+      const html = fs.readFileSync(path.join(out, app, `${unit}.html`), 'utf8');
+      assert.equal((html.match(/data-sim=/g) || []).length, 1, `${app}/${unit} practice mount count`);
+      assert.doesNotMatch(html, /\{\{(practice|checks)\}\}/, `${app}/${unit} leftover marker`);
+      assert.ok(fs.existsSync(path.join(out, app, `${unit}.sim.json`)), `${app}/${unit} sim json must be copied`);
+    }
+  }
+});

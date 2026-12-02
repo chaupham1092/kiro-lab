@@ -30,7 +30,7 @@ async function mount(root) {
   const voice = sim.voice || {};
 
   let vfs, homeBase, state, win;
-  const fresh = () => { vfs = new Vfs({ files: sim.files, home: sim.home }); homeBase = vfs.snapshot(); state = { open: [...sim.open], active: sim.open[0] || null, chat: [], view: 'explorer', done: false }; };
+  const fresh = () => { vfs = new Vfs({ files: sim.files, home: sim.home, homeWritable: sim.homeWritable === true }); homeBase = vfs.snapshot(); state = { open: [...sim.open], active: sim.open[0] || null, chat: [], view: 'explorer', mode: '', session: {}, snap: null, done: false }; };
   const saved = progress.load(appName, unit);
   fresh();
   if (saved && saved.vfs) {
@@ -54,9 +54,9 @@ async function mount(root) {
     doneBadge.hidden = !state.done;
     return ok;
   }
-  const persist = () => progress.save(appName, unit, { vfs: vfs.toJSON(), state: { open: state.open, active: state.active, chat: state.chat, view: state.view }, done: state.done });
+  const persist = () => progress.save(appName, unit, { vfs: vfs.toJSON(), state: { open: state.open, active: state.active, chat: state.chat, view: state.view, mode: state.mode, session: state.session, snap: state.snap }, done: state.done });
   const appApi = {
-    get sim() { return sim; }, get vfs() { return vfs; }, get state() { return state; },
+    get sim() { return sim; }, get vfs() { return vfs; }, get state() { return state; }, get homeBase() { return homeBase; },
     changed() { evaluate(); persist(); },
     reset() { progress.reset(appName, unit); fresh(); build(); },
   };
