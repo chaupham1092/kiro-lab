@@ -41,9 +41,10 @@ Next, rename the example unit, edit `pack.json` (title, voice lines, section tit
 ## Add a unit
 
 1. Add `{ "id": "02-name", "status": "planned" }` to `units` in `pack.json`. Planned units need no folder and cannot be started.
-2. Copy `lessons/01-hello-pack` to `lessons/02-name` and edit the four parts.
+2. Copy `lessons/01-hello-pack` to `lessons/02-name` and edit the parts: `lesson.json` (the checks), `lesson.md` (the teaching text with `{{practice}}` and `{{checks}}` placeholders), and `sim.json` (the browser practice window, see `WEB-FORMATS.md`). A unit without `sim.json` is a read-only page.
 3. Set `"status": "built"`.
 4. Run `lab lint` and `lab test-pack`. Lint checks the section order, scope tags, the ledger, knowledge-base references and the `{{checks}}` placeholder. `test-pack` starts the unit, requires the starter to fail, applies `solution/`, requires a pass, cleans, and confirms a fake Kiro home did not change.
+5. Run `npm test` and `npm run build-site`. The site test checks that every unit with a `sim.json` gets one practice window and no leftover placeholders.
 
 A minimal check in `lesson.json`:
 

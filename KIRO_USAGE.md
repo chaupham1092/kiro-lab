@@ -48,7 +48,7 @@ No power is installed as a project dependency and none is shipped to learners. T
 ## 8. Property-based testing
 Files: `skeleton/test/*.test.mjs`. There is no fast-check; properties are seeded loops (`seeded` and `rnd` in `skeleton/test/helpers.mjs`).
 - Properties covered (named in tests): 1 path containment, 2 clean removes only the workspace and is idempotent, 3 front matter round trip, 4 diff and restore on a fake Kiro home, 5 check purity and determinism, 6 section order validator, 7 Kiro home acceptance rule, 8 provenance lint, 9 read-only commands leave Kiro home unchanged, 10 undo is complete for every unit. A scaffolded-pack property (8 seeded names) was added for `new-pack`.
-- Result: 77 tests, 76 pass in a parallel full run on a loaded machine, and 11 of 11 in `hooks.test.mjs` run alone. The failing test is a wall-clock assertion (script under 2 s), not a property.
+- Result: the suite grew from 77 to 156 tests. The full run passes 156/156 on this machine. Earlier the timing assertion in `hooks.test.mjs` (a script must finish in under 2 s) failed only when the whole suite ran in parallel on a loaded machine; the file passes 11 of 11 when run alone.
 - Did PBT catch a bug unit tests missed? **No counter-example story is recorded in the build log, so none is claimed.**
 
 ## 9. Saved prompts
