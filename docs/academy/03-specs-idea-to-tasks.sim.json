@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "panels": [
+    "explorer",
+    "specs"
+  ],
+  "files": {
+    "evidence/spec-reading.md": "# Reading my spec\n\nWrite your answer in place of each placeholder word.\n\nTop-level tasks: TODO\nOptional tasks (the ones with an asterisk after the box): TODO\nTasks in the first wave of the dependency graph: TODO\nMy first requirement uses the pattern (ubiquitous, event-driven, state-driven, unwanted event, optional feature or complex): TODO\nThe Specs list in the Kiro panel showed my spec (yes or no): TODO\nAfter I ticked a box by hand, the task list in Kiro changed (yes, no or not sure): TODO\n",
+    "idea.md": "# The idea\n\nA Node script `greet.mjs` for visitors to the crypt.\n\n- Run it as: `node greet.mjs <name>`\n- It prints: `Welcome to the crypt, <name>`\n- If no name is given, it prints a usage line and exits with code 1.\n\nThis is only an idea. In the lesson you ask Kiro to turn it into a spec. You do not build the script.\n"
+  },
+  "home": {},
+  "open": [
+    "idea.md"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Open idea.md and read it. It is the idea you will turn into a spec."
+    },
+    {
+      "id": "t2",
+      "text": "In the chat send: Create a Quick Spec named guestbook-greeter for the idea in idea.md. Do not implement any task. Kiro asks Feature or Bug first. Answer Feature, then Quick Spec."
+    },
+    {
+      "id": "t3",
+      "text": "Press the button under the reply to create the draft files. Open the Specs view and look for guestbook-greeter."
+    },
+    {
+      "id": "t4",
+      "text": "Open requirements.md. Find the first requirement and decide which of the six EARS shapes it uses."
+    },
+    {
+      "id": "t5",
+      "text": "Open tasks.md. Count the top-level tasks, count the optional ones (the box followed by an asterisk), and read the dependency graph to see how many tasks sit in the first wave."
+    },
+    {
+      "id": "t6",
+      "text": "Open evidence/spec-reading.md and replace every TODO. For the last line, answer for real Kiro if you tried it there, otherwise write not sure."
+    },
+    {
+      "id": "t7",
+      "text": "In tasks.md tick the first task by hand: change - [ ] 1. to - [x] 1. with a lowercase x. Do not tick the others."
+    }
+  ],
+  "checks": [
+    {
+      "id": "s1",
+      "type": "file-exists",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/requirements.md",
+      "say": "The spec has a requirements.md in .kiro/specs/guestbook-greeter",
+      "hint": "Send the Quick Spec prompt, answer Feature and Quick Spec, then press the button that creates the draft files."
+    },
+    {
+      "id": "s2",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/requirements.md",
+      "pattern": "\\bSHALL\\b",
+      "say": "requirements.md contains at least one SHALL sentence (the EARS style)",
+      "hint": "Write the acceptance criteria as EARS sentences that use SHALL."
+    },
+    {
+      "id": "s3",
+      "type": "file-exists",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/design.md",
+      "say": "The spec has a design.md",
+      "hint": "A Quick Spec writes all three files. Press the draft button, or create design.md in the same folder."
+    },
+    {
+      "id": "s4",
+      "type": "file-exists",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/tasks.md",
+      "say": "The spec has a tasks.md",
+      "hint": "A Quick Spec writes all three files. Press the draft button, or create tasks.md in the same folder."
+    },
+    {
+      "id": "s5",
+      "type": "tasks-format",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/tasks.md",
+      "say": "tasks.md uses checkbox tasks and has a Task Dependency Graph with waves",
+      "hint": "Read the Specs view: it says what was not recognised. Tasks are checkbox lines, and the graph sits under ## Task Dependency Graph."
+    },
+    {
+      "id": "s6",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/tasks.md",
+      "pattern": "^\\s*- \\[x\\] ",
+      "flags": "m",
+      "say": "One task box in tasks.md is ticked with a lowercase x (you did this by hand)",
+      "hint": "Change the first task from - [ ] to - [x] with a lowercase x."
+    },
+    {
+      "id": "s7",
+      "type": "file-matches",
+      "required": false,
+      "path": ".kiro/specs/guestbook-greeter/tasks.md",
+      "pattern": "^\\s*- \\[ \\]",
+      "flags": "m",
+      "say": "At least one task is still unticked (you did not run the whole list)",
+      "hint": "This one is advice only. The lesson asks you not to run tasks, so some boxes should stay open."
+    },
+    {
+      "id": "a1",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/spec-reading.md",
+      "pattern": "^Top-level tasks: *\\d+[\\s\\S]*^Optional tasks[^:\\n]*: *\\d+[\\s\\S]*^Tasks in the first wave[^:\\n]*: *\\d+",
+      "flags": "m",
+      "say": "evidence/spec-reading.md gives the number of top-level tasks, optional tasks and tasks in the first wave",
+      "hint": "Open tasks.md, count, and write a number after each of those three colons."
+    },
+    {
+      "id": "a2",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/spec-reading.md",
+      "pattern": "^My first requirement uses the pattern[^:\\n]*: *(ubiquitous|event-driven|state-driven|unwanted event|optional feature|complex)\\b",
+      "flags": "im",
+      "say": "evidence/spec-reading.md names the EARS shape of your first requirement",
+      "hint": "Write one of: ubiquitous, event-driven, state-driven, unwanted event, optional feature, complex."
+    },
+    {
+      "id": "a3",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/spec-reading.md",
+      "pattern": "^The Specs list in the Kiro panel showed my spec[^:\\n]*: *(yes|no)\\b[\\s\\S]*^After I ticked a box by hand[^:\\n]*: *(yes|no|not sure)\\b",
+      "flags": "im",
+      "say": "evidence/spec-reading.md records what the Specs list showed and what happened after ticking a box",
+      "hint": "Write yes or no for the Specs list, and yes, no or not sure for the ticked box. Not sure is a fine answer."
+    },
+    {
+      "id": "a4",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/spec-reading.md",
+      "pattern": "TODO",
+      "negate": true,
+      "say": "evidence/spec-reading.md has no TODO left",
+      "hint": "Every line still showing TODO needs your answer."
+    }
+  ],
+  "chat": {
+    "fallback": "This practice chat knows one request for this lesson: Create a Quick Spec named guestbook-greeter for the idea in idea.md. Do not implement any task.",
+    "rules": [
+      {
+        "match": "^\\W*quick( spec)?\\W*$",
+        "say": "Quick Spec it is. I have written all three documents. Read them before you trust them. In real Kiro a Quick Spec may first ask a few short questions, and the files differ from run to run.",
+        "draft": {
+          "label": "Create the draft spec files",
+          "files": {
+            ".kiro/specs/guestbook-greeter/requirements.md": "# Requirements Document\n\n## Introduction\n\nA small command-line greeter for visitors to the crypt. It takes a name and prints a welcome line. It reports a usage line when the name is missing.\n\n## Glossary\n\n- **Greeter**: The Node script `greet.mjs`.\n- **Visitor**: The person who runs the Greeter.\n\n## Requirements\n\n### Requirement 1: Greet a visitor\n\n**User Story:** As a visitor, I want to be welcomed by name, so that the crypt feels friendly.\n\n#### Acceptance Criteria\n\n1. THE Greeter SHALL be a single script named greet.mjs.\n2. WHEN the Visitor gives a name, THE Greeter SHALL print \"Welcome to the crypt, <name>\".\n3. IF the Visitor gives no name, THEN THE Greeter SHALL print a usage line and exit with code 1.\n",
+            ".kiro/specs/guestbook-greeter/design.md": "# Design Document\n\n## Overview\n\nOne Node script, `greet.mjs`, reads the first command-line argument and prints one line.\n\n## Architecture\n\nThe script runs from the command line. It has no files to read and no network calls.\n\n## Components and Interfaces\n\n- `greet.mjs`: reads `process.argv[2]`. With a name it prints `Welcome to the crypt, <name>` and exits with code 0. Without a name it prints `Usage: node greet.mjs <name>` and exits with code 1.\n\n## Data Models\n\nThe only input is one text argument. There is no stored data.\n\n## Error Handling\n\nA missing name is the only error case. It prints the usage line and sets exit code 1.\n\n## Testing Strategy\n\nA test starts the script with and without a name and checks the output line and the exit code.\n",
+            ".kiro/specs/guestbook-greeter/tasks.md": "# Implementation Plan: guestbook-greeter\n\n## Overview\n\nA single script that greets a visitor by name.\n\n## Tasks\n\n- [ ] 1. Create the greeter script\n  - Create greet.mjs that reads the first argument\n  - _Requirements: 1.1, 1.2_\n\n- [ ] 2. Handle a missing name\n  - [ ] 2.1 Print a usage line and exit with code 1\n    - _Requirements: 1.3_\n  - [ ]* 2.2 Write a test for the missing-name case\n    - _Requirements: 1.3_\n\n- [ ] 3. Checkpoint - Ensure all tests pass\n  - Ensure all tests pass, ask the user if questions arise.\n\n## Notes\n\n- Tasks marked with `*` are optional and can be skipped for faster MVP\n\n## Task Dependency Graph\n\n```json\n{\n  \"waves\": [\n    { \"id\": 0, \"tasks\": [\"1\"] },\n    { \"id\": 1, \"tasks\": [\"2.1\", \"2.2\"] },\n    { \"id\": 2, \"tasks\": [\"3\"] }\n  ]\n}\n```\n"
+          }
+        }
+      },
+      {
+        "match": "^\\W*(a )?feature\\W*$",
+        "say": "Feature. Which workflow do you want: Requirements-First, Design-First or Quick Spec? Type the one you want. This lesson uses Quick Spec."
+      },
+      {
+        "match": "^\\W*(a )?bug\\W*$",
+        "say": "A bug would start a bugfix spec, with a bugfix document instead of requirements. The idea in idea.md is new behaviour, so answer Feature."
+      },
+      {
+        "match": "spec|greeter|idea\\.md",
+        "say": "Before I create any files: is this a Feature or a Bug? Kiro asks this first when you start a spec from plain chat. Type Feature or Bug."
+      }
+    ]
+  },
+  "voice": {
+    "start": "Pip: Welcome to the crypt! Your lab workspace is ready. Nothing in here is permanent, so go ahead and poke things.",
+    "pass": "Pip: Every required check passed. Boo-tiful work!",
+    "fail": "Pip: Not yet, but no screaming. Read the hints above, fix one thing, and run lab check again.",
+    "clean": "Pip: Workspace removed. The crypt is empty and I swept up after you."
+  }
+}

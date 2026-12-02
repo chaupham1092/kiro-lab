@@ -1,0 +1,134 @@
+{
+  "format": 1,
+  "panels": [
+    "explorer",
+    "footprint"
+  ],
+  "homeWritable": true,
+  "files": {
+    "evidence/what-i-saw.md": "# What I saw\n\nWrite your answer in place of each placeholder word.\n\nIn the dry run, crypt-setting.txt was marked (blocked or would delete): TODO\nOne thing the Lab cannot remove for me (name one): TODO\n"
+  },
+  "home": {
+    "settings/crypt-setting.txt": "keep"
+  },
+  "open": [
+    "evidence/what-i-saw.md"
+  ],
+  "footprint": {
+    "saveTo": [
+      "evidence/diff-before.txt",
+      "evidence/diff-after.txt"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Open the Footprint view. It shows the practice copy of your Kiro home and a diff. Press Take snapshot."
+    },
+    {
+      "id": "t2",
+      "text": "In the Files view, type the path ~/.kiro/steering/crypt-decoy.md in New file and press New file. Type CRYPT-DECOY house rule in it. Then open ~/.kiro/settings/crypt-setting.txt in the home tree and change keep to changed."
+    },
+    {
+      "id": "t3",
+      "text": "Back in the Footprint view the diff shows one added and one changed path. Press Save this diff to evidence/diff-before.txt."
+    },
+    {
+      "id": "t4",
+      "text": "Read the restore dry run: one path would be deleted, one is blocked. Press the Delete button for the added path. Then rewrite crypt-setting.txt so it holds exactly keep again, with nothing else in it."
+    },
+    {
+      "id": "t5",
+      "text": "Save the diff again to evidence/diff-after.txt. All three counts must be 0."
+    },
+    {
+      "id": "t6",
+      "text": "Open evidence/what-i-saw.md and replace every TODO."
+    },
+    {
+      "id": "t7",
+      "text": "Optional, in the chat: send Run node --version and show me the output. Press Allow, then send it again: it asks again. Now choose Always allow, then \"this session\", and send it a third time: no prompt. Then send Run node -p 1+1, choose Always allow and \"this workspace\", and look at the Footprint view. Delete the rule file it left, so the home ends unchanged."
+    }
+  ],
+  "checks": [
+    {
+      "id": "a2",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/diff-before.txt",
+      "pattern": "^added: 1\\s+steering/crypt-decoy\\.md",
+      "flags": "m",
+      "say": "evidence/diff-before.txt shows the diff listing steering/crypt-decoy.md as added",
+      "hint": "Do the tasks in order: snapshot first, then create the decoy file, then save the diff."
+    },
+    {
+      "id": "a3",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/diff-before.txt",
+      "pattern": "^changed: 1\\s+settings/crypt-setting\\.txt",
+      "flags": "m",
+      "say": "evidence/diff-before.txt shows the diff listing settings/crypt-setting.txt as changed",
+      "hint": "Change crypt-setting.txt after you take the snapshot, then save the diff."
+    },
+    {
+      "id": "a4",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/diff-after.txt",
+      "pattern": "^added: 0\\s+changed: 0\\s+removed: 0",
+      "flags": "m",
+      "say": "evidence/diff-after.txt shows a diff with nothing added, changed or removed",
+      "hint": "Delete the added file with the button in the Footprint view, rewrite crypt-setting.txt as exactly keep, then save the diff again."
+    },
+    {
+      "id": "a5",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/what-i-saw.md",
+      "pattern": "^In the dry run, crypt-setting\\.txt was marked[^:\\n]*: *(blocked|would delete)\\b[\\s\\S]*^One thing the Lab cannot remove[^:\\n]*: *\\S{3,}",
+      "flags": "im",
+      "say": "evidence/what-i-saw.md says how the dry run marked the changed file and names one thing the Lab cannot remove",
+      "hint": "Read the dry run in the Footprint view for crypt-setting.txt. For the second line, see the idea section on what only you or Kiro can remove."
+    },
+    {
+      "id": "a6",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/what-i-saw.md",
+      "pattern": "TODO",
+      "negate": true,
+      "say": "evidence/what-i-saw.md has no TODO left",
+      "hint": "Every line still showing TODO needs your answer."
+    },
+    {
+      "id": "g1",
+      "type": "home-unchanged",
+      "required": true,
+      "say": "The practice Kiro home is back to how it started (the added file is gone and the changed file is undone)",
+      "hint": "Open the Footprint view. Delete any added path with its button and rewrite any changed file by hand. Press Reset to start over."
+    }
+  ],
+  "chat": {
+    "modes": true,
+    "fallback": "This practice chat knows two requests: Run node --version and show me the output. | Run node -p 1+1 and show me the output.",
+    "rules": [
+      {
+        "match": "node (--version|-v)",
+        "say": "I need to run a command to answer that.",
+        "run": {
+          "command": "node --version",
+          "output": "v22.11.0 (your version will differ)"
+        }
+      },
+      {
+        "match": "node -p 1\\+1",
+        "say": "I need to run a command to answer that.",
+        "run": {
+          "command": "node -p 1+1",
+          "output": "2"
+        }
+      }
+    ]
+  }
+}

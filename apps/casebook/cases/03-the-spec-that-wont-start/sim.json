@@ -1,0 +1,118 @@
+{
+  "format": 1,
+  "panels": [
+    "explorer",
+    "specs"
+  ],
+  "files": {
+    ".kiro/specs/crypt-door/design.md": "# Design Document\n\n## Overview\n\nOne function, `greet(name)`, returns a greeting. Greetings are kept in a plain text list.\n\n## Architecture\n\nA single module with no outside dependencies.\n\n## Components and Interfaces\n\n- `greet(name: string): string` returns \"Hello, <name>\" or \"Hello, stranger\" when the name is empty.\n\n## Data Models\n\n- A greeting is one line of text.\n",
+    ".kiro/specs/crypt-door/requirements.md": "# Requirements Document\n\n## Introduction\n\nThe Crypt Door greets each visitor of the crypt by name.\n\n## Glossary\n\n- **Door**: the small program that chooses a greeting\n- **Visitor**: the person whose name is given to the Door\n\n## Requirements\n\n### Requirement 1: Greet a visitor\n\n**User Story:** As a visitor, I want to be greeted by name, so that I feel welcome.\n\n#### Acceptance Criteria\n\n1. WHEN a visitor gives a name, THE Door SHALL return a greeting that contains that name.\n2. IF the name is empty, THEN THE Door SHALL return \"Hello, stranger\".\n",
+    ".kiro/specs/crypt-door/tasks.md": "# Implementation Plan: Crypt Door\n\n## Overview\n\nA small door that greets each visitor of the crypt by name. The plan below has three steps.\n\n## Task 1: Write the greeting list\n\n- Create a file greetings.md with one greeting per line\n- _Requirements: 1.1_\n\n## Task 2: Build the door lookup\n\n### Task 2.1 Add the lookup function\n\n- Return the greeting for a visitor name\n- Fall back to \"Hello, stranger\" for an empty name\n- _Requirements: 1.1, 1.2_\n\n### Task 2.2 Add tests for the lookup\n\n- Cover a known name, an unknown name and an empty name\n- _Requirements: 1.2_\n\n## Task 3: Checkpoint\n\n- Make sure every test passes, and ask questions if anything is unclear\n\n## Notes\n\n- Tasks marked with an asterisk are optional.\n",
+    "evidence/README.txt": "Evidence folder for case 03.\n\nCreate diagnosis.txt here and write one or two sentences: what was wrong with tasks.md, and what you changed.\nOptional: create observation.txt and write what you saw when you looked at the spec in Kiro.\n"
+  },
+  "home": {},
+  "open": [
+    ".kiro/specs/crypt-door/tasks.md"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Open .kiro/specs/crypt-door/tasks.md. Compare it with the healthy example in the Field notes and write down every difference."
+    },
+    {
+      "id": "t2",
+      "text": "Open the Specs view. It says no task list is recognised, and names the first problem. That is the owner's symptom."
+    },
+    {
+      "id": "t3",
+      "text": "Turn each ## Task and ### Task heading into a checkbox line: - [ ] 1. Write the greeting list, and indented sub-tasks like - [ ] 2.1 Add the lookup function. Keep the same three tasks and two sub-tasks."
+    },
+    {
+      "id": "t4",
+      "text": "Add a ## Tasks heading above the first task. At the very end add a ## Task Dependency Graph section with a json block: 1 in the first wave, 2.1 and 2.2 in the second, 3 in the third."
+    },
+    {
+      "id": "t5",
+      "text": "Watch the Specs view change as you fix things. Then create evidence/diagnosis.txt and write what was wrong with tasks.md and what you changed."
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "type": "file-exists",
+      "required": true,
+      "path": ".kiro/specs/crypt-door/tasks.md",
+      "say": "The task list .kiro/specs/crypt-door/tasks.md is still in place",
+      "hint": "Repair the file in place. Do not rename or move it, because Kiro finds a spec by its path."
+    },
+    {
+      "id": "c2",
+      "type": "tasks-format",
+      "required": true,
+      "path": ".kiro/specs/crypt-door/tasks.md",
+      "say": "tasks.md passes the task-list format check (checkbox tasks and a dependency graph)",
+      "hint": "Read the Specs view. Each problem names one thing to fix: a heading that should be a checkbox, no checkbox tasks at all, or a missing graph."
+    },
+    {
+      "id": "c3",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/specs/crypt-door/tasks.md",
+      "pattern": "^- \\[ \\] 1\\. ",
+      "flags": "m",
+      "say": "Task 1 is a top-level checkbox line: - [ ] 1. Title",
+      "hint": "A top-level task looks like: - [ ] 1. Write the greeting list (a dash, a box, the number with a dot, then the title)."
+    },
+    {
+      "id": "c4",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/specs/crypt-door/tasks.md",
+      "pattern": "^\\s*- \\[ \\] 2\\.1 ",
+      "flags": "m",
+      "say": "Sub-task 2.1 is an indented checkbox line under task 2",
+      "hint": "A sub-task is indented under its parent and numbered like 2.1, with no dot after the 1: - [ ] 2.1 Title."
+    },
+    {
+      "id": "c5",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/specs/crypt-door/tasks.md",
+      "pattern": "^- \\[ \\] 3\\. ",
+      "flags": "m",
+      "say": "Task 3 (the checkpoint) is a top-level checkbox line",
+      "hint": "Keep all three top-level tasks. Do not delete the checkpoint to make the check pass."
+    },
+    {
+      "id": "c6",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/specs/crypt-door/tasks.md",
+      "pattern": "\"waves\"[\\s\\S]*\"1\"[\\s\\S]*\"2\\.1\"[\\s\\S]*\"3\"",
+      "say": "The dependency graph lists tasks 1, 2.1 and 3 inside its waves",
+      "hint": "Each wave lists task numbers as text, for example { \"id\": 1, \"tasks\": [\"2.1\", \"2.2\"] }. Use the same numbers as the task lines."
+    },
+    {
+      "id": "c7",
+      "type": "file-exists",
+      "required": true,
+      "path": ".kiro/specs/crypt-door/requirements.md",
+      "say": "requirements.md is still next to tasks.md",
+      "hint": "The other two spec files were fine. Leave them where they are."
+    },
+    {
+      "id": "c8",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/diagnosis.txt",
+      "pattern": "checkbox|graph|waves|heading",
+      "flags": "i",
+      "say": "evidence/diagnosis.txt holds your diagnosis and names the format problem",
+      "hint": "Create evidence/diagnosis.txt and write one or two sentences: what was wrong with tasks.md and what you changed."
+    }
+  ],
+  "chat": {
+    "fallback": "This case has no chat exercise. Fix tasks.md and watch the Specs view.",
+    "rules": []
+  }
+}

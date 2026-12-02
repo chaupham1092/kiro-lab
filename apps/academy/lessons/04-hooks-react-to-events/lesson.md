@@ -1,6 +1,5 @@
 # Make Kiro react to events (hooks)
-
-About 30 minutes. You need Kiro IDE installed and signed in, and Node.js 18 or newer for the `lab` commands and for the hook in this lesson. In this text, `lab <command>` means `npm run lab -- <command>`, run from the folder that holds `pack.json`. In Windows PowerShell 5.1, npm drops flags such as `--clean` unless the double dash is quoted: write `npm run lab '--' check --clean`.
+About 30 minutes. You do the exercise in this page, in a practice window that looks like Kiro. You need nothing installed. An optional last step repeats it in real Kiro.
 
 ## Why this matters
 
@@ -51,7 +50,7 @@ The IDE's code names sixteen triggers; `SessionEnd`, `SubagentStop` and `Manual`
 | 2 | Block. For `PreToolUse`, the tool does not run and the error text goes back to Kiro |
 | anything else | A warning appears and Kiro carries on |
 
-Exit code 1 does not block. Only 2 does. Whether exit code 2 stops a prompt on `UserPromptSubmit` in the IDE is not settled, so this lesson uses it only on `PreToolUse`, where the lab folder already ships a real example.
+Exit code 1 does not block. Only 2 does. Whether exit code 2 stops a prompt on `UserPromptSubmit` in the IDE is not settled, so this lesson uses it only on `PreToolUse`, where the practice window already ships a real example.
 
 **What a file hook ignores.** The three file triggers fire only for changes **Kiro** makes. If you save a file yourself in the editor, they do not run. Hooks on Kiro Web and Kiro Mobile are not settled, so this lesson uses the IDE only.
 
@@ -115,55 +114,18 @@ saved: C:\labs\crypt\ghost-note.md at 2026-12-01T10:15:02.331Z
 ```
 
 ## Your turn
+The window below is a practice simulator, not Kiro. It never runs a command. Its Hooks view lists the hook files in `.kiro/hooks` with an On/Off button and flags a trigger that is not one of the 16 names. When Kiro creates a file in the chat, the practice shows which hooks would run, and for the one command `node .kiro/hooks/save-log.mjs` it adds the line that script would write. It fires file hooks for files Kiro creates and not for your own edits, as the documentation says. For an edit Kiro makes to an existing file it fires nothing, because that case has not been watched in a running window. The practice reads your hook files at every message; in real Kiro you start a new chat after you add or change one. Work through the tasks in order. The checklist under the window updates as you type. If something is not right, Pip tells you what to fix. Your work stays in this browser's storage and Reset clears it.
 
-You will do this in a real Kiro window. Take your time; each step is small.
-
-**Step 0 (optional, recommended).** In a terminal, run `lab snap`. At the end, `lab diff` shows what this lesson changed in your Kiro home folder.
-
-**Step 1.** Run `lab start 04-hooks-react-to-events`. The Lab builds a throwaway workspace folder and prints its location.
-
-**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9). It is a throwaway folder.
-
-**Step 3.** Open `LESSON.md` in that folder. It may already open formatted, as a Markdown Preview tab. If you see plain text, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
-
-**Step 4.** Open `.kiro/hooks/lab-guard.json`. Every lab folder ships with it. Find its trigger and note what its `matcher` is for. Open `.kiro/hooks/save-log.mjs` and read it. Then open `evidence/what-i-saw.md` and fill in the first two lines.
-
-**Step 5.** Create `.kiro/hooks/save-log.json` with the content from the worked example. Choose one way:
-- Create the file in the editor yourself and paste the JSON.
-- Or ask Kiro: `Create .kiro/hooks/save-log.json with exactly the JSON I give you.` and paste it. Review and accept the change. If Kiro offers more than a one-time "Allow", choose the one-time "Allow".
-
-**Step 6.** Break it on purpose. Change `PostFileSave` to `FileSave`, save, and run `lab check`. The check named `h2` fails and names the trigger it does not accept. Change it back to `PostFileSave`, save, and run `lab check` again to see `h2` pass.
-
-**Step 7.** Start a new chat so that Kiro loads the hook. In the Kiro panel (the ghost icon in the side bar), open Agent Hooks and look for `save-log`. Write down whether it is listed.
-
-**Step 8.** Ask Kiro: `Create a file ghost-note.md in the root of this folder that contains: A ghost was here.` Accept it. Wait about ten seconds, then open `evidence/hook-log.txt`. Did a new line appear?
-
-**Step 9.** Ask Kiro: `Add a second line to ghost-note.md: It left a note.` Accept it, wait, and look at the log again. Write down whether a new line appeared. If you are not sure, write that.
-
-**Step 10.** Open `ghost-note.md` in the editor yourself, add a line of your own, and save it with `Ctrl+S`. Wait ten seconds and look at the log.
-
-**Step 11.** Ask Kiro: `Create a file other.md that contains: not a ghost note.` Wait and look at the log.
-
-**Step 12.** Fill in the rest of `evidence/what-i-saw.md`. If `evidence/hook-log.txt` never appeared, see the note below.
-
-**Step 13.** Run `lab peek hooks`. It lists file names and counts in your global hooks folder and never prints contents. Any file listed there runs in every project you open. Nothing in this lesson adds to it.
-
-> **Stuck?** In the chat, switch to the `tutor` agent by clicking the agent name in the chat box. It gives hints, not answers. If the log never appears, check these in order: the hook is listed and enabled in Agent Hooks (look for an enable toggle), you started a new chat after saving the hook file, the file name ends in `ghost-note.md`, and running `node --version` in a terminal works. Where Kiro shows hook errors has not been checked, so look for a message in the chat or in the editor's output views.
+{{practice}}
 
 ## Check yourself
-
-Now see how you did. Run `lab check`. Here is what it looks at:
-
+The checklist below is the same one the window shows. Required items must pass; advice items are optional.
 {{checks}}
-
-Checks marked "the Lab can see this" are read straight from your files. Checks marked "evidence you supply" only prove that your files say what the check looks for. The Lab cannot see whether Kiro ran the hook, and it cannot tell a log line the hook wrote from one you typed. If one fails, read the hint, fix one thing, and run it again.
-
 Then think about these three questions. The answers are folded away on purpose.
-
 <details>
 <summary>1. You want a rule that must never be broken, such as "never write to a certain folder". Why is a PreToolUse hook a better fit than a steering file?</summary>
 
-Steering is guidance that Kiro usually follows but can ignore. A `PreToolUse` hook is a program that checks the tool call and can exit with code 2 to stop it. The tool does not run. That is why the lab folder's own guard is a hook.
+Steering is guidance that Kiro usually follows but can ignore. A `PreToolUse` hook is a program that checks the tool call and can exit with code 2 to stop it. The tool does not run. That is why the practice project's own guard is a hook.
 </details>
 
 <details>
@@ -177,34 +139,36 @@ No. File triggers fire for changes Kiro makes, not for your own edits. To react 
 
 Without one, the hook runs for every file Kiro touches. That costs time, fills logs with noise, and with an agent action it costs credits too. A matcher states exactly which files you care about, and it documents your intent.
 </details>
+### Try it in real Kiro (optional)
+Do this only if you have Kiro IDE installed and Node.js available in the shell Kiro uses. It takes about twenty minutes and uses a throwaway folder.
+- [ ] Open an empty folder in Kiro with File, Open Folder. If Kiro asks whether you trust the folder, trust it only because it is a throwaway folder. The prompt's exact wording is not documented (agents-perms-9).
+- [ ] Create `.kiro/hooks/save-log.mjs` with the script from the worked example and `.kiro/hooks/save-log.json` with the hook. Create them in the editor or ask Kiro to write exactly the text you give it, and choose the one-time **Allow** if it asks to run anything.
+- [ ] Start a new chat so Kiro loads the hook. In the Kiro panel open Agent Hooks and look for `save-log`. Write down whether it is listed and enabled.
+- [ ] Ask `Create a file ghost-note.md in the root of this folder that contains: A ghost was here.` Accept it, wait about ten seconds, then open `evidence/hook-log.txt`. Did a line appear?
+- [ ] Ask `Add a second line to ghost-note.md: It left a note.` Accept it, wait, and look at the log. If you are not sure, write that.
+- [ ] Edit `ghost-note.md` yourself in the editor and save it with `Ctrl+S`. Wait ten seconds and look at the log. Then ask Kiro to create `other.md` and look again.
+- [ ] If the log never appears, check in order: the hook is listed and enabled, you started a new chat after saving the hook file, the file name ends in `ghost-note.md`, and `node --version` works in a terminal. Where Kiro shows hook errors has not been checked, so look in the chat and in the editor's output views.
+- [ ] When you are done, delete the folder and remove the conversation from Kiro's chat history.
 
 ## Clean up
-
-1. Run `lab clean`. This deletes the lab workspace folder, including the hook you wrote and the log. Nothing else is deleted. Your progress mark stays.
-2. Run `lab check --clean`. It confirms the workspace is gone and looks for leftovers.
-3. If you took a snapshot in Step 0, run `lab diff`. A new path under `workspace-roots/` is Kiro's record that you trusted the lab folder. A changed or added permissions file would mean you chose an "Always" button. To remove an added path, run `lab restore` (a dry run that only lists), then `lab restore --apply --only <path>` for that one path.
-4. Kiro keeps your chat history in its own storage. The Lab cannot remove it. Delete the conversation from Kiro's chat history yourself if you want it gone.
+1. In this page: nothing to remove. Press Reset in the practice window to clear what the page saved in your browser for this lesson. Closing the tab keeps that saved state until you press Reset or clear your browser's site data.
+2. If you did the real Kiro exercise: delete the folder you made. Kiro may have stored a record that you trusted that folder, in the `workspace-roots` folder of your Kiro home. Deleting that record is optional and is done by hand.
+3. Kiro keeps your chat history in its own storage. Only you can remove it: delete the conversation from Kiro's chat history.
 
 ## Where this touches your Kiro settings
-
-This lesson is scope **P**: it writes only inside the lab folder. The hook you wrote lives in the project's `.kiro/hooks` folder, so it exists only while the lab folder does. The global form of a hook, the `hooks` folder in your Kiro home, would run in every project. You only looked at it with `lab peek`. Two things outside the folder can still change, both caused by Kiro, not by the Lab:
-
+The practice window is scope **P**: it changes nothing on your computer. The optional real Kiro exercise is also project only, with two things outside the folder that Kiro itself can change:
 | What | Where | Undo |
 |---|---|---|
-| A trust record for the lab folder | `workspace-roots/<hash>/` inside your Kiro home folder | `lab diff`, then `lab restore --apply --only <path>` |
+| A trust record for the folder | `workspace-roots/<hash>/` inside your Kiro home folder | Delete that one folder by hand (optional) |
 | Chat history | Kiro's own storage | Delete the conversation yourself |
-
 Your Kiro home folder is the `.kiro` folder inside your user folder, unless you set the environment variable `KIRO_HOME` to another absolute folder.
-
-**Know which clicks are permanent.** These actions write outside any project, and they keep working after you delete the project:
-
-- Choosing **Always allow** in a permission prompt, then "all workspaces": saved in `settings/permissions.yaml` in your Kiro home folder.
-- Choosing **Always allow**, then "this workspace": saved in `workspace-roots/<hash>/permissions.yaml`, outside the project.
-- "This session" is the choice that is not saved.
-- A hook file placed in the global `hooks` folder.
-- Trusting a folder: the record lives in `workspace-roots/`.
-
-The Lab never clicks these for you and this lesson does not need them. Lesson 05 shows how to try them safely in a sandbox.
+Hooks in a project live in `.kiro/hooks/` and vanish with the folder. A global `hooks` folder inside your Kiro home runs in every project; this lesson does not touch it, and anything in it would stay after you delete a project. A hook runs commands with your own rights, so only trust folders whose hooks you have read. **Know which clicks are permanent.** These actions write outside any project, and they keep working after you delete the project:
+- Choosing **Always allow** in a permission prompt, then picking "all workspaces". It is saved in `settings/permissions.yaml` in your Kiro home folder.
+- Choosing **Always allow** and then "this workspace". Despite the name, it is saved in your home area, under `workspace-roots/<hash>/permissions.yaml`, not in the project.
+- Choosing "this session" instead is the choice that is not saved.
+- Putting a steering, hooks or agents file in your Kiro home folder.
+- Trusting a folder: the record lives in `workspace-roots/` as shown above.
+This page never does any of these for you, and this lesson does not need them. Choose the one-time **Allow** in real Kiro.
 
 ## Sources
 
@@ -216,5 +180,3 @@ Knowledge-base files used (each cites the documentation pages listed):
 - [VERIFIED-run] A hook fired about six seconds after Kiro created a file, in one trial on IDE 1.5.49 with a hook that matched a single file name. It does not cover edits of existing files, editor saves or other triggers.
 
 Written against Kiro IDE 1.5.49. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
-
-Not in the knowledge base: the Open Preview button and `Ctrl+Shift+V`. They come from Kiro IDE's VS Code editor base. Confirm them in your own Kiro window.

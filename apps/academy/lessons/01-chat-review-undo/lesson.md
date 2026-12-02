@@ -1,6 +1,5 @@
 # Chat, review and undo
-
-About 25 minutes. You need Kiro IDE installed and signed in, and Node.js 18 or newer for the `lab` commands. In this text, `lab <command>` means `npm run lab -- <command>`, run from the folder that holds `pack.json`. In Windows PowerShell 5.1, npm drops flags such as `--clean` unless the double dash is quoted: write `npm run lab '--' check --clean`.
+About 25 minutes. You do the exercise in this page, in a practice window that looks like Kiro. You need nothing installed. An optional last step repeats it in real Kiro.
 
 ## Why this matters
 
@@ -82,43 +81,14 @@ Kiro: v22.11.0                        (your version will differ)
 ```
 
 ## Your turn
+The window below is a practice simulator, not Kiro. Its chat has a permission mode menu, a review step with Accept and Reject, a Revert button and a command prompt, and it follows the facts above. Real wording may differ a little, and your own prompt may show fewer buttons. The practice Kiro home is writable here, so you can see what an Always choice leaves behind in the Footprint view. Work through the tasks in order. The checklist under the window updates as you type. If something is not right, Pip tells you what to fix. Your work stays in this browser's storage and Reset clears it.
 
-You will do this in a real Kiro window. Take your time; each step is small.
-
-**Step 0 (optional, recommended).** In a terminal, run `lab snap`. At the end, `lab diff` shows whether this lesson saved a permission rule in your Kiro home folder.
-
-**Step 1.** Run `lab start 01-chat-review-undo`. The Lab builds a throwaway workspace folder and prints its location.
-
-**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9).
-
-**Step 3.** Open `LESSON.md` in that folder. It may already open formatted, as a Markdown Preview tab. If you see plain text, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
-
-**Step 4.** Press `Ctrl+L` to open the chat. Find the permission mode menu in the chat box and write down what it shows now. Then pick **Supervised**. Use the default agent. If the menu offers only a Supervised/Autopilot toggle, set it to Supervised and note that in your evidence.
-
-**Step 5.** Ask: `Create a file hello.txt that contains only the word ghost.` Send each message with the send button in the chat box. In one trial on IDE 1.5.49, pressing Enter after typing did not send. When Kiro shows the changes, look at the diff, then accept them.
-
-**Step 6.** Ask: `Change hello.txt so it says spirit instead.` When Kiro shows the changes, **reject** them. Open `hello.txt` and confirm it still says ghost.
-
-**Step 7.** Switch the mode menu to **Accept file changes** (or **Autopilot**, if that is what your menu calls it). Ask the same question again: `Change hello.txt so it says spirit instead.` Notice that Kiro does not stop. Open `hello.txt`: it now says spirit. Click **Revert** above the chat input. Open `hello.txt` again: it says ghost. If you cannot find the Revert button, look at the chat footer and the turn itself, and write down where you looked.
-
-**Step 8.** Ask: `Run node --version and show me the output.` Kiro should ask before running it. Read the choices on the prompt and note exactly which buttons you see, then click **Allow**, the one-time choice. Do not pick anything that says "Always". Copy the version line Kiro printed into a new file `evidence/node-version.txt`.
-
-**Step 9.** Scroll up through the chat history and look for the checkpoint markers. Do not restore one.
-
-**Step 10.** Open `evidence/what-i-saw.md` and replace every `TODO` with a few words about what you saw.
-
-> **Stuck?** If Kiro creates the file somewhere else, ask it to move the file to the root of the open folder. If Kiro asks for a permission you did not expect, choose the one-time choice and carry on.
+{{practice}}
 
 ## Check yourself
-
-Now see how you did. Run `lab check`. Here is what it looks at:
-
+The checklist below is the same one the window shows. Required items must pass; advice items are optional.
 {{checks}}
-
-Checks marked "the Lab can see this" are read straight from your files. Checks marked "evidence you supply" only prove that your files say what the check looks for. The Lab cannot see the buttons you clicked, and it cannot tell Reject from Revert, because both leave the same file. If one fails, read the hint, fix one thing, and run it again.
-
 Then think about these three questions. The answers are folded away on purpose.
-
 <details>
 <summary>1. Reject and Revert gave the same file. When would you choose each?</summary>
 
@@ -136,33 +106,36 @@ Reject is for Supervised mode, when you see the diff before it is kept and decid
 
 Probably not. Checkpoints track changes made by Kiro's own file tools. Files made by shell commands, your own manual edits, and changes by extra tools are not tracked. The documentation says this, but this lesson does not test it.
 </details>
+### Try it in real Kiro (optional)
+Do this only if you have Kiro IDE installed. It takes about fifteen minutes and uses a throwaway folder.
+- [ ] Open an empty folder in Kiro with File, Open Folder. If Kiro asks whether you trust the folder, trust it only because it is a throwaway folder. The prompt's exact wording is not documented (agents-perms-9).
+- [ ] Press `Ctrl+L` to open the chat. Find the permission mode menu in the chat box, write down what it shows now, then pick **Supervised**. Use the default agent. If the menu offers only a Supervised/Autopilot toggle, set it to Supervised.
+- [ ] Ask `Create a file hello.txt that contains only the word ghost.` and send it with the send button (in one trial on IDE 1.5.49, Enter did not send). Look at the diff, then accept it.
+- [ ] Ask `Change hello.txt so it says spirit instead.` and **reject** the change. Open `hello.txt`: it still says ghost.
+- [ ] Switch the menu to **Accept file changes** (or **Autopilot**) and ask the same again. Kiro does not stop and the file says spirit. Click **Revert** above the chat input. If you cannot find it, look at the chat footer and the turn itself, and write down where you looked.
+- [ ] Ask `Run node --version and show me the output.` Read the buttons on the prompt, then click **Allow**. Do not choose anything that starts with "Always".
+- [ ] Scroll up through the chat history and look for the checkpoint markers. Do not restore one.
+- [ ] When you are done, delete the folder and remove the conversation from Kiro's chat history.
 
 ## Clean up
-
-1. Run `lab clean`. This deletes the lab workspace folder and nothing else. Your progress mark stays.
-2. Run `lab check --clean`. It confirms the workspace is gone and looks for leftovers.
-3. If you took a snapshot in Step 0, run `lab diff`. A new path under `workspace-roots/` is Kiro's record that you trusted the lab folder. A changed or added permissions file would mean you chose an "Always" button. To remove an added path, run `lab restore` (a dry run that only lists), then `lab restore --apply --only <path>` for that one path.
-4. Kiro keeps your chat history in its own storage. The Lab cannot remove it. Delete the conversation from Kiro's chat history yourself if you want it gone.
+1. In this page: nothing to remove. Press Reset in the practice window to clear what the page saved in your browser for this lesson. Closing the tab keeps that saved state until you press Reset or clear your browser's site data.
+2. If you did the real Kiro exercise: delete the folder you made. Kiro may have stored a record that you trusted that folder, in the `workspace-roots` folder of your Kiro home. Deleting that record is optional and is done by hand.
+3. Kiro keeps your chat history in its own storage. Only you can remove it: delete the conversation from Kiro's chat history.
 
 ## Where this touches your Kiro settings
-
-This lesson is scope **P**: it writes only inside the lab folder. Two things outside the folder can still change, both caused by Kiro, not by the Lab:
-
+The practice window is scope **P**: it changes nothing on your computer. The optional real Kiro exercise is also project only, with two things outside the folder that Kiro itself can change:
 | What | Where | Undo |
 |---|---|---|
-| A trust record for the lab folder | `workspace-roots/<hash>/` inside your Kiro home folder | `lab diff`, then `lab restore --apply --only <path>` |
+| A trust record for the folder | `workspace-roots/<hash>/` inside your Kiro home folder | Delete that one folder by hand (optional) |
 | Chat history | Kiro's own storage | Delete the conversation yourself |
-
 Your Kiro home folder is the `.kiro` folder inside your user folder, unless you set the environment variable `KIRO_HOME` to another absolute folder.
-
 **Know which clicks are permanent.** These actions write outside any project, and they keep working after you delete the project:
-
-- Choosing **Always allow** or **Always deny**, then "all workspaces". It is saved in the `settings` folder of your Kiro home, in a file named `permissions.yaml`.
-- Choosing **Always allow** or **Always deny**, then "this workspace". It is saved in `workspace-roots/<hash>/permissions.yaml`, outside the project.
+- Choosing **Always allow** in a permission prompt, then picking "all workspaces". It is saved in `settings/permissions.yaml` in your Kiro home folder.
+- Choosing **Always allow** and then "this workspace". Despite the name, it is saved in your home area, under `workspace-roots/<hash>/permissions.yaml`, not in the project.
 - Choosing "this session" instead is the choice that is not saved.
-- Trusting a folder: the record lives in `workspace-roots/`.
-
-The Lab never clicks these for you and this lesson does not need them. Lesson 05 shows how to try them safely in a sandbox.
+- Putting a steering, hooks or agents file in your Kiro home folder.
+- Trusting a folder: the record lives in `workspace-roots/` as shown above.
+This page never clicks these for you and this lesson does not need them. Lesson 05 lets you see where each one lands in a practice home.
 
 ## Sources
 
@@ -175,5 +148,3 @@ Knowledge-base files used (each cites the documentation pages listed):
 - [VERIFIED-run] One trial on IDE 1.5.49 (2026-11-30): a read-only `Get-ChildItem` command asked for approval with the buttons Allow, Deny and Always deny, and the send button sent a message while Enter did not.
 
 Written against Kiro IDE 1.5.49. Apart from the item labelled `[VERIFIED-run]`, everything above comes from the documentation. The other buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
-
-Not in the knowledge base: the Open Preview button and `Ctrl+Shift+V`. They come from Kiro IDE's VS Code editor base. Confirm them in your own Kiro window.

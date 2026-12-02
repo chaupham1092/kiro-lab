@@ -1,6 +1,5 @@
 # From idea to task list (specs)
-
-About 35 minutes. You need Kiro IDE installed and signed in, and Node.js 18 or newer for the `lab` commands. In this text, `lab <command>` means `npm run lab -- <command>`, run from the folder that holds `pack.json`. In Windows PowerShell 5.1, npm drops flags such as `--clean` unless the double dash is quoted: write `npm run lab '--' check --clean`.
+About 40 minutes. You do the exercise in this page, in a practice window that looks like Kiro. You need nothing installed. An optional last step repeats it in real Kiro.
 
 ## Why this matters
 
@@ -133,45 +132,14 @@ At the very bottom of the same file, under a heading `## Task Dependency Graph`,
 Read it like this. This file has 3 top-level tasks and 1 optional task. The first wave holds one task, number 1, because nothing has to happen before it. Tasks 2.1 and 2.2 can start once task 1 is done. Task 3 waits for both.
 
 ## Your turn
+The window below is a practice simulator, not Kiro. Its chat asks the Feature or Bug question that real Kiro asks first when you start a spec from plain chat, then offers a prepared draft of the three spec files. The Specs view lists spec folders and says whether the task list is recognised. Which permission mode a fresh Kiro starts in is not settled (X13), so the practice starts the mode menu on "Choose a mode" and lets you pick. The practice does not create the hidden `.config.kiro` file, and whether the real Specs panel lists a folder made by hand has not been tested. Work through the tasks in order. The checklist under the window updates as you type. If something is not right, Pip tells you what to fix. Your work stays in this browser's storage and Reset clears it.
 
-You will do this in a real Kiro window. Take your time; each step is small.
-
-**Step 0 (optional, recommended).** In a terminal, run `lab snap`. At the end, `lab diff` shows what this lesson changed in your Kiro home folder.
-
-**Step 1.** Run `lab start 03-specs-idea-to-tasks`. The Lab builds a throwaway workspace folder and prints its location.
-
-**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder** (not the whole repository). If Kiro asks whether you trust the folder, trust it. The prompt's exact wording is not documented (agents-perms-9). It is a throwaway folder.
-
-**Step 3.** Open `LESSON.md` in that folder. It may already open formatted, as a Markdown Preview tab. If you see plain text, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
-
-**Step 4.** Open `idea.md` in the same folder and read it. Press `Ctrl+L` to open the chat. Note what the permission mode menu in the chat box says (X13).
-
-**Step 5.** Start a Quick Spec. On the "Let's build" screen choose Quick Spec. Or click the agent name in the chat input bar and pick Quick Spec. Then type: `Create a Quick Spec named guestbook-greeter for the idea in idea.md. Do not implement any task.`
-
-**Step 6.** Kiro usually asks a few clarifying questions. Answer in a few words each and choose the simplest option when offered. If it writes the files straight away without asking, go on to the review. Review and accept the files Kiro writes. If you do not use Supervised mode, still open each file to see what it holds.
-
-**Step 7.** In the Kiro panel (the ghost icon in the side bar), open the Specs section. Look for `guestbook-greeter`. Note whether it is listed. Then open `.kiro/specs/guestbook-greeter/` in the file explorer and confirm that it holds `requirements.md`, `design.md` and `tasks.md`. If Kiro used a different folder name, ask it to move the folder to `.kiro/specs/guestbook-greeter`.
-
-**Step 8.** Open `requirements.md`. Find the first requirement and decide which of the six EARS shapes it uses.
-
-**Step 9.** Open `tasks.md`. Count the top-level tasks, count the optional ones (the box followed by an asterisk), and read the dependency graph at the bottom to see how many tasks are in the first wave. If there is no `## Task Dependency Graph`, ask Kiro: `Add a Task Dependency Graph section to tasks.md.`
-
-**Step 10.** Open `evidence/spec-reading.md` and replace every placeholder word `TODO` with your answer.
-
-**Step 11.** In `tasks.md`, tick the first task by hand. Change `- [ ] 1.` to `- [x] 1.` with a lowercase x, and save. Look at the task list in Kiro and note whether it changed. Do not click Start task or Run all tasks.
-
-> **Stuck?** In the chat, switch to the `tutor` agent by clicking the agent name in the chat box. It gives hints, not answers. If Kiro writes `## Task 1` headings instead of checkboxes, ask it to rewrite `tasks.md` with checkbox tasks and a Task Dependency Graph.
+{{practice}}
 
 ## Check yourself
-
-Now see how you did. Run `lab check`. Here is what it looks at:
-
+The checklist below is the same one the window shows. Required items must pass; advice items are optional.
 {{checks}}
-
-Checks marked "the Lab can see this" are read straight from your files, including the strict format of `tasks.md`. Checks marked "evidence you supply" only prove that your notes say what the check looks for. The Lab cannot see your screen, and it cannot tell whether the spec came from Quick Spec. If one fails, read the hint, fix one thing, and run it again.
-
 Then think about these three questions. The answers are folded away on purpose.
-
 <details>
 <summary>1. Why can you not switch a spec from Requirements-First to Design-First after you start it?</summary>
 
@@ -189,33 +157,35 @@ The checkbox lines (with a lowercase x for done), the absence of `## Task 1` sty
 
 When the feature is large or unclear, or when a mistake would be costly. Quick Spec has no approval stops, so you learn what Kiro decided only after it has written everything. A normal spec lets you correct the requirements before the design is written on top of them.
 </details>
+### Try it in real Kiro (optional)
+Do this only if you have Kiro IDE installed. It takes about twenty minutes and uses a throwaway folder.
+- [ ] Open an empty folder in Kiro with File, Open Folder, and create `idea.md` with the idea from the worked example. If Kiro asks whether you trust the folder, trust it only because it is a throwaway folder. The prompt's exact wording is not documented (agents-perms-9).
+- [ ] Start a Quick Spec. On the "Let's build" screen choose Quick Spec, or click the agent name in the chat input bar and pick Quick Spec. Type: `Create a Quick Spec named guestbook-greeter for the idea in idea.md. Do not implement any task.` Answer any questions in a few words and choose the simplest option. Review and accept the files Kiro writes.
+- [ ] In the Kiro panel (the ghost icon), open the Specs section and note whether `guestbook-greeter` is listed. Confirm that `.kiro/specs/guestbook-greeter/` holds `requirements.md`, `design.md` and `tasks.md`.
+- [ ] Open `tasks.md`. If there is no `## Task Dependency Graph`, ask: `Add a Task Dependency Graph section to tasks.md.` If Kiro wrote `## Task 1` headings, ask it to rewrite the file with checkbox tasks.
+- [ ] Tick the first task by hand (`- [x] 1.`, lowercase x) and save. Note whether the task list in Kiro changed. Do not click Start task or Run all tasks.
+- [ ] If Kiro asks to run a command, choose the one-time **Allow**.
+- [ ] When you are done, delete the folder and remove the conversation from Kiro's chat history.
 
 ## Clean up
-
-1. If you want to keep the spec, copy the folder `.kiro/specs/guestbook-greeter` somewhere else first. Everything in the lab workspace is deleted in the next step.
-2. Run `lab clean`. This deletes the lab workspace folder and nothing else. Your progress mark stays.
-3. Run `lab check --clean`. It confirms the workspace is gone and looks for leftovers.
-4. If you took a snapshot in Step 0, run `lab diff`. A new path under `workspace-roots/` is Kiro's record that you trusted the lab folder. A changed or added permissions file would mean you chose an "Always" button. To remove an added path, run `lab restore` (a dry run that only lists), then `lab restore --apply --only <path>` for that one path.
-5. Kiro keeps your chat history in its own storage. The Lab cannot remove it. Delete the conversation from Kiro's chat history yourself if you want it gone.
+1. In this page: nothing to remove. Press Reset in the practice window to clear what the page saved in your browser for this lesson. Closing the tab keeps that saved state until you press Reset or clear your browser's site data.
+2. If you did the real Kiro exercise: copy the folder `.kiro/specs/guestbook-greeter` somewhere else first if you want to keep the spec, then delete the folder you made. Kiro may have stored a record that you trusted that folder, in the `workspace-roots` folder of your Kiro home. Deleting that record is optional and is done by hand.
+3. Kiro keeps your chat history in its own storage. Only you can remove it: delete the conversation from Kiro's chat history.
 
 ## Where this touches your Kiro settings
-
-This lesson is scope **P**: it writes only inside the lab folder. Specs have no global form, so the spec files you made all go away with the workspace. Two things outside the folder can still change, both caused by Kiro, not by the Lab:
-
+The practice window is scope **P**: it changes nothing on your computer. The optional real Kiro exercise is also project only, with two things outside the folder that Kiro itself can change:
 | What | Where | Undo |
 |---|---|---|
-| A trust record for the lab folder | `workspace-roots/<hash>/` inside your Kiro home folder | `lab diff`, then `lab restore --apply --only <path>` |
+| A trust record for the folder | `workspace-roots/<hash>/` inside your Kiro home folder | Delete that one folder by hand (optional) |
 | Chat history | Kiro's own storage | Delete the conversation yourself |
-
 Your Kiro home folder is the `.kiro` folder inside your user folder, unless you set the environment variable `KIRO_HOME` to another absolute folder.
-
-**Know which clicks are permanent.** Kiro may ask permission to run a command while it works on a spec. These choices write outside any project:
-
-- **Always allow**, then "all workspaces": saved in `settings/permissions.yaml` in your Kiro home folder.
-- **Always allow**, then "this workspace": saved in `workspace-roots/<hash>/permissions.yaml`, outside the project.
-- "This session" is the choice that is not saved.
-
-Choose the one-time **Allow** in this lesson. Lesson 05 shows how to try the other choices safely in a sandbox.
+Specs have no global form, so the spec files you make all go away with the folder. **Know which clicks are permanent.** Kiro may ask permission to run a command while it works on a spec. These choices write outside any project:
+- Choosing **Always allow** in a permission prompt, then picking "all workspaces". It is saved in `settings/permissions.yaml` in your Kiro home folder.
+- Choosing **Always allow** and then "this workspace". Despite the name, it is saved in your home area, under `workspace-roots/<hash>/permissions.yaml`, not in the project.
+- Choosing "this session" instead is the choice that is not saved.
+- Putting a steering, hooks or agents file in your Kiro home folder.
+- Trusting a folder: the record lives in `workspace-roots/` as shown above.
+Choose the one-time **Allow** in this lesson. Lesson 05 shows where each choice lands in a practice home.
 
 ## Sources
 
@@ -227,5 +197,3 @@ Knowledge-base files used (each cites the documentation pages listed):
 - [VERIFIED-bundle] The six EARS shapes, the task markers, the optional-task asterisk and the Task Dependency Graph rule, read from the shipped code of IDE 1.5.49 and checked with its own format validator.
 
 Written against Kiro IDE 1.5.49. Apart from the `[VERIFIED-bundle]` item, everything comes from the documentation. The buttons and menus have not been checked in a running window, so wording on screen may differ a little from the text.
-
-Not in the knowledge base: the Open Preview button and `Ctrl+Shift+V`. They come from Kiro IDE's VS Code editor base. Confirm them in your own Kiro window.

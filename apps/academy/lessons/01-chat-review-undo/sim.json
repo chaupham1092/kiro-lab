@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "panels": [
+    "explorer",
+    "footprint"
+  ],
+  "homeWritable": true,
+  "files": {
+    "evidence/README.txt": "Two things go in this folder:\n\n  node-version.txt   the version line Kiro printed when it ran: node --version\n  what-i-saw.md      your notes (already here; replace each TODO)\n\nPaste output as plain text. Do not edit it.\n",
+    "evidence/what-i-saw.md": "# What I saw\n\nReplace every TODO with a few words.\n\nPermission mode my chat started in: TODO\nIn Supervised, Kiro paused to show me the change (yes or no): TODO\nAfter Reject, hello.txt said: TODO\nIn Accept file changes, Kiro paused before writing (yes or no): TODO\nWhere the Revert button was: TODO\nThe command prompt offered these choices: TODO\nWhere I found checkpoint markers (or not found): TODO\n",
+    "notes.md": "# Scratch folder\n\nThis folder is for the chat, review and undo lesson. You will ask Kiro to make a file called hello.txt here.\n"
+  },
+  "home": {},
+  "open": [
+    "notes.md"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Open the Permission mode menu above the chat box. Note what it shows now, then pick Supervised. Which mode a fresh Kiro starts in is not settled (X13), so the practice starts on \"Choose a mode\"."
+    },
+    {
+      "id": "t2",
+      "text": "Send: Create a file hello.txt that contains only the word ghost. Read the proposed change, then press Accept."
+    },
+    {
+      "id": "t3",
+      "text": "Send: Change hello.txt so it says spirit instead. Press Reject. Open hello.txt: it still says ghost."
+    },
+    {
+      "id": "t4",
+      "text": "Switch the mode to Accept file changes and send the same question again. Kiro does not stop, and hello.txt now says spirit. Press Revert under the reply. hello.txt says ghost again."
+    },
+    {
+      "id": "t5",
+      "text": "Send: Run node --version and show me the output. Read the buttons on the prompt, then press Allow, the one-time choice. Create evidence/node-version.txt and type the version line that appears under the reply."
+    },
+    {
+      "id": "t6",
+      "text": "Optional: ask the same again, press Always allow, pick \"all workspaces\", then open the Footprint view. The rule sits outside your project. Delete it there. Choosing \"this session\" would have saved nothing."
+    },
+    {
+      "id": "t7",
+      "text": "Open evidence/what-i-saw.md and replace every TODO. The practice chat has no checkpoint markers, so write not found on that line, and look for them in real Kiro."
+    }
+  ],
+  "checks": [
+    {
+      "id": "f1",
+      "type": "file-exists",
+      "required": true,
+      "path": "hello.txt",
+      "say": "A file named hello.txt exists in the project",
+      "hint": "Ask the chat: Create a file hello.txt that contains only the word ghost. Then accept the change."
+    },
+    {
+      "id": "f2",
+      "type": "file-matches",
+      "required": true,
+      "path": "hello.txt",
+      "pattern": "^ghost",
+      "flags": "m",
+      "say": "hello.txt says ghost",
+      "hint": "If the file says something else, ask again for a file that contains only the word ghost."
+    },
+    {
+      "id": "f3",
+      "type": "file-matches",
+      "required": true,
+      "path": "hello.txt",
+      "pattern": "spirit",
+      "negate": true,
+      "say": "hello.txt does not say spirit (you rejected one change and reverted the other)",
+      "hint": "If hello.txt says spirit, press Revert under the reply that made the change."
+    },
+    {
+      "id": "a1",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/node-version.txt",
+      "pattern": "v?\\d+\\.\\d+\\.\\d+",
+      "say": "evidence/node-version.txt holds the version number Kiro printed for node --version",
+      "hint": "Ask the chat to run node --version, press Allow, and type the version line it printed into that file."
+    },
+    {
+      "id": "a2",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/what-i-saw.md",
+      "pattern": "^After Reject, hello\\.txt said: .*ghost",
+      "flags": "im",
+      "say": "evidence/what-i-saw.md says hello.txt still said ghost after you rejected the change",
+      "hint": "Do task 3 again and open hello.txt after you press Reject. Write what it said on that line."
+    },
+    {
+      "id": "a3",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/what-i-saw.md",
+      "pattern": "^In Supervised, Kiro paused to show me the change \\(yes or no\\): *(yes|no)\\b",
+      "flags": "im",
+      "say": "evidence/what-i-saw.md answers whether Kiro paused in Supervised mode with yes or no",
+      "hint": "Write yes or no after the colon on that line."
+    },
+    {
+      "id": "a4",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/what-i-saw.md",
+      "pattern": "TODO",
+      "negate": true,
+      "say": "evidence/what-i-saw.md has no TODO left",
+      "hint": "Every line still showing TODO needs a few words from you. Writing not found is a fine answer for the checkpoint line."
+    },
+    {
+      "id": "g1",
+      "type": "home-unchanged",
+      "required": false,
+      "say": "The practice Kiro home is unchanged (you did not leave a saved rule behind)",
+      "hint": "Open the Footprint view and delete the rule file you added, or press Reset."
+    }
+  ],
+  "chat": {
+    "modes": true,
+    "fallback": "This practice chat knows three prompts: Create a file hello.txt that contains only the word ghost. | Change hello.txt so it says spirit instead. | Run node --version and show me the output.",
+    "rules": [
+      {
+        "match": "spirit",
+        "say": "Updated hello.txt.",
+        "edit": {
+          "path": "hello.txt",
+          "content": "spirit\n",
+          "needsExisting": true,
+          "missing": "hello.txt does not exist yet. Ask me to create it first."
+        }
+      },
+      {
+        "match": "create.*hello\\.txt|hello\\.txt.*ghost",
+        "say": "Created hello.txt.",
+        "edit": {
+          "path": "hello.txt",
+          "content": "ghost\n"
+        }
+      },
+      {
+        "match": "node (--version|-v)",
+        "say": "I need to run a command to answer that.",
+        "run": {
+          "command": "node --version",
+          "output": "v22.11.0 (your version will differ)"
+        }
+      }
+    ]
+  }
+}

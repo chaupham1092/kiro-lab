@@ -1,6 +1,5 @@
 # Case 01: The deaf hook
-
-About 20 minutes. You need Kiro IDE installed and signed in, and Node.js 18 or newer for the `lab` commands. In this text, `lab <command>` means `npm run lab -- <command>`, run from the folder that holds `pack.json`. In Windows PowerShell 5.1, npm drops flags such as `--clean` unless the double dash is quoted: write `npm run lab '--' check --clean`. This case is about hooks, but you do not need to know anything about them yet: the Field notes teach what you need before the scene begins.
+About 20 minutes. You do the case in this page, in a practice window that looks like Kiro. You need nothing installed. You do not need to know hooks yet: the Field notes teach them.
 
 ## Why this matters
 
@@ -49,11 +48,11 @@ UserPromptSubmit, PostFileCreate, PostFileSave, PostFileDelete, Manual
 
 > **Things the documentation has not settled.**
 > - **(X3)** The documentation disagrees about whether a failing hook on `UserPromptSubmit` can stop your message from being sent. This case never makes a hook fail on purpose and never uses exit codes, so it cannot trip you up.
-> - Whether hooks run at all in a folder you have not yet trusted is not stated. Trust the lab folder before you test, as the steps below say.
+> - Whether hooks run at all in a folder you have not yet trusted is not stated. Trust the practice window before you test, as the steps below say.
 
 ## The scene
 
-The client's lab workspace has one hook file, `.kiro/hooks/crypt-greeter.json`, with two hooks in it.
+The client's practice folder has one hook file, `.kiro/hooks/crypt-greeter.json`, with two hooks in it.
 
 - `crypt-door-log` should add a line to `crypt-heard.log` every time a message is sent to Kiro.
 - `crypt-bell` should add a line to `crypt-bell.log` when Kiro finishes answering.
@@ -64,44 +63,29 @@ The client says: "The log for the door never shows up. I have not looked at the 
 
 Pip: Do not start by changing things. Look first.
 
-**Step 0 (optional, recommended).** In a terminal, run `lab snap`. It records a fingerprint (hashes only) of your Kiro configuration folder, so `lab diff` can later show what the case changed there.
+**Step 1.** Open `.kiro/hooks/crypt-greeter.json` in the practice window. Read both hooks slowly. For each hook, ask three questions: is `version` right, is the trigger on the list of sixteen, is the action complete?
 
-**Step 1.** Run `lab start 01-the-deaf-hook`. The Lab builds a throwaway workspace folder and prints where it is.
+**Step 2.** Open the Hooks view. The editor line under a hook file says whether the JSON is valid and whether the hook format check passes. Notice what it says about this file.
 
-**Step 2.** In Kiro IDE choose File, then Open Folder, and open **that workspace folder**, not the whole repository. If Kiro asks whether you trust the folder, trust it: it is a throwaway folder.
+**Step 3.** Send any short message in the chat. Read the **Agent hooks output** under the reply, and look in the explorer for `crypt-heard.log`. The hook that should write it does not run.
 
-**Step 3.** Open `LESSON.md` in that folder. It may already open formatted, as a Markdown Preview tab. If you see plain text, click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`. These come from the VS Code editor base of Kiro IDE and are not listed in Kiro's own documentation. If neither works, press `Ctrl+Shift+P` and look for a command with "Markdown" and "Preview" in its name.
+**Step 4.** Fix exactly one word: change the trigger of `crypt-door-log` to the correct JSON name for "a message was sent". Leave the command and the second hook alone.
 
-**Step 4.** Open `.kiro/hooks/crypt-greeter.json`. Read both hooks slowly. For each hook, ask three questions: is `version` right, is the trigger on the list of sixteen, is the action complete?
+**Step 5.** Create `evidence/diagnosis.txt` and write one or two sentences: which field was wrong, and what the right value is.
 
-**Step 5.** Now ask the Lab for its opinion. In a terminal run `lab check`. Several checks will fail, and that is fine: it is a detector here, not a grade. Look at the lines that start with `found:`. The one for the hook-format check names the hook and the exact trigger it does not recognise.
+**Step 6.** Send another message. `crypt-heard.log` should now appear in the explorer, because the practice adds the line the hook would have written.
 
-**Step 6 (optional experiment).** Learn what Kiro does with the bad name, on your own machine. Start a new chat session (hooks activate when a session starts), send any short message, and then look in the folder for `crypt-heard.log`. Also open the Kiro output panel, where the documentation says the IDE shows hook output, and look for a line about the hook. That has not been checked in a running window, so "not found" is a fine answer. Write what you saw in `evidence/observation.txt`. The Lab does not check this file. If nothing appears, that is an answer too: it fits the case but does not prove why, because the shell question above is also unsettled.
+**Optional experiment in real Kiro.** Hooks activate when a session starts. Create the hook file in a throwaway folder, start a new chat session, send any short message, and look for the log file in the folder. Write what you saw in `evidence/observation.txt`. The output panel may show hook lines; that has not been checked in a running window, so "not found" is a fine answer. The practice does not check this file.
 
 ## Your turn
- To read the case text formatted, open `LESSON.md` and click the Open Preview button at the top right of the editor, or press `Ctrl+Shift+V`.
-The fix is one word. Do it by hand in the editor.
+The window below is a practice simulator, not Kiro. It never runs a command. Its Hooks view lists the hooks in `.kiro/hooks` and flags a trigger that is not one of the 16 names. When you send a message, the practice shows which hooks would run, and for the two commands in this case, `echo heard >> crypt-heard.log` and `echo bell >> crypt-bell.log`, it adds the line the command would write. What real Kiro does with an unknown trigger name was read from the code shipped with IDE 1.5.49 and not watched in a running window; the practice shows the same thing the code says. The fix is one word. Do it by hand in the editor. Work through the tasks in order. The checklist under the window updates as you type. If something is not right, Pip tells you what to fix. Your work stays in this browser's storage and Reset clears it.
 
-**Step 1.** In `crypt-greeter.json`, change the trigger of the first hook (`crypt-door-log`) to the correct JSON name for "a message was sent". Do not touch the command, and do not touch the second hook. The second hook was already fine, and "fixing" it is the tempting wrong move.
-
-**Step 2.** Save the file.
-
-**Step 3.** Create `evidence/diagnosis.txt` and write one or two sentences: which field was wrong, and what the right value is.
-
-**Step 4 (optional).** Start a new chat session, send a short message, and look for `crypt-heard.log` in the workspace folder. If it appears, the hook now listens. If it does not, record that in `evidence/observation.txt` and remember the Windows shell question from the Field notes.
-
-> **Stuck?** Compare the trigger in the file with the list in Field notes, letter by letter. You can also switch to the `tutor` agent by clicking the agent name in the chat box. It gives hints, not answers.
+{{practice}}
 
 ## Check yourself
-
-Run `lab check`. Here is what it looks at:
-
+The checklist below is the same one the window shows. Required items must pass; advice items are optional.
 {{checks}}
-
-Checks marked "the Lab can see this" are read straight from your files. The check marked "evidence you wrote" only proves your diagnosis file mentions the trigger. The Lab cannot judge whether your reasoning is right. If one fails, read the hint, fix one thing, and run it again.
-
 Then think about these three questions. The answers are folded away on purpose.
-
 <details>
 <summary>1. Why did Kiro's own format check let the wrong name through?</summary>
 
@@ -119,25 +103,26 @@ Look for the list of sixteen names, like the one in Field notes, or open the hoo
 
 You know the trigger name is not on the list that ships with the IDE. You only suspect that this is why the log never appeared, until you run the experiment. What Kiro does with an unknown trigger, and which shell runs the command on Windows, are not settled by the documentation.
 </details>
+### Try it in real Kiro (optional)
+Do this only if you have Kiro IDE installed. It takes about ten minutes and uses a throwaway folder.
+- [ ] Open an empty folder in Kiro and create `.kiro/hooks/crypt-greeter.json` with the starting content from the practice window (the broken one, with `PromptSubmit`). If Kiro asks whether you trust the folder, trust it only because it is a throwaway folder. The prompt's exact wording is not documented (agents-perms-9).
+- [ ] Start a new chat session, send any short message, and look in the folder for `crypt-heard.log`. Also open the Kiro output panel, where the documentation says the IDE shows hook output, and look for a line about the hook. That has not been checked in a running window, so "not found" is a fine answer.
+- [ ] Fix the trigger of the first hook to `UserPromptSubmit`, start a new chat, send a message again and look for `crypt-heard.log`. If it does not appear, remember the Windows shell question from the Field notes.
+- [ ] When you are done, delete the folder and remove the conversation from Kiro's chat history.
 
 ## Clean up
-
-1. Run `lab clean`. It deletes the lab workspace folder, including `crypt-heard.log` and `crypt-bell.log` if they appeared. Your progress mark stays.
-2. Run `lab check --clean`. It confirms the workspace is gone and looks for leftovers.
-3. If you took a snapshot in Step 0, run `lab diff`. A new path under `workspace-roots/` is Kiro's record that you trusted the lab folder. To remove it, run `lab restore` (a dry run that only lists), then `lab restore --apply --only <path>` for that one path.
-4. If you used chat (the experiment or the tutor agent), Kiro keeps the chat in its own history. The Lab cannot remove it. Delete the conversation from Kiro's chat history yourself if you want it gone.
+1. In this page: nothing to remove. Press Reset in the practice window to clear what the page saved in your browser for this lesson. Closing the tab keeps that saved state until you press Reset or clear your browser's site data.
+2. If you did the real Kiro exercise: delete the folder you made, including `crypt-heard.log` and `crypt-bell.log` if they appeared. Kiro may have stored a record that you trusted that folder, in the `workspace-roots` folder of your Kiro home. Deleting that record is optional and is done by hand.
+3. Kiro keeps your chat history in its own storage. Only you can remove it: delete the conversation from Kiro's chat history.
 
 ## Where this touches your Kiro settings
-
-This case is scope **P**: it writes only inside the lab folder. Hooks in a project live in `.kiro/hooks/` and vanish with the folder. Two things outside the folder can still change, both caused by Kiro and not by the Lab:
-
+This case is scope **P**. The practice window changes nothing on your computer. Hooks in a project live in `.kiro/hooks/` and vanish with the folder. If you repeat the case in real Kiro, two things outside the folder can still change, both caused by Kiro:
 | What | Where | Undo |
 |---|---|---|
-| A trust record for the lab folder | `workspace-roots/<hash>/` inside your Kiro home folder | `lab diff`, then `lab restore --apply --only <path>` |
-| Chat history, if you used chat (experiment or tutor agent) | Kiro's own storage | Delete the conversation yourself |
-
-A hook runs commands with your own rights, so only trust folders whose hooks you have read. This case did not touch global hooks, the ones kept in the `hooks` folder of your Kiro home folder, which run in every project. Your Kiro home folder is the `.kiro` folder inside your user folder, unless you set the environment variable `KIRO_HOME` to another absolute folder.
-
+| A trust record for the folder | `workspace-roots/<hash>/` inside your Kiro home folder | Delete that one folder by hand (optional) |
+| Chat history | Kiro's own storage | Delete the conversation yourself |
+Your Kiro home folder is the `.kiro` folder inside your user folder, unless you set the environment variable `KIRO_HOME` to another absolute folder.
+A hook runs commands with your own rights, so only trust folders whose hooks you have read. This case did not touch global hooks, the ones kept in the `hooks` folder of your Kiro home folder, which run in every project.
 Choosing **Always allow** in a permission prompt writes a rule outside any project. This case does not need it, so choose the one-time "Allow" if Kiro asks.
 
 ## Sources

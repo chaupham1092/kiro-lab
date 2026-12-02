@@ -64,3 +64,13 @@ Files: `skeleton/test/*.test.mjs`. There is no fast-check; properties are seeded
 - Reading the installed IDE's code settled questions the documentation left open (trigger names, matcher behaviour, how steering reaches the model), and it changed lesson text.
 - Kiro's `LESSON.md` opened as a Markdown preview, the send button sent and Enter did not, and the first reply to the steering marker exercise did not include the marker even though the file was right. The lesson was rewritten to allow for model variance.
 - Node 22 rejects `node --test <folder>`, so the test script passes a glob.
+
+## 12. The web simulator (added after the first learner test)
+
+The first learner test of the command-line course was too confusing: terminal, Git, Node, two folders, and a command with many subcommands before Kiro even opened. The product was changed to a web course that mimics Kiro. The specification added requirements 16 to 23 in `.kiro/specs/kiro-learning-skeleton/requirements.md` and a Web Simulator section in `design.md`.
+
+- **Simulator engine:** `skeleton/web/` holds browser-safe ES modules with no Node imports: a virtual file tree (`vfs.mjs`), the same check types as the CLI (`checks.mjs`), a scripted chat with prepared replies (`chat.mjs`), hook reading and firing (`hooks.mjs`), a pack validator (`pack.mjs`), localStorage progress (`progress.mjs`), and the DOM practice window (`ui/`). `npm run build-site` copies it to `docs/sim/`. There is no bundler, no framework and no network at run time.
+- **Nothing permanent:** the page never touches the real Kiro home. Its fake home is a read-only copy inside the page, except in lesson 05, which teaches how to undo changes to a practice home. Progress and edits live in `localStorage` under `kiro-lab:v1:<app>:<unit>` and the Reset button clears them.
+- **Scripted chat, honestly labelled:** there is no AI in the page. Replies are prepared and react to the files the learner writes. The page says so. Real Kiro replies vary, and the lessons say that too.
+- **Verification:** unit tests cover the engine, the pack validator, every unit's start and end state, the hooks, and a playthrough audit of every task sequence (`skeleton/test/web-playthrough.test.mjs`). A browser check of the simulator on the live site is left for the user.
+- **The lower-model review:** a model switch part-way through the conversion left too little teaching text and some task steps that did not match the page. `lab lint` and the playthrough audit caught it, and the text was rebuilt from the approved versions. The evidence is in the build log.

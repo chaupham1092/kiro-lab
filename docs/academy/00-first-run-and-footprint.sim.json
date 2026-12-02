@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "panels": [
+    "explorer",
+    "steering",
+    "hooks",
+    "specs"
+  ],
+  "files": {
+    "README.md": "# Practice project\n\nA small folder to look around in. Nothing here matters.\n",
+    "notes.md": "Pip was here.\n",
+    ".kiro/steering/house-style.md": "---\ninclusion: always\n---\n# House style\nKeep sentences short.\n",
+    "evidence/README.txt": "Two things go in this folder:\n\n  version.txt     the output of: kiro --version\n  footprint.md    your footprint map (already here; replace each TODO)\n\nPaste output as plain text. Do not edit it.\n",
+    "evidence/footprint.md": "# My footprint map\n\nReplace every TODO with your own answer.\n\nKiro version: TODO\nSurface I am using today: TODO\nPermission mode my chat box shows: TODO\nMy Kiro home folder: TODO\nGlobal steering files I have: TODO\nWhere a project keeps its steering files: TODO\nWhere global steering lives: TODO\n"
+  },
+  "home": {
+    "settings/practice-settings.json": "{ \"note\": \"a practice copy, not your real settings\" }\n",
+    "steering/my-global-rule.md": "Prefer short answers.\n",
+    "steering/tabs-not-spaces.md": "Use tabs.\n",
+    "sessions/practice-session.json": "{}\n",
+    "workspace-roots/a1b2c3d4/.keep": ""
+  },
+  "open": [
+    "README.md"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "In the activity bar open the Steering, Hooks and Specs views, then go back to Files. In real Kiro these sit in the Kiro panel behind the ghost icon, together with an MCP Servers area that this practice does not draw."
+    },
+    {
+      "id": "t2",
+      "text": "Open the Permission mode menu above the chat box. It starts on \"Choose a mode\" because which mode a fresh Kiro starts in is not settled (X13). Pick one and note its name."
+    },
+    {
+      "id": "t3",
+      "text": "Send this to the chat: In two sentences, what is in the folder I opened? Kiro asks before it lists the folder. Click Allow, which runs it once and saves nothing."
+    },
+    {
+      "id": "t4",
+      "text": "In the Files view, scroll to \"Kiro home (practice copy, read-only)\". Open the steering folder there and count the files. That folder is your global steering. The one inside the project is not global."
+    },
+    {
+      "id": "t5",
+      "text": "Open evidence/footprint.md and replace every TODO with your own answer, following Mina's example. Use the version shown in the worked example (1.5.49) for the practice. In real Kiro you find yours in the About screen, not by running a command the simulator does not have."
+    }
+  ],
+  "checks": [
+    {
+      "id": "a1",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/footprint.md",
+      "pattern": "^Kiro version: (?!TODO)\\d+\\.\\d+\\.\\d+",
+      "flags": "m",
+      "say": "evidence/footprint.md gives a Kiro version number such as 1.5.49",
+      "hint": "Write a version on the first line, for example Kiro version: 1.5.49. In real Kiro you find yours in the About screen."
+    },
+    {
+      "id": "a2",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/footprint.md",
+      "pattern": "^Surface I am using today: (?!TODO)\\S",
+      "flags": "m",
+      "say": "evidence/footprint.md names the surface you use today",
+      "hint": "Replace TODO on the Surface line with the surface you used, for example Kiro IDE."
+    },
+    {
+      "id": "a3",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/footprint.md",
+      "pattern": "^Permission mode my chat box shows: (?!TODO)\\S",
+      "flags": "m",
+      "say": "evidence/footprint.md names the permission mode your chat box shows",
+      "hint": "Open the Permission mode menu above the chat box and write the name of the mode you picked."
+    },
+    {
+      "id": "a4",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/footprint.md",
+      "pattern": "^My Kiro home folder: (?!TODO)\\S",
+      "flags": "m",
+      "say": "evidence/footprint.md gives the path of your Kiro home folder",
+      "hint": "The practice home sits at ~/.kiro. Write that path."
+    },
+    {
+      "id": "a5",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/footprint.md",
+      "pattern": "^Global steering files I have: 2\\b",
+      "flags": "m",
+      "say": "evidence/footprint.md says there are 2 global steering files (count them in the practice home)",
+      "hint": "Open the steering folder under \"Kiro home (practice copy)\" in the Files view and count the files. Write the number."
+    },
+    {
+      "id": "a6",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/footprint.md",
+      "pattern": "^Where a project keeps its steering files: .*\\.kiro/steering",
+      "flags": "m",
+      "say": "evidence/footprint.md says a project keeps steering files in .kiro/steering",
+      "hint": "Project steering lives inside the project, in the folder .kiro/steering."
+    },
+    {
+      "id": "a7",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/footprint.md",
+      "pattern": "^Where global steering lives: .*\\.kiro[/\\\\]steering",
+      "flags": "m",
+      "say": "evidence/footprint.md says global steering lives in the steering folder of your Kiro home",
+      "hint": "Global steering lives in the steering folder inside the .kiro folder of your user folder. Write it as .kiro/steering inside my user folder."
+    },
+    {
+      "id": "a8",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/footprint.md",
+      "pattern": "TODO",
+      "negate": true,
+      "say": "evidence/footprint.md has no TODO left",
+      "hint": "Every line still showing TODO needs your own answer."
+    },
+    {
+      "id": "g1",
+      "type": "home-unchanged",
+      "required": false,
+      "say": "The practice copy of your Kiro home folder is unchanged (this lesson only looked)",
+      "hint": "Press Reset to restore the practice home."
+    }
+  ],
+  "chat": {
+    "modes": true,
+    "fallback": "This practice chat knows one question for this lesson: In two sentences, what is in the folder I opened?",
+    "rules": [
+      {
+        "match": "what is in the folder|in the folder i opened",
+        "say": "The folder is a small practice project: a README, a notes file and one steering file.",
+        "run": {
+          "command": "Get-ChildItem",
+          "output": "README.md  notes.md  .kiro  evidence"
+        }
+      }
+    ]
+  },
+  "voice": {
+    "start": "Pip: Welcome to the crypt! Your lab workspace is ready. Nothing in here is permanent, so go ahead and poke things.",
+    "pass": "Pip: Every required check passed. Boo-tiful work!",
+    "fail": "Pip: Not yet, but no screaming. Read the hints above, fix one thing, and run lab check again.",
+    "clean": "Pip: Workspace removed. The crypt is empty and I swept up after you."
+  }
+}

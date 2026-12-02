@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "panels": [
+    "explorer",
+    "hooks"
+  ],
+  "files": {
+    ".kiro/hooks/save-log.mjs": "// Appends one line to evidence/hook-log.txt each time Kiro runs this hook.\n// Kiro starts it in the project folder and sends the event as JSON on standard input.\nimport fs from 'node:fs';\nimport path from 'node:path';\n\nlet raw = '';\nprocess.stdin.setEncoding('utf8');\nprocess.stdin.on('data', (c) => { raw += c; });\nprocess.stdin.on('end', () => {\n  let file = '(no path)';\n  try { file = JSON.parse(raw).file_path || file; } catch { /* keep the default */ }\n  try {\n    fs.mkdirSync('evidence', { recursive: true });\n    fs.appendFileSync(path.join('evidence', 'hook-log.txt'), `saved: ${file} at ${new Date().toISOString()}\\n`);\n  } catch { /* a logging problem must never break the hook */ }\n  process.exit(0);\n});\n",
+    "evidence/what-i-saw.md": "# What I saw\n\nWrite your answer in place of each placeholder word.\n\nThe trigger in lab-guard.json: TODO\nThe exit code that blocks a tool in a PreToolUse hook: TODO\nThe Agent Hooks list showed save-log (yes or no): TODO\nAfter Kiro created ghost-note.md, the log got a new line (yes or no): TODO\nAfter Kiro edited ghost-note.md, the log got a new line (yes, no or not sure): TODO\nAfter I saved an edit by hand, the log got a new line (yes or no): TODO\nAfter Kiro created other.md, the log got a new line (yes or no): TODO\n",
+    ".kiro/hooks/lab-guard.json": "{\n  \"version\": \"v1\",\n  \"hooks\": [\n    {\n      \"name\": \"lab-guard\",\n      \"description\": \"Blocks agent tools from touching the real Kiro home folder while you work in a lab workspace.\",\n      \"trigger\": \"PreToolUse\",\n      \"matcher\": \"fs_write|fs_append|str_replace|delete_file|execute_bash|execute_pwsh\",\n      \"action\": { \"type\": \"command\", \"command\": \"node .kiro/hooks/lab-guard.mjs\" },\n      \"timeout\": 10,\n      \"enabled\": true\n    }\n  ]\n}"
+  },
+  "home": {},
+  "open": [
+    ".kiro/hooks/lab-guard.json"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Open .kiro/hooks/lab-guard.json and .kiro/hooks/save-log.mjs. Find the trigger of lab-guard and note what its matcher is for. Fill in the first two lines of evidence/what-i-saw.md."
+    },
+    {
+      "id": "t2",
+      "text": "Create .kiro/hooks/save-log.json with the hook from the worked example. The editor checks the JSON as you type. The practice reads your hook files at every message; in real Kiro you start a new chat after you add a hook."
+    },
+    {
+      "id": "t3",
+      "text": "Break it on purpose: change PostFileSave to FileSave. The editor reports the problem and the Hooks view flags the name. Change it back."
+    },
+    {
+      "id": "t4",
+      "text": "Open the Hooks view. Is save-log listed, and is it on? Try its On/Off button, then leave it On."
+    },
+    {
+      "id": "t5",
+      "text": "Send: Create a file ghost-note.md in the root of this folder that contains: A ghost was here. Read the Agent hooks output under the reply, then open evidence/hook-log.txt."
+    },
+    {
+      "id": "t6",
+      "text": "Send: Add a second line to ghost-note.md: It left a note. Read what the practice says about hooks for an edit to an existing file."
+    },
+    {
+      "id": "t7",
+      "text": "Open ghost-note.md in the editor, add a line yourself and look at the log again. Then send: Create a file other.md that contains: not a ghost note. Read the hooks output again."
+    },
+    {
+      "id": "t8",
+      "text": "Fill in the rest of evidence/what-i-saw.md."
+    }
+  ],
+  "checks": [
+    {
+      "id": "h1",
+      "type": "json-valid",
+      "required": true,
+      "path": ".kiro/hooks/save-log.json",
+      "say": "A file .kiro/hooks/save-log.json exists and is valid JSON",
+      "hint": "Create it with New file, and copy the JSON from the worked example, including the doubled backslash in the matcher."
+    },
+    {
+      "id": "h2",
+      "type": "hook-schema",
+      "required": true,
+      "path": ".kiro/hooks/save-log.json",
+      "say": "save-log.json follows the v1 hook format with a trigger from the documented list",
+      "hint": "Read the line under the editor. The version must be \"v1\", hooks must hold at least one hook, and the trigger must be spelled exactly, for example PostFileSave."
+    },
+    {
+      "id": "h3",
+      "type": "json-equals",
+      "required": true,
+      "path": ".kiro/hooks/save-log.json",
+      "pointer": "/hooks/0/trigger",
+      "value": "PostFileSave",
+      "say": "The first hook reacts to PostFileSave",
+      "hint": "Set trigger to PostFileSave, with capital letters exactly as written."
+    },
+    {
+      "id": "h4",
+      "type": "json-equals",
+      "required": true,
+      "path": ".kiro/hooks/save-log.json",
+      "pointer": "/hooks/0/action/type",
+      "value": "command",
+      "say": "The first hook runs a command (no credits used)",
+      "hint": "Set action to { \"type\": \"command\", \"command\": \"node .kiro/hooks/save-log.mjs\" }."
+    },
+    {
+      "id": "h5",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/hooks/save-log.json",
+      "pattern": "node \\.kiro/hooks/save-log\\.mjs",
+      "say": "The command runs the script .kiro/hooks/save-log.mjs",
+      "hint": "The command text must be node .kiro/hooks/save-log.mjs."
+    },
+    {
+      "id": "h6",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/hooks/save-log.json",
+      "pattern": "\"matcher\":\\s*\"[^\"]*ghost-note",
+      "say": "The hook has a matcher that names ghost-note, so it stays narrow",
+      "hint": "Add \"matcher\": \"ghost-note\\\\.md$\" to the hook. In JSON the backslash is doubled."
+    },
+    {
+      "id": "a1",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/what-i-saw.md",
+      "pattern": "^The trigger in lab-guard\\.json: *PreToolUse\\b[\\s\\S]*^The exit code that blocks a tool[^:\\n]*: *2\\b",
+      "flags": "im",
+      "say": "evidence/what-i-saw.md names the trigger of lab-guard.json and the exit code that blocks a tool",
+      "hint": "Open .kiro/hooks/lab-guard.json for the trigger. The blocking exit code is in the Idea section."
+    },
+    {
+      "id": "a2",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/hook-log.txt",
+      "pattern": "^saved: .*ghost-note\\.md",
+      "flags": "m",
+      "say": "evidence/hook-log.txt holds a line saved: ... ghost-note.md (a line the practice hook wrote)",
+      "hint": "Send the create-ghost-note.md request after save-log.json is correct and On. The practice adds the line for you."
+    },
+    {
+      "id": "a3",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/what-i-saw.md",
+      "pattern": "^The Agent Hooks list showed save-log[^:\\n]*: *(yes|no)\\b[\\s\\S]*^After Kiro created ghost-note\\.md[^:\\n]*: *(yes|no)\\b",
+      "flags": "im",
+      "say": "evidence/what-i-saw.md says whether the hook was listed and whether creating ghost-note.md added a log line",
+      "hint": "Write yes or no after each of those two colons."
+    },
+    {
+      "id": "a4",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/what-i-saw.md",
+      "pattern": "^After Kiro edited ghost-note\\.md[^:\\n]*: *(yes|no|not sure)\\b[\\s\\S]*^After I saved an edit by hand[^:\\n]*: *(yes|no)\\b[\\s\\S]*^After Kiro created other\\.md[^:\\n]*: *(yes|no)\\b",
+      "flags": "im",
+      "say": "evidence/what-i-saw.md says what happened after a Kiro edit, your own edit and a file with another name",
+      "hint": "Write yes or no after each colon. Not sure is allowed for the Kiro edit only."
+    },
+    {
+      "id": "a5",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/what-i-saw.md",
+      "pattern": "TODO",
+      "negate": true,
+      "say": "evidence/what-i-saw.md has no TODO left",
+      "hint": "Every line still showing TODO needs your answer."
+    },
+    {
+      "id": "a6",
+      "type": "file-matches",
+      "required": false,
+      "path": "evidence/what-i-saw.md",
+      "pattern": "^After I saved an edit by hand[^:\\n]*: *no\\b[\\s\\S]*^After Kiro created other\\.md[^:\\n]*: *no\\b",
+      "flags": "im",
+      "say": "Your own edit and the other file name added no log line (the documented behaviour)",
+      "hint": "Advice only. If either answer is yes, check that the matcher ends in ghost-note and that you edited the file yourself in the editor."
+    }
+  ],
+  "chat": {
+    "fallback": "This practice chat knows these requests: Create a file ghost-note.md ... | Add a second line to ghost-note.md ... | Create a file other.md ...",
+    "commandEffects": {
+      "node .kiro/hooks/save-log.mjs": {
+        "append": {
+          "path": "evidence/hook-log.txt",
+          "text": "saved: {{file}} at 10:15:02 (practice clock)\n"
+        }
+      }
+    },
+    "rules": [
+      {
+        "match": "second line",
+        "say": "Updated ghost-note.md.",
+        "edit": {
+          "path": "ghost-note.md",
+          "content": "A ghost was here.\nIt left a note.\n",
+          "needsExisting": true,
+          "missing": "ghost-note.md does not exist yet. Ask me to create it first."
+        }
+      },
+      {
+        "match": "ghost-note\\.md",
+        "say": "Created ghost-note.md.",
+        "edit": {
+          "path": "ghost-note.md",
+          "content": "A ghost was here.\n"
+        }
+      },
+      {
+        "match": "other\\.md",
+        "say": "Created other.md.",
+        "edit": {
+          "path": "other.md",
+          "content": "not a ghost note.\n"
+        }
+      }
+    ]
+  }
+}

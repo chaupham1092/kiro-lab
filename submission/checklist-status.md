@@ -1,4 +1,4 @@
-# Submission checklist status (as of 2026-11-29)
+# Submission checklist status (updated 2026-12-01)
 
 Source: `.kiro/steering/submission-checklist.md`. Deadline Fri Dec 4, 2026, 2:00 PM PT. Aim for a full draft by Dec 3.
 Status values: **done** (evidence given), **user action** (only you can do it), **partly** (what is left is named).
@@ -19,8 +19,8 @@ Status values: **done** (evidence given), **user action** (only you can do it), 
 ## App
 | Item | Status | Evidence or what to do |
 |---|---|---|
-| Live URL works from a clean browser | done | https://chaupham1092.github.io/kiro-lab/ (GitHub Pages from main /docs, built 2026-11-30; home, academy and casebook pages return 200). The interactive lab itself runs locally from the repo. |
-| Works on the device shown in the video | user action | Tested on Windows with Node 22 only. Record on that machine. |
+| Live URL works from a clean browser | done | https://chaupham1092.github.io/kiro-lab/ (GitHub Pages from main /docs). Home, Academy and Casebook pages plus all 9 lesson and case pages return 200. Every page has an interactive practice window. |
+| Works on the device shown in the video | user action | The course is a desktop browser experience. Record on that machine. |
 | Credentials in the private Devpost field | done | No login. Write "none needed". |
 | First 30 seconds make sense to a stranger | partly | The README and `submission/devpost-description.md` open with what, who and why. Read them once as a stranger would. |
 
@@ -49,4 +49,4 @@ Status values: **done** (evidence given), **user action** (only you can do it), 
 - 9.1 (a `casebook-pack` spec run in Kiro) and 10.2 (measured credits per lesson) are unticked. 10.3 (CLI pass) is optional and unticked.
 - 11.2 is the video and is yours. 11.1 and 11.3 are ticked for the files in this repository; you still paste and publish them. 11.4 stays unticked: the push, the license in the About box and a real secrets scan are yours.
 - Credit request closed Tue Dec 1, 12:00 PM PT. Redeem the code before Dec 4.
-- `apps/academy/README.md` still says "only unit 02 is built". Six units are built. The text is stale, and it is yours to approve changing.
+- `apps/academy/README.md` and `apps/casebook/README.md` now lead with the web course and keep the builder CLI as a second section. Six lessons and three cases are built, four cases are planned.

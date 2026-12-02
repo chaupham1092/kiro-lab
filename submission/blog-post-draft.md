@@ -11,12 +11,12 @@ Rewrite it in your own voice before you publish. Publish it between Oct 30 and D
 Kiro has specs, steering, hooks, custom agents, permissions and more. A new user meets them all at once, and some of them can write to global settings. I wanted a way to try each one and then prove nothing was left behind. That is Kiro Lab.
 
 ## What it is
-Kiro Lab is a small Node.js command-line tool called `lab`, with no dependencies, and two apps built on it. Haunted Academy is a six-lesson course for day-one users. The Exorcist's Casebook gives you broken Kiro setups to diagnose and fix. A lesson pack is Markdown plus JSON, so a third app is a new folder, not a change to the engine.
+Kiro Lab is a small browser-based skeleton, with no dependencies, and two apps built on it. Haunted Academy is a six-lesson course for day-one users. The Exorcist's Casebook gives you broken Kiro setups to diagnose and fix. A lesson pack is Markdown plus JSON, so a third app is a new folder, not a change to the engine. You open one link and learn in a practice window that looks like Kiro.
 
-The loop is the same everywhere. `lab start` builds a throwaway workspace. You open it in Kiro and do the lesson. `lab check` looks at the files on disk. `lab clean` deletes the workspace.
+The loop is the same everywhere. A lesson explains one idea, then opens a practice window. You edit files, ask the prepared chat, and the checks update as you type. The chat is scripted, not AI, and the page says so. Reset starts the exercise over.
 
 ## The part I care about: nothing permanent
-Every lesson starts with a banner that says what it can change and how to undo it. `lab snap` and `lab diff` fingerprint your Kiro home folder so you can see whether it changed. `lab restore` only shows a dry run unless you ask it to apply, and then it undoes a single path. A lesson that needs global scope runs in a sandbox Kiro home.
+The practice Kiro home is a read-only copy inside the page, except in lesson 05 where it is a writable practice copy. Nothing is read from or written to your real Kiro home. Progress and edits live in the browser's local storage, and every exercise has a Reset button. The last lesson teaches the diff and undo by hand, so you learn what a clean folder looks like.
 
 Honest checks matter here. Some things the Lab cannot verify, like what the model said in a reply. Those are listed as evidence you supply and counted separately from the checks the Lab ran itself.
 
@@ -33,11 +33,12 @@ Honest checks matter here. Some things the Lab cannot verify, like what the mode
 - I did not use MCP, powers, the Kiro CLI or Crew in the shipped project.
 
 ## Try it
+Open https://chaupham1092.github.io/kiro-lab/ and pick a lesson. For the source:
 ```
 git clone https://github.com/chaupham1092/kiro-lab.git
 cd kiro-lab
 npm test
 ```
-Then follow `apps/academy/README.md`. [Replace the URL with your public repository link.]
+Then read `README.md`. [Add your name, the repository link and the demo video link.]
 
 *Written for the Kiroween 2026 hackathon.* [Add your name, the repository link and the demo video link.]

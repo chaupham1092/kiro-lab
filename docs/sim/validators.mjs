@@ -50,3 +50,19 @@ export function taskProblems(text) {
   if (!g || !Array.isArray(g.waves) || g.waves.length === 0) bad.push('the graph needs a json block with a non-empty waves list');
   return bad;
 }
+// Counts checkbox tasks in a tasks.md, ignoring code fences and the dependency graph: { top, optional, total }.
+export function countTasks(text) {
+  const at = text.search(/^## Task Dependency Graph\s*$/m);
+  const body = at === -1 ? text : text.slice(0, at);
+  let fence = false, top = 0, optional = 0, total = 0;
+  for (const line of body.split(/\r?\n/)) {
+    if (/^```/.test(line)) { fence = !fence; continue; }
+    if (fence) continue;
+    const m = /^(\s*)- \[[ x\-~]\](\*?)/.exec(line);
+    if (!m) continue;
+    total++;
+    if (m[1].length === 0) top++;
+    if (m[2]) optional++;
+  }
+  return { top, optional, total };
+}

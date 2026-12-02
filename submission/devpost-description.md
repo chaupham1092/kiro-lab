@@ -4,7 +4,7 @@ Items in [BRACKETS] are for you to fill in or confirm. Everything else is backed
 
 ---
 
-**Kiro Lab teaches first-time Kiro users by having them do each thing in a real Kiro window, then checking the result on disk and deleting every trace.** It is a lean Node.js skeleton (`skeleton/`, no dependencies) with two apps built on it: **Haunted Academy** (`apps/academy`, a linear course) and **The Exorcist's Casebook** (`apps/casebook`, broken Kiro setups to diagnose and fix). Category: Skeleton Crew.
+**Kiro Lab teaches first-time Kiro users with a web course that looks and behaves like Kiro, then lets them prove what they learned by doing it in a practice window.** It is a lean browser-based skeleton (`skeleton/`, no dependencies) with two apps built on it: **Haunted Academy** (`apps/academy`, a linear course) and **The Exorcist's Casebook** (`apps/casebook`, broken Kiro setups to diagnose and fix). Category: Skeleton Crew.
 
 ## The problem
 A new Kiro user meets specs, steering, hooks, agents and permissions in one afternoon. Several of those features can write to global settings, so trying them can leave things behind. People either skip features or leave a mess. Kiro Lab lets a learner try them safely and see proof that nothing stayed.
@@ -15,16 +15,15 @@ A new Kiro user meets specs, steering, hooks, agents and permissions in one afte
 - Anyone who wants to write "learn a tool by doing" lessons: a new pack is Markdown plus JSON.
 
 ## What it does
-- `lab start <unit>` builds a throwaway workspace and a `LESSON.md`. You open that folder in Kiro and follow the lesson.
-- `lab check` verifies the result on your disk. Checks the Lab cannot verify, such as what the model replied, are listed as evidence you supply, and the report counts verified and attested checks separately.
-- `lab clean` deletes the workspace. `lab check --clean` proves it is gone.
-- The Persistence Model: every lesson opens with a banner that says what it can change and how to undo it. `lab peek`, `snap`, `diff` and `restore` show whether your real Kiro home changed. `lab sandbox` prepares a disposable Kiro home. Restore is a dry run unless you add `--apply`.
-- Pip, a small ghost, guides you in the terminal. In the Casebook Pip is a ghost-hunter foreman.
-- Academy has six built lessons (first run, chat and undo, steering, specs, hooks, leave no trace). Casebook has three built cases (a misspelled hook trigger, a steering file with a blank line before the front matter, a spec whose task list breaks the format) and four planned.
-- A static copy of every lesson is in `docs/`, readable without installing anything.
+- One link opens the course. Each lesson explains first, then gives you a practice window that looks like Kiro: a file tree, an editor, a chat panel, and the Kiro panels for that lesson (steering, hooks, specs, footprint).
+- The practice chat is scripted, not AI. It reacts to the files you write in the page. It says so on the page.
+- Every exercise checks your work as you type. Pip hints without giving the answer. A Reset button clears the exercise.
+- Nothing is installed and nothing is written to your real Kiro home. The practice Kiro home is a read-only copy inside the page, except in lesson 05 where it is a writable practice copy.
+- Academy has six interactive lessons (first run, chat and undo, steering, specs, hooks, leave no trace). Casebook has three interactive cases (a misspelled hook trigger, a steering file with a blank line before the front matter, a spec whose task list breaks the format) and four planned.
+- Each lesson has an optional "Try it in real Kiro" checklist for learners who have Kiro installed.
 
 ## The skeleton and the seam
-The only extension point is a pack folder: `pack.json` plus unit folders. `lab new-pack` scaffolds one, and `lab lint` and `lab test-pack` prove it works (the starter must fail and the solution must pass, with the real Kiro home untouched). The Casebook was added without changing the engine in `skeleton/src/`. The steps for a third app are in `skeleton/docs/EXTENDING.md`; the walkthrough was run on a clean clone in about 12 seconds of run time.
+The only extension point is a pack folder: `pack.json` plus unit folders, each with `lesson.json`, `lesson.md` and `sim.json`. The simulator engine in `skeleton/web/` is browser-safe ES modules with no Node imports, no bundler and no network. `npm run build-site` copies the packs into `docs/` for GitHub Pages. `npm run lab -- new-pack` scaffolds a new app, and `lab lint` and `lab test-pack` prove a pack works. The Casebook was added without changing the simulator engine. Steps for a third app are in `skeleton/docs/EXTENDING.md`.
 
 ## How we used Kiro (full detail in KIRO_USAGE.md)
 - **Spec-driven development:** two specs in `.kiro/specs/`: `kiro-learning-skeleton` (requirements, design, tasks) and `lab-engine`. The tasks file is itself checked by the engine's `tasks-format` check in a test.
@@ -32,7 +31,7 @@ The only extension point is a pack folder: `pack.json` plus unit folders. `lab n
 - **Hooks:** `guard-global-kiro` (PreToolUse) blocks agent tools aimed at the real Kiro home. It fired in the IDE during the build. `lint-unit` (PostFileSave) lints lessons on save; its script is tested, but we did not see it fire in the IDE.
 - **Custom agents:** `lesson-author` (can write only under `apps/`, no shell) wrote most of the lesson content, and `lesson-reviewer` (read-only) and `tutor` (shipped to learners) exist as files.
 - **Saved prompts:** `new-unit` and `review-unit`.
-- **Property-based testing:** ten seeded-loop properties on the engine's invariants (path containment, clean is idempotent, diff and restore, check purity, undo is complete for every unit), inside 77 tests.
+- **Property-based testing:** seeded-loop properties on the engine's invariants and on the simulator's virtual files and checks, inside a test suite of more than 150 tests, including a playthrough audit of every lesson.
 - **Not used:** MCP servers, powers shipped in the project, the Kiro CLI, Kiro Crew. We say so rather than stretch the list.
 
 ## Honest limits
@@ -46,7 +45,7 @@ Kiro (IDE, specs, steering, hooks, custom agents, saved prompts), Node.js, JavaS
 
 ## Links to fill in
 - Repository: https://github.com/chaupham1092/kiro-lab
-- App URL: https://chaupham1092.github.io/kiro-lab/ (lesson site; the full interactive lab runs locally from the repo, see README)
+- App URL: https://chaupham1092.github.io/kiro-lab/ (the full interactive course, no login)
 - Demo video: [YouTube URL]
 - Test credentials: none needed.
 - Bonus blog and social posts: [URLs]

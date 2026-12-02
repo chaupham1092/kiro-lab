@@ -6,80 +6,295 @@
   "level": "L5",
   "scope": "P",
   "exercises": [
-    { "id": "ex1", "title": "Have Kiro write a small Quick Spec, read its three files, and tick one task box by hand", "scope": "P" }
+    {
+      "id": "ex1",
+      "title": "Have Kiro write a small Quick Spec, read its three files, and tick one task box by hand",
+      "scope": "P"
+    }
   ],
-  "surfaces": ["ide"],
+  "surfaces": [
+    "ide"
+  ],
   "minutes": 35,
   "requiresSandbox": false,
-  "mkdirs": [".kiro/specs", "evidence"],
+  "mkdirs": [
+    ".kiro/specs",
+    "evidence"
+  ],
   "kb": [
-    { "file": "05-specs.md", "section": "1", "label": "DOCS", "claim": "a spec is three reviewed Markdown documents kept in the project; it differs from vibe chat, Plan mode and steering" },
-    { "file": "05-specs.md", "section": "2", "label": "DOCS", "claim": "specs live in .kiro/specs/<name>/ with requirements.md or bugfix.md, design.md and tasks.md; many specs per repo; kebab-case names" },
-    { "file": "05-specs.md", "section": "2.1", "label": "VERIFIED-bundle", "claim": "Kiro creates a hidden .config.kiro file recording specType and workflowType" },
-    { "file": "05-specs.md", "section": "3", "label": "DOCS", "claim": "a spec is started from the Let's build screen, the agent picker in the chat input bar, or the plus button under Specs; CLI uses /spec new" },
-    { "file": "05-specs.md", "section": "4", "label": "DOCS", "claim": "Requirements-First and Design-First differ in order and use; the workflow is chosen at creation and cannot be switched" },
-    { "file": "05-specs.md", "section": "5", "label": "DOCS", "claim": "Quick Spec writes all three files in one pass with no approval stops, after clarifying questions" },
-    { "file": "05-specs.md", "section": "6", "label": "DOCS", "claim": "a bugfix spec uses bugfix.md with an Unchanged Behavior section" },
-    { "file": "05-specs.md", "section": "7", "label": "DOCS", "claim": "Plan mode is read-only, leaves no files, and its output lives in the conversation" },
-    { "file": "05-specs.md", "section": "9", "label": "VERIFIED-bundle", "claim": "the IDE's instructions define six EARS shapes; public docs show only the event-driven one; the format check does not read the wording" },
-    { "file": "05-specs.md", "section": "10.1", "label": "VERIFIED-bundle", "claim": "requirements.md needs a Requirements Document title, Introduction, Requirements and Acceptance Criteria headings; requirement headings use a colon" },
-    { "file": "05-specs.md", "section": "10.3", "label": "VERIFIED-bundle", "claim": "tasks.md uses checkbox tasks, lowercase x for done, an asterisk for optional, Requirements trace lines, and a Task Dependency Graph with waves that IDE 1.5.49 requires" },
-    { "file": "05-specs.md", "section": "11", "label": "DOCS", "claim": "Start task and Run all tasks; waves run one after another with tasks inside a wave running together; Run all skips optional tasks" },
-    { "file": "05-specs.md", "section": "12", "label": "DOCS", "claim": "Sync Files adds tasks for new requirements and can tick tasks the code already covers" },
-    { "file": "05-specs.md", "section": "13", "label": "DOCS", "claim": "property-based testing is IDE only and optional by default" },
-    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "1.2", "label": "DOCS", "claim": "the agent selector sits in the chat input bar; sessions start with the Default agent and a Let's build screen" },
-    { "file": "03-chat-modes-permissions-checkpoints.md", "section": "2", "label": "DOCS", "claim": "the Vibe and Spec picker no longer exists in IDE 1.x; Spec, Plan, Bug Fix and Quick Spec are built-in workflows" },
-    { "file": "11-permissions-sandbox-kiroignore.md", "section": "3.2", "label": "DOCS", "claim": "user permission rules live under the Kiro home settings folder; workspace rules live under workspace-roots, outside the repo" },
-    { "file": "11-permissions-sandbox-kiroignore.md", "section": "3.5", "label": "DOCS", "claim": "Always allow offers all workspaces, this workspace, or this session" },
-    { "file": "11-permissions-sandbox-kiroignore.md", "section": "4", "label": "DOCS", "claim": "an untrusted workspace does not load its project configuration; trust is stored outside the repo" },
-    { "file": "21-config-scopes-and-precedence.md", "section": "2", "label": "DOCS", "claim": "global scope is the Kiro home folder and can be moved with KIRO_HOME; specs have only a project form" }
+    {
+      "file": "05-specs.md",
+      "section": "1",
+      "label": "DOCS",
+      "claim": "a spec is three reviewed Markdown documents kept in the project; it differs from vibe chat, Plan mode and steering"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "2",
+      "label": "DOCS",
+      "claim": "specs live in .kiro/specs/<name>/ with requirements.md or bugfix.md, design.md and tasks.md; many specs per repo; kebab-case names"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "2.1",
+      "label": "VERIFIED-bundle",
+      "claim": "Kiro creates a hidden .config.kiro file recording specType and workflowType"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "3",
+      "label": "DOCS",
+      "claim": "a spec is started from the Let's build screen, the agent picker in the chat input bar, or the plus button under Specs; CLI uses /spec new"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "4",
+      "label": "DOCS",
+      "claim": "Requirements-First and Design-First differ in order and use; the workflow is chosen at creation and cannot be switched"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "5",
+      "label": "DOCS",
+      "claim": "Quick Spec writes all three files in one pass with no approval stops, after clarifying questions"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "6",
+      "label": "DOCS",
+      "claim": "a bugfix spec uses bugfix.md with an Unchanged Behavior section"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "7",
+      "label": "DOCS",
+      "claim": "Plan mode is read-only, leaves no files, and its output lives in the conversation"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "9",
+      "label": "VERIFIED-bundle",
+      "claim": "the IDE's instructions define six EARS shapes; public docs show only the event-driven one; the format check does not read the wording"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "10.1",
+      "label": "VERIFIED-bundle",
+      "claim": "requirements.md needs a Requirements Document title, Introduction, Requirements and Acceptance Criteria headings; requirement headings use a colon"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "10.3",
+      "label": "VERIFIED-bundle",
+      "claim": "tasks.md uses checkbox tasks, lowercase x for done, an asterisk for optional, Requirements trace lines, and a Task Dependency Graph with waves that IDE 1.5.49 requires"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "11",
+      "label": "DOCS",
+      "claim": "Start task and Run all tasks; waves run one after another with tasks inside a wave running together; Run all skips optional tasks"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "12",
+      "label": "DOCS",
+      "claim": "Sync Files adds tasks for new requirements and can tick tasks the code already covers"
+    },
+    {
+      "file": "05-specs.md",
+      "section": "13",
+      "label": "DOCS",
+      "claim": "property-based testing is IDE only and optional by default"
+    },
+    {
+      "file": "03-chat-modes-permissions-checkpoints.md",
+      "section": "1.2",
+      "label": "DOCS",
+      "claim": "the agent selector sits in the chat input bar; sessions start with the Default agent and a Let's build screen"
+    },
+    {
+      "file": "03-chat-modes-permissions-checkpoints.md",
+      "section": "2",
+      "label": "DOCS",
+      "claim": "the Vibe and Spec picker no longer exists in IDE 1.x; Spec, Plan, Bug Fix and Quick Spec are built-in workflows"
+    },
+    {
+      "file": "11-permissions-sandbox-kiroignore.md",
+      "section": "3.2",
+      "label": "DOCS",
+      "claim": "user permission rules live under the Kiro home settings folder; workspace rules live under workspace-roots, outside the repo"
+    },
+    {
+      "file": "11-permissions-sandbox-kiroignore.md",
+      "section": "3.5",
+      "label": "DOCS",
+      "claim": "Always allow offers all workspaces, this workspace, or this session"
+    },
+    {
+      "file": "11-permissions-sandbox-kiroignore.md",
+      "section": "4",
+      "label": "DOCS",
+      "claim": "an untrusted workspace does not load its project configuration; trust is stored outside the repo"
+    },
+    {
+      "file": "21-config-scopes-and-precedence.md",
+      "section": "2",
+      "label": "DOCS",
+      "claim": "global scope is the Kiro home folder and can be moved with KIRO_HOME; specs have only a project form"
+    }
   ],
   "uncertainDeps": [
-    { "id": "X13", "where": "facts-to-recheck.md section 1" },
-    { "id": "agents-perms-9", "where": "_recheck-agents-perms.md item 9" }
+    {
+      "id": "X13",
+      "where": "facts-to-recheck.md section 1"
+    },
+    {
+      "id": "agents-perms-9",
+      "where": "_recheck-agents-perms.md item 9"
+    }
   ],
   "ledger": [
-    { "id": "gw-trust", "kind": "incidental", "what": "Workspace trust record", "where": "<kiro home>/workspace-roots/<hash>/",
-      "undo": "run lab diff, then lab restore --apply --only <path> for the path it lists", "verifiedBy": "g1" },
-    { "id": "gw-chat", "kind": "incidental", "what": "Chat history", "where": "Kiro's own history storage",
-      "undo": "remove the conversation from Kiro's chat history yourself", "verifiedBy": "manual" }
+    {
+      "id": "gw-trust",
+      "kind": "incidental",
+      "what": "Workspace trust record",
+      "where": "<kiro home>/workspace-roots/<hash>/",
+      "undo": "run lab diff, then lab restore --apply --only <path> for the path it lists",
+      "verifiedBy": "g1"
+    },
+    {
+      "id": "gw-chat",
+      "kind": "incidental",
+      "what": "Chat history",
+      "where": "Kiro's own history storage",
+      "undo": "remove the conversation from Kiro's chat history yourself",
+      "verifiedBy": "manual"
+    }
   ],
   "checks": [
-    { "id": "s1", "kind": "verified", "type": "file-exists", "required": true, "path": ".kiro/specs/guestbook-greeter/requirements.md",
+    {
+      "id": "s1",
+      "kind": "verified",
+      "type": "file-exists",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/requirements.md",
       "say": "The spec has a requirements.md in .kiro/specs/guestbook-greeter",
-      "hint": "Ask Kiro for a Quick Spec named guestbook-greeter. If the folder has another name, ask Kiro to move it to .kiro/specs/guestbook-greeter." },
-    { "id": "s2", "kind": "verified", "type": "file-matches", "required": true, "path": ".kiro/specs/guestbook-greeter/requirements.md", "pattern": "\\bSHALL\\b",
+      "hint": "Ask Kiro for a Quick Spec named guestbook-greeter. If the folder has another name, ask Kiro to move it to .kiro/specs/guestbook-greeter."
+    },
+    {
+      "id": "s2",
+      "kind": "verified",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/requirements.md",
+      "pattern": "\\bSHALL\\b",
       "say": "requirements.md contains at least one SHALL sentence (the EARS style)",
-      "hint": "Ask Kiro to write the acceptance criteria as EARS sentences that use SHALL." },
-    { "id": "s3", "kind": "verified", "type": "file-exists", "required": true, "path": ".kiro/specs/guestbook-greeter/design.md",
+      "hint": "Ask Kiro to write the acceptance criteria as EARS sentences that use SHALL."
+    },
+    {
+      "id": "s3",
+      "kind": "verified",
+      "type": "file-exists",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/design.md",
       "say": "The spec has a design.md",
-      "hint": "A Quick Spec writes all three files. If design.md is missing, ask Kiro to finish the spec." },
-    { "id": "s4", "kind": "verified", "type": "file-exists", "required": true, "path": ".kiro/specs/guestbook-greeter/tasks.md",
+      "hint": "A Quick Spec writes all three files. If design.md is missing, ask Kiro to finish the spec."
+    },
+    {
+      "id": "s4",
+      "kind": "verified",
+      "type": "file-exists",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/tasks.md",
       "say": "The spec has a tasks.md",
-      "hint": "A Quick Spec writes all three files. If tasks.md is missing, ask Kiro to finish the spec." },
-    { "id": "s5", "kind": "verified", "type": "tasks-format", "required": true, "path": ".kiro/specs/guestbook-greeter/tasks.md",
+      "hint": "A Quick Spec writes all three files. If tasks.md is missing, ask Kiro to finish the spec."
+    },
+    {
+      "id": "s5",
+      "kind": "verified",
+      "type": "tasks-format",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/tasks.md",
       "say": "tasks.md uses checkbox tasks and has a Task Dependency Graph with waves",
-      "hint": "Read the lines under found. If it names a Task heading, ask Kiro to rewrite tasks.md with checkbox tasks. If the graph is missing, ask Kiro to add a Task Dependency Graph section." },
-    { "id": "s6", "kind": "verified", "type": "file-matches", "required": true, "path": ".kiro/specs/guestbook-greeter/tasks.md", "pattern": "^\\s*- \\[x\\] ", "flags": "m",
+      "hint": "Read the lines under found. If it names a Task heading, ask Kiro to rewrite tasks.md with checkbox tasks. If the graph is missing, ask Kiro to add a Task Dependency Graph section."
+    },
+    {
+      "id": "s6",
+      "kind": "verified",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/specs/guestbook-greeter/tasks.md",
+      "pattern": "^\\s*- \\[x\\] ",
+      "flags": "m",
       "say": "One task box in tasks.md is ticked with a lowercase x (you did this by hand)",
-      "hint": "Change the first task from - [ ] to - [x] with a lowercase x, and save the file." },
-    { "id": "s7", "kind": "verified", "type": "file-matches", "required": false, "path": ".kiro/specs/guestbook-greeter/tasks.md", "pattern": "^\\s*- \\[ \\]", "flags": "m",
+      "hint": "Change the first task from - [ ] to - [x] with a lowercase x, and save the file."
+    },
+    {
+      "id": "s7",
+      "kind": "verified",
+      "type": "file-matches",
+      "required": false,
+      "path": ".kiro/specs/guestbook-greeter/tasks.md",
+      "pattern": "^\\s*- \\[ \\]",
+      "flags": "m",
       "say": "At least one task is still unticked (you did not run the whole list)",
-      "hint": "This one is advice only. The lesson asks you not to run tasks, so some boxes should stay open." },
-    { "id": "a1", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/spec-reading.md", "pattern": "^Top-level tasks: *\\d+[\\s\\S]*^Optional tasks[^:\\n]*: *\\d+[\\s\\S]*^Tasks in the first wave[^:\\n]*: *\\d+", "flags": "m",
+      "hint": "This one is advice only. The lesson asks you not to run tasks, so some boxes should stay open."
+    },
+    {
+      "id": "a1",
+      "kind": "attested",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/spec-reading.md",
+      "pattern": "^Top-level tasks: *\\d+[\\s\\S]*^Optional tasks[^:\\n]*: *\\d+[\\s\\S]*^Tasks in the first wave[^:\\n]*: *\\d+",
+      "flags": "m",
       "say": "evidence/spec-reading.md gives the number of top-level tasks, optional tasks and tasks in the first wave (evidence you wrote)",
-      "hint": "Open tasks.md, count, and write a number after each of those three colons." },
-    { "id": "a2", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/spec-reading.md", "pattern": "^My first requirement uses the pattern[^:\\n]*: *(ubiquitous|event-driven|state-driven|unwanted event|optional feature|complex)\\b", "flags": "im",
+      "hint": "Open tasks.md, count, and write a number after each of those three colons."
+    },
+    {
+      "id": "a2",
+      "kind": "attested",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/spec-reading.md",
+      "pattern": "^My first requirement uses the pattern[^:\\n]*: *(ubiquitous|event-driven|state-driven|unwanted event|optional feature|complex)\\b",
+      "flags": "im",
       "say": "evidence/spec-reading.md names the EARS shape of your first requirement (evidence you wrote)",
-      "hint": "Write one of: ubiquitous, event-driven, state-driven, unwanted event, optional feature, complex." },
-    { "id": "a3", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/spec-reading.md", "pattern": "^The Specs list in the Kiro panel showed my spec[^:\\n]*: *(yes|no)\\b[\\s\\S]*^After I ticked a box by hand[^:\\n]*: *(yes|no|not sure)\\b", "flags": "im",
+      "hint": "Write one of: ubiquitous, event-driven, state-driven, unwanted event, optional feature, complex."
+    },
+    {
+      "id": "a3",
+      "kind": "attested",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/spec-reading.md",
+      "pattern": "^The Specs list in the Kiro panel showed my spec[^:\\n]*: *(yes|no)\\b[\\s\\S]*^After I ticked a box by hand[^:\\n]*: *(yes|no|not sure)\\b",
+      "flags": "im",
       "say": "evidence/spec-reading.md records what you saw in the Specs list and after ticking a box (evidence you wrote)",
-      "hint": "Write yes or no for the Specs list, and yes, no or not sure for the ticked box. Not sure is a fine answer." },
-    { "id": "a4", "kind": "attested", "type": "file-matches", "required": true, "path": "evidence/spec-reading.md", "pattern": "TODO", "negate": true,
+      "hint": "Write yes or no for the Specs list, and yes, no or not sure for the ticked box. Not sure is a fine answer."
+    },
+    {
+      "id": "a4",
+      "kind": "attested",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/spec-reading.md",
+      "pattern": "TODO",
+      "negate": true,
       "say": "evidence/spec-reading.md has no TODO left (evidence you wrote)",
-      "hint": "Every line still showing TODO needs your answer." },
-    { "id": "g1", "kind": "verified", "type": "snapshot-clean", "required": false, "classes": ["config", "trust"],
+      "hint": "Every line still showing TODO needs your answer."
+    },
+    {
+      "id": "g1",
+      "kind": "verified",
+      "type": "snapshot-clean",
+      "required": false,
+      "classes": [
+        "config",
+        "trust"
+      ],
       "say": "No config or trust files changed in your Kiro home since your snapshot (skipped if you took none)",
-      "hint": "Run lab diff to see which paths changed. A trust record for the lab folder is expected. A changed permissions file means you chose an Always button; the Clean up section shows how to undo it." }
+      "hint": "Run lab diff to see which paths changed. A trust record for the lab folder is expected. A changed permissions file means you chose an Always button; the Clean up section shows how to undo it."
+    }
   ]
 }

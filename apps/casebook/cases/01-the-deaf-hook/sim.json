@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "panels": [
+    "explorer",
+    "hooks"
+  ],
+  "files": {
+    ".kiro/hooks/crypt-greeter.json": "{\n  \"version\": \"v1\",\n  \"hooks\": [\n    {\n      \"name\": \"crypt-door-log\",\n      \"description\": \"Should add a line to crypt-heard.log every time a message is sent to Kiro\",\n      \"trigger\": \"PromptSubmit\",\n      \"action\": { \"type\": \"command\", \"command\": \"echo heard >> crypt-heard.log\" },\n      \"timeout\": 10\n    },\n    {\n      \"name\": \"crypt-bell\",\n      \"description\": \"Adds a line to crypt-bell.log when Kiro finishes a turn\",\n      \"trigger\": \"Stop\",\n      \"action\": { \"type\": \"command\", \"command\": \"echo bell >> crypt-bell.log\" },\n      \"timeout\": 10\n    }\n  ]\n}\n",
+    "evidence/README.txt": "Evidence folder for case 01.\n\nCreate diagnosis.txt here and write one or two sentences: which field was wrong, and what the right value is.\nOptional: create observation.txt and write what you saw when you ran the experiment in the Investigate section.\n"
+  },
+  "home": {},
+  "open": [
+    ".kiro/hooks/crypt-greeter.json"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Open .kiro/hooks/crypt-greeter.json. For each hook ask: is version right, is the trigger on the list of sixteen, is the action complete?"
+    },
+    {
+      "id": "t2",
+      "text": "Open the Hooks view. One hook carries a trigger Kiro does not know. The editor line under the file says the JSON is fine and the format check passes: that is the trap."
+    },
+    {
+      "id": "t3",
+      "text": "Send any short message in the chat. Read the Agent hooks output under the reply: the door hook is silent and the bell hook ran. Look in the explorer for crypt-heard.log: it is not there."
+    },
+    {
+      "id": "t4",
+      "text": "Fix exactly one word: change the trigger of crypt-door-log to the correct JSON name for \"a message was sent\". Leave the command and the second hook alone."
+    },
+    {
+      "id": "t5",
+      "text": "Create evidence/diagnosis.txt and write one or two sentences: which field was wrong, and what the right value is."
+    },
+    {
+      "id": "t6",
+      "text": "Send another message. crypt-heard.log should now appear in the explorer."
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "type": "file-exists",
+      "required": true,
+      "path": ".kiro/hooks/crypt-greeter.json",
+      "say": "The hook file crypt-greeter.json is still in .kiro/hooks",
+      "hint": "The ghost lives inside that file. Do not move or delete it; repair it in place."
+    },
+    {
+      "id": "c2",
+      "type": "hook-schema",
+      "required": true,
+      "path": ".kiro/hooks/crypt-greeter.json",
+      "say": "Every hook in crypt-greeter.json uses a trigger from Kiro's documented list",
+      "hint": "Read the line under the editor: it names the hook and the trigger that is not on the list. Compare it with the list in Field notes."
+    },
+    {
+      "id": "c3",
+      "type": "json-equals",
+      "required": true,
+      "path": ".kiro/hooks/crypt-greeter.json",
+      "pointer": "/hooks/0/trigger",
+      "value": "UserPromptSubmit",
+      "say": "The first hook (crypt-door-log) fires on UserPromptSubmit, the moment you send a message",
+      "hint": "The first hook is meant to react to a sent message. The JSON name for that event is UserPromptSubmit, spelled exactly like that."
+    },
+    {
+      "id": "c4",
+      "type": "json-equals",
+      "required": true,
+      "path": ".kiro/hooks/crypt-greeter.json",
+      "pointer": "/hooks/0/action/command",
+      "value": "echo heard >> crypt-heard.log",
+      "say": "The first hook still runs the original command, echo heard >> crypt-heard.log",
+      "hint": "The command was fine. Put it back exactly as it was; only the trigger needed repair."
+    },
+    {
+      "id": "c5",
+      "type": "json-equals",
+      "required": true,
+      "path": ".kiro/hooks/crypt-greeter.json",
+      "pointer": "/hooks/1/trigger",
+      "value": "Stop",
+      "say": "The second hook (crypt-bell) is untouched and still fires on Stop",
+      "hint": "Stop was already a valid name. Leave the second hook alone."
+    },
+    {
+      "id": "c6",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/diagnosis.txt",
+      "pattern": "trigger",
+      "flags": "i",
+      "say": "evidence/diagnosis.txt holds your diagnosis and mentions the trigger",
+      "hint": "Create evidence/diagnosis.txt and write one or two sentences: which field was wrong and what the right value is."
+    },
+    {
+      "id": "c7",
+      "type": "file-exists",
+      "required": false,
+      "path": "crypt-heard.log",
+      "say": "crypt-heard.log exists: the door hook now listens (advice, the practice wrote it for the hook)",
+      "hint": "Send a message in the chat after the fix. The practice adds the line the hook would have written."
+    }
+  ],
+  "chat": {
+    "fallback": "Hello from the practice chat. Watch the Agent hooks output under this reply.",
+    "commandEffects": {
+      "echo heard >> crypt-heard.log": {
+        "append": {
+          "path": "crypt-heard.log",
+          "text": "heard\n"
+        }
+      },
+      "echo bell >> crypt-bell.log": {
+        "append": {
+          "path": "crypt-bell.log",
+          "text": "bell\n"
+        }
+      }
+    },
+    "rules": []
+  }
+}

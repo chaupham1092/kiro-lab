@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "panels": [
+    "explorer",
+    "steering"
+  ],
+  "files": {
+    ".kiro/steering/crypt-loud.md": "---\ninclusion: always\n---\n# Loud rule\nStart every answer with the exact line: CRYPT-LOUD\n",
+    ".kiro/steering/crypt-quiet.md": "\n---\ninclusion: manual\n---\n# Quiet rule\nWhen this file is included, end the answer with the exact line: CRYPT-QUIET\n",
+    "evidence/README.txt": "Evidence folder for case 02.\n\nCreate diagnosis.txt here and write one or two sentences: what was wrong with crypt-quiet.md, and how you fixed it.\nOptional: create observation.txt and write what you saw when you ran the experiment in the Investigate section.\n",
+    "guestbook.md": "# Crypt guestbook\n\n- Mina visited on Monday and left a candle.\n- Otto visited on Tuesday and left a note about the draught.\n- Someone with no name visited at midnight and left nothing.\n"
+  },
+  "home": {},
+  "open": [
+    ".kiro/steering/crypt-quiet.md"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "text": "Open .kiro/steering/crypt-loud.md and then crypt-quiet.md. In which line does the first --- sit in each file? The editor has no line numbers here: look for an empty first line."
+    },
+    {
+      "id": "t2",
+      "text": "Open the Steering view. crypt-loud is always. crypt-quiet is shown as not applied, with a reason."
+    },
+    {
+      "id": "t3",
+      "text": "Send: #crypt-quiet In one sentence, what is this folder for? The reply has CRYPT-LOUD but no CRYPT-QUIET: you called the rule and it stayed silent."
+    },
+    {
+      "id": "t4",
+      "text": "Repair crypt-quiet.md so that --- is the first thing in the file. Change nothing else in it, and do not touch crypt-loud.md."
+    },
+    {
+      "id": "t5",
+      "text": "Send the same question again. Now the reply also carries CRYPT-QUIET."
+    },
+    {
+      "id": "t6",
+      "text": "Create evidence/diagnosis.txt and write one or two sentences: what was wrong at the top of crypt-quiet.md and how you fixed it."
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "type": "file-exists",
+      "required": true,
+      "path": ".kiro/steering/crypt-quiet.md",
+      "say": "The steering file crypt-quiet.md is still in .kiro/steering",
+      "hint": "Repair the file in place. Do not rename or delete it."
+    },
+    {
+      "id": "c2",
+      "type": "front-matter",
+      "required": true,
+      "path": ".kiro/steering/crypt-quiet.md",
+      "equals": {
+        "inclusion": "manual"
+      },
+      "say": "crypt-quiet.md starts with --- on its very first line and says inclusion: manual",
+      "hint": "Something sits before the first ---. Open the file and look at the very first line: it should be the three dashes."
+    },
+    {
+      "id": "c3",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/steering/crypt-quiet.md",
+      "pattern": "CRYPT-QUIET",
+      "say": "crypt-quiet.md still contains its rule marker CRYPT-QUIET",
+      "hint": "Repair the top of the file only. The rule sentence must stay."
+    },
+    {
+      "id": "c4",
+      "type": "front-matter",
+      "required": true,
+      "path": ".kiro/steering/crypt-loud.md",
+      "equals": {
+        "inclusion": "always"
+      },
+      "say": "The healthy file crypt-loud.md still starts with --- and says inclusion: always",
+      "hint": "That file was fine. Put it back as it was: --- on line 1 and inclusion: always."
+    },
+    {
+      "id": "c5",
+      "type": "file-matches",
+      "required": true,
+      "path": ".kiro/steering/crypt-loud.md",
+      "pattern": "CRYPT-LOUD",
+      "say": "crypt-loud.md still contains its rule marker CRYPT-LOUD",
+      "hint": "Leave the healthy file alone."
+    },
+    {
+      "id": "c6",
+      "type": "file-matches",
+      "required": true,
+      "path": "evidence/diagnosis.txt",
+      "pattern": "blank|first|before|line",
+      "flags": "i",
+      "say": "evidence/diagnosis.txt holds your diagnosis and mentions what sat before the first ---",
+      "hint": "Create evidence/diagnosis.txt and write one or two sentences: what was wrong at the top of crypt-quiet.md and how you fixed it."
+    }
+  ],
+  "chat": {
+    "markers": "CRYPT-[A-Z]+",
+    "startMarkers": "CRYPT-LOUD",
+    "fallback": "This practice chat knows one question: In one sentence, what is this folder for? Add #crypt-quiet in front to call the quiet rule.",
+    "rules": [
+      {
+        "match": "one sentence|what is this folder",
+        "say": "It is a small crypt guestbook with notes from visitors."
+      }
+    ]
+  },
+  "voice": {
+    "start": "Pip: Foreman Pip here. The haunted workspace is ready. Gloves on, lights low.",
+    "pass": "Pip: Case closed. Every required check passed, and the haunting is over.",
+    "fail": "Pip: The ghost is still in there, and it is smirking. Read the clues above, fix one thing, and run lab check again.",
+    "clean": "Pip: Workspace removed. No ghosts, no mess."
+  }
+}
