@@ -50,7 +50,7 @@ Assumptions (marked for the design review):
 6. THE Check yourself section SHALL contain at least two reflection questions whose answers are hidden in a collapsible block, so that understanding is checked after practice and never before.
 7. THE Lab SHALL NOT start a unit with a question, quiz or check as its first content.
 
-### Requirement 2: Interactivity inside Kiro, with a fallback
+### Requirement 2: Interactivity inside Kiro, with a fallback (builders only)
 
 **User Story:** As a learner, I want to do each exercise in a real Kiro window, so that I learn by doing the actual thing.
 
@@ -90,7 +90,7 @@ Assumptions (marked for the design review):
 7. WHERE a feature is account or cloud level (A), THE unit SHALL explain it and SHALL NOT include an exercise that changes account state.
 8. THE curriculum SHALL state, with a source, which actions write global state, including: "Always allow" in a permission prompt (user file `~/.kiro/settings/permissions.yaml`, or a per-workspace file under `~/.kiro/workspace-roots/`), workspace trust records, global steering, hooks, agents and skills, user `mcp.json`, installed powers, memory, chat sessions, and `/agent create` defaulting to the global folder.
 
-### Requirement 5: Project-scoped lab with a tested undo
+### Requirement 5: Project-scoped lab with a tested undo (builders only)
 
 **User Story:** As a learner, I want one command that removes everything a lesson created, so that I can try things freely.
 
@@ -103,7 +103,7 @@ Assumptions (marked for the design review):
 6. WHEN the learner runs `lab check --clean`, THE Lab SHALL verify that the workspace is gone, that progress remains, and that each ledger entry's `verifiedBy` check passes, and SHALL list any residue.
 7. THE root `.gitignore` SHALL ignore `.lab/` and `node_modules/` and SHALL NOT ignore `.kiro`.
 
-### Requirement 6: Read-only look, snapshot, diff and restore
+### Requirement 6: Read-only look, snapshot, diff and restore (builders only)
 
 **User Story:** As a learner, I want to see exactly what an exercise changed in my Kiro settings and put it back, so that I stay in control of my setup.
 
@@ -118,7 +118,7 @@ Assumptions (marked for the design review):
 8. THE Lab SHALL resolve Kiro home with the same rule Kiro documents: use `KIRO_HOME` only if it is absolute, is not a filesystem root and is not the user's home or an ancestor of it; otherwise use `~/.kiro`.
 9. EXCEPT for `restore --apply`, THE Lab SHALL leave every file under Kiro home unchanged.
 
-### Requirement 7: Sandbox profile (opt-in)
+### Requirement 7: Sandbox profile (opt-in) (builders only)
 
 **User Story:** As a learner who wants to try a global feature, I want to run Kiro against a throwaway home folder, so that global writes land somewhere I can delete.
 
@@ -212,6 +212,92 @@ Assumptions (marked for the design review):
 2. THE repository SHALL be created and committed on or after Oct 30, 2026 with a clean history.
 3. THE submission SHALL provide a working-demo link: a GitHub Pages textbook site built by `lab build-site` if time allows, and otherwise the public repository URL with the demo video.
 4. THE demo video SHALL be under three minutes and SHALL show a lesson being done in Kiro, the Persistence Model (snapshot, diff, restore), the skeleton seam, and the second application being created from a spec.
+
+## Web Simulator Requirements (added 2026-12-01)
+
+Why: the first-time learner path through a terminal, Git, Node and the `lab` commands was found too confusing (see `build-log.md`, 2026-12-01). The learner path is now a web page that mimics Kiro. Requirements 2 and 5 to 7 describe the command-line tool, which stays in the repository as a builder tool ("builders only"). Requirements 1 and 8 apply unchanged to the web lessons.
+
+Terms: **Simulator** is the browser engine in `skeleton/web/`. **Practice window** is the drawn Kiro-like area on a lesson page. **`sim.json`** is the unit file that describes a practice window.
+
+### Requirement 16: Web simulator is the learner path
+
+**User Story:** As a first-time learner, I want to finish every lesson in my browser, so that I need no install before I reach Kiro itself.
+
+#### Acceptance Criteria
+
+1. THE site SHALL let a learner finish every built unit using only a browser, with no install, terminal, Git, Node or account.
+2. WHEN a page loads from `https://<owner>.github.io/kiro-lab/` or from a local static server, THE page SHALL work with relative URLs only.
+3. THE site SHALL make no network request at run time other than loading its own files.
+
+### Requirement 17: Lesson page structure
+
+**User Story:** As a learner, I want to read the idea before I practise, so that the exercise makes sense.
+
+#### Acceptance Criteria
+
+1. THE lesson page SHALL show the teaching sections (Why this matters, The idea or Field notes, Worked example) before the practice window.
+2. WHEN a unit has a practice, THE page SHALL show the practice window after the teaching text and before Check yourself.
+3. THE page SHALL end with folded answers and an optional "Try it in real Kiro" checklist that contains no command-line commands.
+
+### Requirement 18: Simulated Kiro window
+
+**User Story:** As a learner, I want the practice to look and feel like Kiro, so that what I learn carries over.
+
+#### Acceptance Criteria
+
+1. THE practice window SHALL show an activity bar, a file explorer, a tabbed editor and a chat panel, plus the Kiro panels the unit lists.
+2. THE window SHALL be operable by keyboard and SHALL have a text label for every control.
+3. THE window SHALL state that it is a practice simulator and SHALL use no Kiro logo or trademarked artwork.
+
+### Requirement 19: Checks in the browser
+
+**User Story:** As a learner, I want instant feedback on my files, so that I can fix one thing at a time.
+
+#### Acceptance Criteria
+
+1. WHEN the learner changes a simulated file, THE simulator SHALL re-run the unit's checks on the simulated files.
+2. IF a required check fails, THEN THE page SHALL show Pip's hint for that check.
+3. WHEN every required check passes, THE page SHALL show Pip's pass message and record the unit as done.
+
+### Requirement 20: Scripted chat
+
+**User Story:** As a learner, I want the practice chat to react to the files I wrote, so that I see why a setting matters, without any account or key.
+
+#### Acceptance Criteria
+
+1. THE chat SHALL answer from prepared rules and the simulated files only, without AI, keys or network.
+2. WHEN a steering file is `always` with valid front matter, THE reply SHALL include that file's marker; WHEN a `manual` file is not referenced with `#name` or `/name`, THE reply SHALL NOT include its marker.
+3. THE same files and prompt SHALL give the same reply.
+4. WHERE the knowledge base marks a behaviour UNCERTAIN, THE simulator SHALL NOT present it as certain and the lesson SHALL say it is untested.
+
+### Requirement 21: Pack format seam
+
+**User Story:** As a pack author, I want a new course to be new files only, so that I never edit the engine.
+
+#### Acceptance Criteria
+
+1. THE simulator SHALL read each unit from `lesson.md`, `lesson.json` and `sim.json` only.
+2. WHEN a new `apps/<name>/pack.json` with units is added, THE site builder SHALL publish its section without edits under `skeleton/`.
+3. IF a `sim.json` is invalid, THEN THE site builder SHALL fail with the file name and the reason.
+
+### Requirement 22: Persistence in the browser
+
+**User Story:** As a learner, I want to leave nothing behind, so that practising is safe.
+
+#### Acceptance Criteria
+
+1. THE simulator SHALL store progress and file edits only in the browser's `localStorage`.
+2. WHEN the learner presses Reset, THE simulator SHALL clear that unit's stored state and restore the starting files.
+3. THE simulator SHALL NOT read or write the learner's real Kiro home.
+
+### Requirement 23: Two apps, two sections
+
+**User Story:** As a judge or a learner, I want to open each application on its own, so that the skeleton's versatility is visible.
+
+#### Acceptance Criteria
+
+1. THE site SHALL publish Academy (units 00 to 05) at `/academy/` and Casebook (cases 01 to 03 built; 04 to 07 listed as planned) at `/casebook/`, each with its own index page.
+2. THE home page SHALL link both sections and the builders page.
 
 ## Non-Functional Requirements
 

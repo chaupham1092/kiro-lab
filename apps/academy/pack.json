@@ -5,6 +5,7 @@
   "knowledgeBase": "../../.kiro/reference/kiro-knowledge",
   "unitsDir": "lessons",
   "navigation": "linear",
+  "site": { "blurb": "A linear course for first-time Kiro users. Six lessons, one after the other, from your first run to leaving no trace.", "kind": "Lesson", "plural": "Lessons" },
   "unitTypes": {
     "lesson": ["Why this matters", "The idea", "Worked example", "Your turn",
                "Check yourself", "Clean up", "Where this touches your Kiro settings", "Sources"]

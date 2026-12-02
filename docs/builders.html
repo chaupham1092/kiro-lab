@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For builders | Kiro Lab</title>
+<meta name="description" content="Kiro Lab: learn Kiro by doing, and leave nothing behind.">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="brand" href="index.html">Kiro Lab</a>
+<nav aria-label="Site"><a href="academy/index.html">Academy</a> <a href="casebook/index.html">Casebook</a> <a href="builders.html">For builders</a></nav>
+</header>
+<main id="main">
+<h1>For builders</h1>
+<p class="lead">Kiro Lab is a small skeleton: a browser simulator engine plus a lesson-pack format. A new course is new files. You do not edit the engine.</p>
+<h2>What is in the skeleton</h2>
+<ul>
+<li><code>skeleton/web/</code>: the simulator. A virtual file tree, the checks, a scripted chat, pack validation, browser progress storage, and the window UI. Plain ES modules, no dependencies, no network.</li>
+<li><code>skeleton/tools/build-site.mjs</code>: builds this site into <code>docs/</code> from every <code>apps/*/pack.json</code>.</li>
+<li><code>skeleton/src/</code>: the older command-line tool (<code>lab</code>). It lints packs and runs the same unit files on a real computer. It is no longer the learner path.</li>
+</ul>
+<h2>A unit is three files</h2>
+<ul>
+<li><code>lesson.md</code>: the teaching text, with <code>{{practice}}</code> where the practice window goes.</li>
+<li><code>lesson.json</code>: title, scope, sources and the unit's Kiro facts.</li>
+<li><code>sim.json</code>: the practice window. Starting files, tasks, checks with hints, and the prepared chat rules.</li>
+</ul>
+<h2>Add a course in about ten minutes</h2>
+<ol>
+<li>Copy an app folder under <code>apps/</code> and edit its <code>pack.json</code> (title, units, voice, and the <code>site</code> blurb).</li>
+<li>Write each unit's three files. Use the checks listed in <code>skeleton/web/checks.mjs</code>.</li>
+<li>Run <code>npm test</code>, then <code>npm run build-site</code>. The new section appears in <code>docs/</code>.</li>
+</ol>
+<p class="meta">Requires Node.js 18 or newer for the build and the tests only. Learners need nothing.</p>
+
+</main>
+<footer>Nothing in the Lab is permanent. MIT licensed.</footer>
+
+</body>
+</html>

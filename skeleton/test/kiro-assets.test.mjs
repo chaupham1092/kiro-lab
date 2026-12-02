@@ -67,11 +67,13 @@ test('the Your turn section of every built unit says how to open the formatted v
   for (const dir of packs) {
     const pack = readJson(path.join(dir, 'pack.json'));
     for (const u of pack.units.filter((x) => x.status === 'built')) {
-      const md = fs.readFileSync(path.join(dir, pack.unitsDir || 'lessons', u.id, 'lesson.md'), 'utf8');
+      const unitDir = path.join(dir, pack.unitsDir || 'lessons', u.id);
+      if (fs.existsSync(path.join(unitDir, 'sim.json'))) continue; // web lessons have no local preview step
+      const md = fs.readFileSync(path.join(unitDir, 'lesson.md'), 'utf8');
       const turn = md.split(/^## /m).find((s) => s.startsWith('Your turn')) || '';
       assert.ok(turn.includes('Open Preview') && turn.includes('Ctrl+Shift+V'), dir + ' ' + u.id);
       seen++;
     }
   }
-  assert.ok(seen >= 10);
+  assert.ok(seen >= 9);
 });

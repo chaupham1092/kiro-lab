@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "panels": ["explorer", "steering"],
+  "files": {
+    "guestbook.md": "# The Crypt Guestbook\n\nVisitors to the crypt sign here. Please be polite to the ghosts.\n\n- Mina: \"Lovely cobwebs. Five stars.\"\n- Teodor: \"The third step creaks. Is that on purpose?\"\n- Pip: \"Yes. It is a feature.\"\n"
+  },
+  "home": {
+    "steering/unrelated.md": "my global rule\n"
+  },
+  "open": ["guestbook.md"],
+  "tasks": [
+    { "id": "t1", "text": "In the explorer, press New file and create .kiro/steering/crypt-always.md. Type the first block from the worked example (without the file-name line)." },
+    { "id": "t2", "text": "Create .kiro/steering/crypt-manual.md the same way, with the second block." },
+    { "id": "t3", "text": "In the chat, send: In one sentence, what is this folder for? The reply should end with CRYPT-ALWAYS. Press Save reply under it." },
+    { "id": "t4", "text": "Send: #crypt-manual In one sentence, what is this folder for? The reply should also contain CRYPT-MANUAL, above CRYPT-ALWAYS. Press Save reply under it." },
+    { "id": "t5", "text": "Optional: open the Kiro view in the activity bar and look at the Steering list. Then break crypt-always.md on purpose (add a blank line before the first ---), ask again, and watch the marker disappear." }
+  ],
+  "checks": [
+    { "id": "s1", "type": "file-exists", "required": true, "path": ".kiro/steering/crypt-always.md",
+      "say": "A steering file named crypt-always.md exists in .kiro/steering",
+      "hint": "Press New file in the explorer and type the path .kiro/steering/crypt-always.md." },
+    { "id": "s2", "type": "front-matter", "required": true, "path": ".kiro/steering/crypt-always.md", "equals": { "inclusion": "always" },
+      "say": "crypt-always.md starts with --- on its very first line and says inclusion: always",
+      "hint": "The --- line must be the first thing in the file: no blank line or space before it. Then write inclusion: always, then a second ---." },
+    { "id": "s3", "type": "file-matches", "required": true, "path": ".kiro/steering/crypt-always.md", "pattern": "CRYPT-ALWAYS",
+      "say": "crypt-always.md contains the marker CRYPT-ALWAYS",
+      "hint": "Copy the rule sentence from the worked example exactly." },
+    { "id": "s4", "type": "file-exists", "required": true, "path": ".kiro/steering/crypt-manual.md",
+      "say": "A steering file named crypt-manual.md exists in .kiro/steering",
+      "hint": "Create it next to crypt-always.md." },
+    { "id": "s5", "type": "front-matter", "required": true, "path": ".kiro/steering/crypt-manual.md", "equals": { "inclusion": "manual" },
+      "say": "crypt-manual.md starts with --- on its very first line and says inclusion: manual",
+      "hint": "Same rule as before: --- must be the first line. The word after inclusion: is manual." },
+    { "id": "s6", "type": "file-matches", "required": true, "path": ".kiro/steering/crypt-manual.md", "pattern": "CRYPT-MANUAL",
+      "say": "crypt-manual.md contains the marker CRYPT-MANUAL",
+      "hint": "Copy the rule sentence from the worked example exactly." },
+    { "id": "s7", "type": "file-matches", "required": true, "path": "evidence/always-reply.txt", "pattern": "CRYPT-ALWAYS",
+      "say": "evidence/always-reply.txt holds a saved reply that contains CRYPT-ALWAYS",
+      "hint": "Send the plain question in the chat, then press Save reply. If the reply has no marker, check that crypt-always.md starts with --- on line 1." },
+    { "id": "s8", "type": "file-matches", "required": true, "path": "evidence/manual-reply.txt", "pattern": "CRYPT-MANUAL",
+      "say": "evidence/manual-reply.txt holds a saved reply to the #crypt-manual question that contains CRYPT-MANUAL",
+      "hint": "Send the question that starts with #crypt-manual, then press Save reply. If the marker is missing, check crypt-manual.md." },
+    { "id": "s9", "type": "file-matches", "required": false, "path": "evidence/always-reply.txt", "pattern": "CRYPT-MANUAL", "negate": true,
+      "say": "The plain reply does not contain CRYPT-MANUAL (the manual rule stayed asleep)",
+      "hint": "If the plain reply has CRYPT-MANUAL, you typed #crypt-manual in that question. This one is advice only." },
+    { "id": "s10", "type": "home-unchanged", "required": false,
+      "say": "The practice copy of your Kiro home folder is unchanged (the lesson stayed project-only)",
+      "hint": "Press Reset to restore the practice home." }
+  ],
+  "chat": {
+    "markers": "CRYPT-[A-Z]+",
+    "fallback": "This practice chat only knows the questions in the lesson. Try: In one sentence, what is this folder for?",
+    "rules": [
+      { "match": "quote|which line", "noMarkers": true, "say": "The included rules ask me to end replies with: {{markers}}." },
+      { "match": "create|steering file", "noMarkers": true, "say": "This practice chat cannot write files. Use New file in the explorer and type the file as in the worked example. Real Kiro would write it for you and show a review." },
+      { "match": "one sentence|what is this folder", "say": "It holds a short guestbook with notes from visitors to the crypt." }
+    ],
+    "saveTo": [
+      { "path": "evidence/manual-reply.txt", "whenReferenced": true },
+      { "path": "evidence/always-reply.txt" }
+    ]
+  }
+}

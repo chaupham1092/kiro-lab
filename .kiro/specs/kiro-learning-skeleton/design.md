@@ -562,6 +562,41 @@ For any fake Kiro home tree, running `peek`, `snap`, `diff`, `check`, `lint` and
 For every unit in a pack, start, then solution overlay, then `lab clean` leaves no workspace, keeps progress, and leaves a fake Kiro home hash-identical to before.
 **Validates: Requirements 5.5, 5.6**
 
+## Web Simulator (requirements 16 to 23)
+
+The learner path is a static site that mimics Kiro. The command-line engine in `skeleton/src/` stays for builders. Both read the same unit files.
+
+### Modules
+
+`skeleton/web/*.mjs` is browser-safe: no Node imports, relative imports with `.mjs` extensions, so the same files run under `node --test` and in the browser. `build-site` copies the folder to `docs/sim/`.
+
+| Module | Job |
+|---|---|
+| `vfs.mjs` | Virtual file tree: write, read, remove, list, tree, path normalising (no `..`, no absolute paths), a read-only fake Kiro home, snapshot and diff, JSON round trip |
+| `frontmatter.mjs` | Front matter reader (moved from `skeleton/src/`, which re-exports it) |
+| `validators.mjs` | Pure hook-schema, tasks-format and JSON-pointer helpers shared with `skeleton/src/checks.mjs` |
+| `checks.mjs` | `runChecks(vfs, checks, ctx)`: same check types and field names as `lesson.json`, plus `home-unchanged` |
+| `chat.mjs` | Scripted chat: which steering files apply (always, plus manual files named with `#name` or `/name`), prepared reply, marker lines, a "what Kiro received" note list |
+| `pack.mjs` | `validateSimPack(sim)`: clear error text for a bad `sim.json` |
+| `progress.mjs` | Progress and file edits in `localStorage` (injected storage, never throws) |
+| `ui/*.mjs`, `sim.css` | DOM only: shell (activity bar, explorer, tabbed editor, chat, status line), Steering panel, lesson page wiring |
+
+### `sim.json` (next to `lesson.json` and `lesson.md`)
+
+Keys: `format` (1), `panels` (list from `explorer`, `steering`), `files` (starting project files), `home` (fake Kiro home files, read-only), `open` (tabs to open), `tasks` (`id`, `text`), `checks` (same shape as `lesson.json` checks, `hint` required), `chat` (`markers` regex, `fallback`, `rules` with `match` and `say`, optional `saveTo`). `lesson.md` keeps the section order of Requirement 1 and marks the practice window with `{{practice}}`. A separate file keeps `lint` for `lesson.json` unchanged.
+
+### Pages
+
+`docs/index.html`, `docs/builders.html`, `docs/<app>/index.html`, `docs/<app>/<unit>.html`, `docs/<app>/<unit>.sim.json`, `docs/sim/` (engine), `docs/style.css`. All links are relative. The builder finds apps by reading `apps/*/pack.json`.
+
+### Honesty rules
+
+The chat is scripted and deterministic and says so in a fixed banner. Every behaviour the knowledge base marks UNCERTAIN is shown as untested or not simulated. Real Kiro replies vary and steering is guidance, so a real reply may omit a marker.
+
+### Properties (seeded loops)
+
+Virtual paths never escape the root; write then read round trips; a snapshot followed by no change gives an empty diff; chat replies are deterministic and a manual marker never appears without a reference; `runChecks` is pure; saving and loading progress round trips and never throws on a failing storage.
+
 ## Testing Strategy
 
 - **Unit tests** (`node --test "skeleton/test/*.test.mjs"`; a bare directory argument such as `node --test skeleton/test` fails on Node 22, so the script uses a glob): schema validators, front-matter parser edge cases (BOM, CRLF, empty block, quoted values), each check type, render output (banner first, checklist only after practice), classification of Kiro-home paths, the guard script's stdin contract.

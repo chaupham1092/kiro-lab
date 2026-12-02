@@ -5,6 +5,7 @@
   "knowledgeBase": "../../.kiro/reference/kiro-knowledge",
   "unitsDir": "cases",
   "navigation": "free",
+  "site": { "blurb": "Broken Kiro setups to diagnose. Read the clues, find why the hook, rule or spec stays silent, and fix it. Take the cases in any order.", "kind": "Case", "plural": "Cases" },
   "unitTypes": {
     "lesson": ["Why this matters", "Field notes", "The scene", "Investigate", "Your turn",
                "Check yourself", "Clean up", "Where this touches your Kiro settings", "Sources"]

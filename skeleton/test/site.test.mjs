@@ -18,18 +18,28 @@ test('every built unit has a page, plus home and both app indexes', () => {
   }
   assert.ok(files.includes('index.html'));
 });
-test('pages are accessible and self-contained: lang, one h1, no scripts, relative links that resolve', () => {
+test('pages are accessible and self-contained: lang, one h1, only the module script from sim/, relative links that resolve', () => {
   for (const f of htmlFiles) {
     const t = fs.readFileSync(path.join(out, f), 'utf8');
     assert.match(t, /<html lang="en">/, f);
     assert.equal((t.match(/<h1[ >]/g) || []).length, 1, `${f} h1 count`);
-    assert.doesNotMatch(t, /<script/, f);
+    for (const m of t.matchAll(/<script[^>]*>/g)) assert.match(m[0], /^<script type="module" src="(\.\.\/)?sim\/ui\/lesson-page\.mjs">$/, `${f}: unexpected script`);
+    if (t.includes('data-sim=')) assert.match(t, /sim\/ui\/lesson-page\.mjs/, f);
     for (const m of t.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
       if (/^https?:/.test(m[1])) continue;
       assert.ok(!m[1].startsWith('/'), `${f}: absolute link ${m[1]}`);
       assert.ok(fs.existsSync(path.resolve(out, path.dirname(f), m[1])), `${f}: broken link ${m[1]}`);
     }
   }
+});
+test('lesson 02 is interactive: practice mount, sim file with voice, engine copied, no CLI commands on the page', () => {
+  const t = fs.readFileSync(path.join(out, 'academy/02-steering-house-rules.html'), 'utf8');
+  assert.match(t, /id="practice"[^>]*data-sim="02-steering-house-rules\.sim\.json"/);
+  assert.ok(t.indexOf('Worked example') < t.indexOf('id="practice"') && t.indexOf('id="practice"') < t.indexOf('Check yourself'));
+  assert.doesNotMatch(t, /npm run lab|lab (start|snap|check|clean|diff)/);
+  const sim = JSON.parse(fs.readFileSync(path.join(out, 'academy/02-steering-house-rules.sim.json'), 'utf8'));
+  assert.ok(sim.voice.pass);
+  for (const f of ['sim/vfs.mjs', 'sim/chat.mjs', 'sim/ui/shell.mjs', 'sim/sim.css', 'builders.html']) assert.ok(files.includes(f), f);
 });
 test('files are UTF-8 without a BOM and use LF', () => {
   for (const f of files) {

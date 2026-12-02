@@ -6,32 +6,26 @@
 <title>Kiro Lab: learn Kiro by doing</title>
 <meta name="description" content="Kiro Lab: learn Kiro by doing, and leave nothing behind.">
 <link rel="stylesheet" href="style.css">
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <a class="brand" href="index.html">Kiro Lab</a>
-<nav aria-label="Site"><a href="academy/index.html">Academy</a> <a href="casebook/index.html">Casebook</a></nav>
+<nav aria-label="Site"><a href="academy/index.html">Academy</a> <a href="casebook/index.html">Casebook</a> <a href="builders.html">For builders</a></nav>
 </header>
 <main id="main">
-<div class="hero"><svg class="ghost" viewBox="0 0 64 72" role="img" aria-label="Pip, a friendly ghost"><path d="M32 4C16 4 8 17 8 33v33l8-6 8 6 8-6 8 6 8-6 8 6V33C56 17 48 4 32 4z" fill="#e9e4f5"/><circle cx="23" cy="30" r="4.5" fill="#1a1426"/><circle cx="41" cy="30" r="4.5" fill="#1a1426"/><path d="M25 44q7 7 14 0" stroke="#1a1426" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><h1>Kiro Lab</h1><p class="lead">Learn Kiro by doing, and leave nothing behind. Pip the ghost guides you from your first run to hooks and specs, and sweeps up after you.</p></div></div>
-<p>Kiro Lab is a small skeleton for lesson packs, with two apps built on it. Every exercise happens in a disposable folder. Anything a lesson cannot avoid changing outside it is listed before you start, with the way to undo it.</p>
-<div class="cards"><section class="card"><h2><a href="academy/index.html">Haunted Academy</a></h2><p>A linear course for first-time Kiro users. Six lessons, one after the other, from your first run to leaving no trace.</p><p class="meta">6 lessons built</p></section>
-<section class="card"><h2><a href="casebook/index.html">The Exorcist's Casebook</a></h2><p>Broken Kiro setups to diagnose. Read the clues, find why the hook, rule or spec stays silent, and fix it. Take the cases in any order.</p><p class="meta">3 cases built</p></section></div>
+<div class="hero"><svg class="ghost" viewBox="0 0 64 72" role="img" aria-label="Pip, a friendly ghost"><path d="M32 4C16 4 8 17 8 33v33l8-6 8 6 8-6 8 6 8-6 8 6V33C56 17 48 4 32 4z" fill="#e9e4f5"/><circle cx="23" cy="30" r="4.5" fill="#1a1426"/><circle cx="41" cy="30" r="4.5" fill="#1a1426"/><path d="M25 44q7 7 14 0" stroke="#1a1426" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><h1>Kiro Lab</h1><p class="lead">Learn Kiro by doing, and leave nothing behind. Pip the ghost guides you through each idea, then lets you practise in a window that looks like Kiro.</p></div></div>
+<p>Kiro Lab is a small skeleton for lesson packs, with two apps built on it. Every exercise happens inside the page, so you can break things freely.</p>
+<div class="cards"><section class="card"><h2><a href="academy/index.html">Haunted Academy</a></h2><p>A linear course for first-time Kiro users. Six lessons, one after the other, from your first run to leaving no trace.</p><p class="meta">6 lessons built, 1 interactive</p></section>
+<section class="card"><h2><a href="casebook/index.html">The Exorcist's Casebook</a></h2><p>Broken Kiro setups to diagnose. Read the clues, find why the hook, rule or spec stays silent, and fix it. Take the cases in any order.</p><p class="meta">3 cases built, 0 interactive</p></section></div>
 <h2>Start here</h2>
-<p>These pages are for reading. The exercises happen on your computer, inside Kiro. Full steps are in the README of <a href="https://github.com/chaupham1092/kiro-lab">the repository</a>.</p>
-<ol>
-<li>Once: install Kiro IDE and sign in, Node.js 18 or newer, and Git.</li>
-<li>Get the course: open a terminal in any folder and run:<pre><code>git clone https://github.com/chaupham1092/kiro-lab.git
-cd kiro-lab/apps/academy
-npm run lab -- list</code></pre></li>
-<li>Start a lesson: <code>npm run lab -- start 00-first-run-and-footprint</code>. It prints the path of a throwaway lab folder.</li>
-<li>In Kiro choose File, Open Folder and open that printed folder (not the whole repository). Trust it when asked.</li>
-<li>Open <code>LESSON.md</code> and press Ctrl+Shift+V to read it formatted. Follow it in Kiro's chat.</li>
-<li>Check your work with <code>npm run lab -- check</code>, then remove everything with <code>npm run lab -- clean</code>. Next lesson, same way.</li>
-</ol>
+<p>Open a lesson and learn in your browser. Each lesson explains one idea, then you practise it in a window that looks like Kiro. There is nothing to install and nothing to clean up. Press Reset and the practice starts over.</p>
+<p><a class="button" href="academy/02-steering-house-rules.html">Start the first lesson: Give Kiro a house rule</a></p>
+<p class="meta">Source code and the builder guide: <a href="builders.html">for builders</a> and <a href="https://github.com/chaupham1092/kiro-lab">the repository</a>.</p>
 
 </main>
 <footer>Nothing in the Lab is permanent. MIT licensed.</footer>
+
 </body>
 </html>

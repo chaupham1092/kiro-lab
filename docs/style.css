@@ -23,6 +23,8 @@ h3{font-size:1.15rem;margin-top:1.6rem}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:0 1.1rem 1rem}
 .card h2{border:0;margin-top:1rem}
 .units li{margin:.5rem 0}
+.button{display:inline-block;background:var(--accent);color:#14101f;font-weight:700;padding:.6rem 1.1rem;border-radius:.4rem;text-decoration:none}
+.button:hover{filter:brightness(1.1)}
 code{background:var(--code);padding:.1rem .35rem;border-radius:.25rem;font:.92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 pre{background:var(--code);border:1px solid var(--line);border-radius:.5rem;padding:.9rem 1rem;overflow-x:auto;line-height:1.5}
 pre code{padding:0;background:none;overflow-wrap:normal}

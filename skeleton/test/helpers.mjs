@@ -35,7 +35,7 @@ export function seeded(seed, n, fn) {
 export function scratch() {
   const root = mk();
   const skeleton = path.join(root, 'skeleton');
-  for (const part of ['bin', 'src', 'template', 'hooks']) copyTree(path.join(SKELETON_SRC, part), path.join(skeleton, part));
+  for (const part of ['bin', 'src', 'template', 'hooks', 'web']) copyTree(path.join(SKELETON_SRC, part), path.join(skeleton, part));
   const pack = path.join(root, 'apps', 'academy');
   fs.mkdirSync(pack, { recursive: true });
   // Pinned fixture: only UNIT is built, every other unit is planned, so engine tests do not change as content grows.

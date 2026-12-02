@@ -136,7 +136,26 @@ Rules for the builder: write only inside the repository folders named below; nev
   - [x] 11.4 Secrets scan, `git check-ignore -v .kiro` prints nothing, history starts on or after Oct 30, license shown in About
     - _Requirements: 15.1, 15.2_
 
+- [ ] 12. Web simulator, phase 1: engine plus Academy lesson 02 (requirements 16 to 23)
+  - [x] 12.1 Add requirements 16 to 23, the web design section, these tasks, the steering updates and a build-log entry
+    - _Requirements: 16.1, 21.1_
+  - [x] 12.2 `skeleton/web/` modules `vfs`, `progress`, `frontmatter`, `validators`, `checks`, `pack`, `chat` with unit tests and seeded property tests
+    - _Requirements: 19.1, 20.1, 20.2, 20.3, 21.3, 22.1, 22.2, 22.3_
+  - [x] 12.3 `sim.json` and web `lesson.md` for `02-steering-house-rules`
+    - _Requirements: 17.1, 17.2, 17.3, 20.4_
+  - [x] 12.4 Practice window UI, site builder changes (`{{practice}}`, app discovery, copy of the engine to `docs/sim`), home page and builders page
+    - _Requirements: 16.2, 16.3, 18.1, 18.2, 18.3, 21.2, 23.1, 23.2_
+  - [x] 12.5 Browser run against a local static server: wrong attempt shows a hint, correct attempt passes, Reset works, keyboard focus
+    - _Requirements: 19.2, 19.3, 22.2_
+- [ ] 13. Web simulator, phase 2: port Academy 00, 01, 03, 04, 05 and Casebook 01 to 03, then README, `KIRO_USAGE.md` and submission drafts
+  - [ ] 13.1 Port the six remaining units
+    - _Requirements: 16.1, 23.1_
+  - [ ] 13.2 Update README, `KIRO_USAGE.md` and `submission/*` to the web product
+    - _Requirements: 15.1, 15.3_
+
 ## Notes
+
+- Tasks 12 and 13 supersede the command-line learner path. Tasks 1 to 11 stay as the record of the command-line tool, which is now a builder tool.
 
 - Property tests (2.2, 2.4, 2.6, 2.8, 2.10, 2.11, 2.12) are required tasks, not optional, so the property-based testing claim is backed by executed tests.
 - Tasks marked with `*` are optional and can be skipped without breaking the submission.
@@ -163,7 +182,13 @@ Rules for the builder: write only inside the repository folders named below; nev
     { "id": 11, "tasks": ["8.1", "8.2", "8.3", "8.4", "8.5", "9.1"] },
     { "id": 12, "tasks": ["9.2"] },
     { "id": 13, "tasks": ["9.3", "10.1", "10.2", "10.3", "10.4"] },
-    { "id": 14, "tasks": ["11.1", "11.2", "11.3", "11.4"] }
+    { "id": 14, "tasks": ["11.1", "11.2", "11.3", "11.4"] },
+    { "id": 15, "tasks": ["12.1"] },
+    { "id": 16, "tasks": ["12.2", "12.3"] },
+    { "id": 17, "tasks": ["12.4"] },
+    { "id": 18, "tasks": ["12.5"] },
+    { "id": 19, "tasks": ["13.1"] },
+    { "id": 20, "tasks": ["13.2"] }
   ]
 }
 ```
